@@ -113,6 +113,34 @@
         };
         defaultPackage = releaseDerivation;
 
+        # Linux desktop build + dash's L3 integration tests: ONE nixpkgs (pkgsU, where spFlutter comes from) for the
+        # Flutter engine, GTK, the C/C++ toolchain and every tool on PATH. The default devShell below mixes pkgs and
+        # pkgsU: its GTK fails to link against the pkgsU engine (pango_font_description_get_color undefined), and a
+        # build that fell back to the host compiler crashed on the host's newer glibc. `nix develop .#linux`.
+        devShells.linux = let
+          linuxDeps = with pkgsU; [
+            gtk3 glib pango pcre pcre2 util-linux libselinux libsepol libthai libdatrie libxdmcp libxtst
+            libxkbcommon dbus at-spi2-core libsecret jsoncpp libx11 libepoxy libgcrypt libgpg-error
+            libGL mesa   # EGL for the engine (libepoxy) — the host's libEGL can't load under Nix's glibc
+          ];
+        in pkgsU.mkShell {
+          buildInputs = linuxDeps;
+          nativeBuildInputs = with pkgsU; [
+            spFlutter spFlutter.dart bash curl git unzip which xz cmake ninja pkg-config clang xdg-user-dirs
+          ];
+          NIX_LDFLAGS = "-rpath ${pkgsU.lib.makeLibraryPath linuxDeps}";
+          NIX_CFLAGS_COMPILE = "-I${pkgsU.libx11.dev}/include";
+          LD_LIBRARY_PATH = pkgsU.lib.makeLibraryPath linuxDeps;
+          # libglvnd finds Mesa's EGL vendor + DRI drivers here (non-NixOS hosts have no /run/opengl-driver)
+          __EGL_VENDOR_LIBRARY_DIRS = "${pkgsU.mesa}/share/glvnd/egl_vendor.d";
+          LIBGL_DRIVERS_PATH = "${pkgsU.mesa}/lib/dri";
+          shellHook = ''
+            export TMP=$(mktemp -d)
+            export HOME="$TMP"
+            export PUB_CACHE=''${PUB_CACHE:-"$HOME/.pub-cache"}
+          '';
+        };
+
         devShell = pkgs.mkShell {
           buildInputs = buildDeps;
           nativeBuildInputs = nativeBuildDeps;
