@@ -54,7 +54,7 @@ android {
         applicationId "org.selfprivacy.app"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion 35
-        compileSdkVersion 35
+        compileSdkVersion 36   // local_auth_android compiles against 36 (compiling against a newer SDK changes no behaviour)
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }

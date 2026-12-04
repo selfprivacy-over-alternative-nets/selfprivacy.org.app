@@ -26,6 +26,7 @@
         pkgsU = import nixpkgs-unstable {
           inherit system;
           config.allowUnfree = true;
+          config.android_sdk.accept_license = true;   # for devShells.android, as `pkgs` above
         };
 
         spFlutter = pkgsU.flutter344;   # 3.44.4 / Dart 3.12 — matches the committed pubspec.lock (0.13.0)
@@ -139,6 +140,27 @@
             export HOME="$TMP"
             export PUB_CACHE=''${PUB_CACHE:-"$HOME/.pub-cache"}
           '';
+        };
+
+        # Android build: `nix develop .#android`, then `flutter build apk --flavor production`. ONE nixpkgs (pkgsU) for
+        # Flutter, the JDK and the SDK. Gradle 9.1 (the wrapper; JDK 25 needs Gradle >= 9.1) runs on JDK 21; Flutter 3.44
+        # compiles against SDK 36 and wants NDK 28.2.13676358; AGP 8.11 uses build-tools 35. The SDK in the nix store is
+        # read-only, so Gradle cannot fetch a missing piece: add it here. The default devShell below (JDK 11, SDK <= 34)
+        # cannot build this app's Android side.
+        devShells.android = let
+          androidSdk = (pkgsU.androidenv.composeAndroidPackages {
+            platformVersions = [ "36" "34" "31" ];   # each plugin compiles against its own: 36 the app + local_auth, 34 most plugins, 31 dynamic_color
+            buildToolsVersions = [ "36.0.0" "35.0.0" ];
+            includeNDK = true;
+            ndkVersions = [ "28.2.13676358" ];
+            cmakeVersions = [ "3.22.1" ];   # the Flutter Gradle plugin's native step (configureCMake) asks for it
+          }).androidsdk;
+          sdkRoot = "${androidSdk}/libexec/android-sdk";
+        in pkgsU.mkShell {
+          nativeBuildInputs = [ spFlutter spFlutter.dart pkgsU.jdk21 androidSdk pkgsU.git pkgsU.unzip pkgsU.which ];
+          JAVA_HOME = pkgsU.jdk21.home;
+          ANDROID_HOME = sdkRoot;
+          ANDROID_SDK_ROOT = sdkRoot;
         };
 
         devShell = pkgs.mkShell {
