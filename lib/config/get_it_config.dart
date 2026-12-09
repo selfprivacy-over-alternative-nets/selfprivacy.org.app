@@ -19,13 +19,13 @@ Future<void> getItSetup() async {
     ..registerSingleton<ResourcesModel>(ResourcesModel()..init())
     ..registerSingleton<WizardDataModel>(WizardDataModel()..init());
 
+  // The connection is registered here but NOT started: its first request (ApiConnectionRepository.init) goes to
+  // the configured server, and main() may still replace the server saved from an earlier run (a debug build
+  // made for another server). main() starts it once the server is settled.
   final apiConfigModel = ApiConfigModel();
   getIt
     ..registerSingleton<ApiConfigModel>(apiConfigModel)
-    ..registerSingleton<ApiConnectionRepository>(
-      // ignore: unawaited_futures
-      ApiConnectionRepository()..init(),
-    );
+    ..registerSingleton<ApiConnectionRepository>(ApiConnectionRepository());
 
   await getIt.allReady();
 }
