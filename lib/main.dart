@@ -40,6 +40,7 @@ Future<void> _setupServer(String onionDomain, String apiToken) async {
     if (matchesCurrent) {
       final appSettingsBox = Hive.box(BNames.appSettingsBox);
       await appSettingsBox.put(BNames.shouldShowOnboarding, false);
+      await getIt<ApiConnectionRepository>().init();
       return;
     }
     await resourcesModel.removeServer(existing); // stale — drop it, reconfigure below with current
@@ -197,15 +198,25 @@ void main() async {
     final compileAddress =
         compileDomain.isNotEmpty ? compileDomain : compileHttpsDomain;
 
+    // The connection's first request goes out only here, once the server is settled: _setupServer starts it
+    // for the server this build names (it replaces one saved from an earlier run); otherwise it starts with the
+    // saved server. Before, getItSetup started it with the SAVED server, so a debug build made for another
+    // server (`./dash app --domain …`) asked the old one first.
+    var started = false;
     if (kDebugMode && compileAddress.isNotEmpty && compileToken.isNotEmpty) {
       // Auto-setup from compile-time --dart-define values
       await _setupServer(compileAddress, compileToken);
+      started = true;
     } else if (kDebugMode && getIt<ResourcesModel>().servers.isEmpty) {
       // No compile-time domain and no server configured: prompt at runtime
       final result = await _showOnionSetupPrompt();
       if (result != null) {
         await _setupServer(result.domain, result.token);
+        started = true;
       }
+    }
+    if (!started) {
+      unawaited(getIt<ApiConnectionRepository>().init());
     }
   } on PlatformException catch (e) {
     runApp(FailedToInitSecureStorageScreen(e: e));
