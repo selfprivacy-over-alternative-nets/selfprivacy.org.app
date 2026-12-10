@@ -1,46 +1,60 @@
 // ignore_for_file: avoid_dynamic_calls
 
-import 'dart:convert';
+import 'dart:io';
 
-import 'package:easy_localization/easy_localization.dart';
+import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/server_providers/digital_ocean/digital_ocean_api.dart';
-import 'package:selfprivacy/logic/models/callback_dialogue_branching.dart';
 import 'package:selfprivacy/logic/models/disk_size.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/json/digital_ocean_server_info.dart';
 import 'package:selfprivacy/logic/models/metrics.dart';
 import 'package:selfprivacy/logic/models/price.dart';
+import 'package:selfprivacy/logic/models/provisioning_request.dart';
+import 'package:selfprivacy/logic/models/provisioning_result.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
 import 'package:selfprivacy/logic/models/server_metadata.dart';
 import 'package:selfprivacy/logic/models/server_provider_location.dart';
 import 'package:selfprivacy/logic/models/server_type.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
-import 'package:selfprivacy/utils/app_logger.dart';
 import 'package:selfprivacy/utils/extensions/string_extensions.dart';
 import 'package:selfprivacy/utils/network_utils.dart';
-import 'package:selfprivacy/utils/password_generator.dart';
 
 class ApiAdapter {
-  ApiAdapter({final bool isWithToken = true, final String? token})
-    : _api = DigitalOceanApi(isWithToken: isWithToken, token: token ?? '');
+  ApiAdapter({
+    final bool isWithToken = true,
+    final String? token,
+    this.clientFactory,
+  }) : _api = DigitalOceanApi(
+         isWithToken: isWithToken,
+         token: token ?? '',
+         clientFactory: clientFactory,
+       );
 
-  DigitalOceanApi api({final bool getInitialized = true}) =>
-      getInitialized ? _api : DigitalOceanApi(isWithToken: false);
+  DigitalOceanApi api({final bool getInitialized = true}) => getInitialized
+      ? _api
+      : DigitalOceanApi(isWithToken: false, clientFactory: clientFactory);
 
   final DigitalOceanApi _api;
+  final RestApiClientFactory? clientFactory;
 }
 
 class DigitalOceanServerProvider extends ServerProvider {
-  DigitalOceanServerProvider() : _adapter = ApiAdapter(isWithToken: false);
+  DigitalOceanServerProvider({final RestApiClientFactory? clientFactory})
+    : _adapter = ApiAdapter(isWithToken: false, clientFactory: clientFactory);
   DigitalOceanServerProvider.load({
-    required final bool isAuthorized,
-    final String? token,
-  }) : _adapter = ApiAdapter(isWithToken: isAuthorized, token: token);
+    required final String token,
+    final RestApiClientFactory? clientFactory,
+  }) : _adapter = ApiAdapter(
+         isWithToken: true,
+         token: token,
+         clientFactory: clientFactory,
+       );
 
   final ApiAdapter _adapter;
   final Currency currency = Currency.fromType(CurrencyType.usd);
 
-  static final logger = const AppLogger(name: 'digital_ocean').log;
+  static const _missingSizeRegionsMessageKey =
+      'initializing.digital_ocean_regions_permission_error';
 
   @override
   bool get isAuthorized => _adapter.api().isWithToken;
@@ -50,7 +64,7 @@ class DigitalOceanServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<List<ServerBasicInfo>>> getServers() async {
-    List<ServerBasicInfo> servers = [];
+    final List<ServerBasicInfo> servers = [];
     final result = await _adapter.api().getServers();
     if (result.data.isEmpty || !result.success) {
       return GenericResult(
@@ -62,32 +76,63 @@ class DigitalOceanServerProvider extends ServerProvider {
     }
 
     final List rawServers = result.data;
-    servers =
-        rawServers.map<ServerBasicInfo>((final server) {
-          String ipv4 = '0.0.0.0';
-          if (server['networks']['v4'].isNotEmpty) {
-            for (final v4 in server['networks']['v4']) {
-              if (v4['type'].toString() == 'public') {
-                ipv4 = v4['ip_address'].toString();
-              }
-            }
-          }
+    for (final server in rawServers) {
+      final String? ipv4 = _publicIpv4(server);
+      if (ipv4 == null) {
+        continue;
+      }
 
-          return ServerBasicInfo(
-            id: server['id'],
+      try {
+        servers.add(
+          ServerBasicInfo(
+            providerId: server['id'].toString(),
             reverseDns: server['name'],
             created: DateTime.now(),
             ip: ipv4,
             name: server['name'],
             location: server['region']['slug'],
-          );
-        }).toList();
+          ),
+        );
+      } catch (_) {
+        return GenericResult(success: false, data: [], code: result.code);
+      }
+    }
 
     return GenericResult(success: true, data: servers);
   }
 
+  String? _publicIpv4(final Object? server) {
+    if (server is! Map) {
+      return null;
+    }
+    final networks = server['networks'];
+    if (networks is! Map) {
+      return null;
+    }
+    final addresses = networks['v4'];
+    if (addresses is! List) {
+      return null;
+    }
+    for (final address in addresses) {
+      if (address is! Map || address['type'] != 'public') {
+        continue;
+      }
+      final rawAddress = address['ip_address'];
+      if (rawAddress is! String) {
+        continue;
+      }
+      final parsedAddress = InternetAddress.tryParse(rawAddress);
+      if (parsedAddress?.type == InternetAddressType.IPv4) {
+        return rawAddress;
+      }
+    }
+    return null;
+  }
+
   @override
-  Future<GenericResult<ServerType?>> getServerType(final int serverId) async {
+  Future<GenericResult<ServerType?>> getServerType(
+    final String providerId,
+  ) async {
     ServerType? serverType;
     dynamic server;
     final result = await _adapter.api().getServers();
@@ -102,18 +147,17 @@ class DigitalOceanServerProvider extends ServerProvider {
 
     final List rawServers = result.data;
     for (final rawServer in rawServers) {
-      if (rawServer['networks']['v4'].isNotEmpty) {
-        for (final v4 in rawServer['networks']['v4']) {
-          if (v4['type'].toString() == 'public') {
-            server = rawServer;
-          }
-        }
+      if (rawServer['id'].toString() != providerId ||
+          _publicIpv4(rawServer) == null) {
+        continue;
       }
+      server = rawServer;
+      break;
     }
 
     if (server == null) {
       const String msg = 'getServerType: no server!';
-      logger(msg);
+
       return GenericResult(success: false, data: serverType, message: msg);
     }
 
@@ -136,13 +180,21 @@ class DigitalOceanServerProvider extends ServerProvider {
 
     if (location == null) {
       const String msg = 'getServerType: no location!';
-      logger(msg);
+
       return GenericResult(success: false, data: serverType, message: msg);
     }
 
     ServerType? type;
     final rawSize = DigitalOceanServerType.fromJson(server['size']);
-    for (final rawRegion in rawSize.regions) {
+    final regions = rawSize.regions;
+    if (regions == null) {
+      return GenericResult(
+        success: false,
+        data: serverType,
+        message: _missingSizeRegionsMessageKey,
+      );
+    }
+    for (final rawRegion in regions) {
       if (rawRegion == server['region']['slug']) {
         type = ServerType(
           title: rawSize.description,
@@ -160,223 +212,164 @@ class DigitalOceanServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<CallbackDialogueBranching?>> launchInstallation(
-    final LaunchInstallationData installationData,
+  Future<ProvisioningResult> provisionServer(
+    final ProvisioningRequest request,
   ) async {
-    ServerHostingDetails? serverDetails;
-    final serverApiToken = StringGenerators.apiToken();
-    final hostname = getHostnameFromDomain(
-      installationData.serverDomain.domainName,
-    );
+    final resources = <ProvisionedResource>[];
+    final hostname = getHostnameFromDomain(request.serverDomain.domainName);
     final pastServers = await getServers();
-    for (final pastServer in pastServers.data) {
-      if (pastServer.name == hostname) {
-        return GenericResult(
-          data: CallbackDialogueBranching(
-            choices: [
-              CallbackDialogueChoice(
-                title: 'basis.cancel'.tr(),
-                callback: () async => installationData.errorCallback(),
-              ),
-              CallbackDialogueChoice(
-                title: 'modals.yes'.tr(),
-                callback: () async {
-                  final deleting = await deleteServer(hostname);
-                  if (deleting.success) {
-                    await Future.delayed(const Duration(seconds: 20));
-                    return launchInstallation(installationData);
-                  }
-
-                  return deleting;
-                },
-              ),
-            ],
-            description: 'modals.destroy_server'.tr(),
-            title: 'modals.already_exists'.tr(),
-          ),
-          success: false,
-          message: 'Droplet "$hostname" already exists.',
-        );
-      }
+    if (!pastServers.success) {
+      return ProvisioningFailed(
+        stage: ProvisioningStage.discoverServers,
+        kind: ProvisioningFailureKind.unavailable,
+        resources: resources,
+        code: pastServers.code,
+      );
+    }
+    if (pastServers.data.any((final server) => server.name == hostname)) {
+      return ProvisioningFailed(
+        stage: ProvisioningStage.discoverServers,
+        kind: ProvisioningFailureKind.nameConflict,
+        resources: resources,
+      );
     }
 
     final serverResult = await _adapter.api().createServer(
-      dnsApiToken: installationData.dnsApiToken,
-      rootUser: installationData.rootUser,
-      domainName: installationData.serverDomain.domainName,
-      serverType: installationData.serverTypeId,
-      dnsProviderType: installationData.dnsProviderType.toInfectName(),
+      dnsApiCredential: request.dnsApiCredential,
+      domainName: request.serverDomain.domainName,
+      serverType: request.serverTypeId,
       hostName: hostname,
-      base64Password: base64.encode(
-        utf8.encode(installationData.rootUser.password ?? 'PASS'),
-      ),
-      databasePassword: StringGenerators.dbPassword(),
-      serverApiToken: serverApiToken,
-      customSshKey: installationData.customSshKey,
-      region: installationData.location,
+      serverApiToken: request.serverApiToken,
+      customSshKey: request.customSshKey,
+      region: request.location,
     );
-
-    if (!serverResult.success || serverResult.data == null) {
-      GenericResult(
-        data: CallbackDialogueBranching(
-          choices: [
-            CallbackDialogueChoice(
-              title: 'basis.cancel'.tr(),
-              callback: () async => await installationData.errorCallback(),
-            ),
-            CallbackDialogueChoice(
-              title: 'modals.try_again'.tr(),
-              callback: () => launchInstallation(installationData),
-            ),
-          ],
-          description: serverResult.message ?? 'recovering.generic_error'.tr(),
-          title: 'modals.unexpected_error'.tr(),
+    if (serverResult.wasCreated) {
+      resources.add(
+        ProvisionedResource(
+          provider: type,
+          kind: ProvisionedResourceKind.server,
+          id: serverResult.resourceId,
         ),
-        success: false,
-        message: serverResult.message,
+      );
+    }
+    if (!serverResult.success ||
+        serverResult.data == null ||
+        serverResult.outcome != ResourceCreationOutcome.confirmed) {
+      return ProvisioningFailed(
+        stage: ProvisioningStage.createServer,
+        kind: switch (serverResult.outcome) {
+          ResourceCreationOutcome.confirmed =>
+            ProvisioningFailureKind.unreadable,
+          ResourceCreationOutcome.rejected => ProvisioningFailureKind.rejected,
+          ResourceCreationOutcome.indeterminate =>
+            ProvisioningFailureKind.indeterminate,
+        },
+        resources: resources,
         code: serverResult.code,
       );
     }
 
-    try {
-      final int dropletId = serverResult.data!;
-      final newVolume =
-          (await createVolume(
-            installationData.storageSize.gibibyte.toInt(),
-            installationData.location,
-          )).data;
-      final bool attachedVolume =
-          (await _adapter.api().attachVolume(
-            name: newVolume!.name,
-            serverId: dropletId,
-            region: installationData.location,
-          )).data;
-
-      String? ipv4;
-      int attempts = 0;
-      while (attempts < 10 && ipv4 == null) {
-        await Future.delayed(const Duration(seconds: 20));
-        final servers = await getServers();
-        for (final server in servers.data) {
-          if (server.name == hostname && server.ip != '0.0.0.0') {
-            ipv4 = server.ip;
-            break;
-          }
-        }
-        ++attempts;
-      }
-
-      if (attachedVolume && ipv4 != null) {
-        serverDetails = ServerHostingDetails(
-          id: dropletId,
-          ip4: ipv4,
-          createTime: DateTime.now(),
-          volume: newVolume,
-          apiToken: serverApiToken,
-          provider: ServerProviderType.digitalOcean,
-        );
-      }
-    } catch (e) {
-      return GenericResult(
-        success: false,
-        data: CallbackDialogueBranching(
-          choices: [
-            CallbackDialogueChoice(title: 'basis.cancel'.tr(), callback: null),
-            CallbackDialogueChoice(
-              title: 'modals.try_again'.tr(),
-              callback: () async {
-                await Future.delayed(const Duration(seconds: 5));
-                final deletion = await deleteServer(hostname);
-                return deletion.success
-                    ? await launchInstallation(installationData)
-                    : deletion;
-              },
-            ),
-          ],
-          description: 'modals.try_again'.tr(),
-          title: 'modals.server_deletion_error'.tr(),
+    final dropletId = serverResult.data!;
+    final volumeResult = await createVolume(
+      request.storageSize.gibibyte.toInt(),
+      request.location,
+    );
+    if (volumeResult.wasCreated) {
+      resources.add(
+        ProvisionedResource(
+          provider: type,
+          kind: ProvisionedResourceKind.volume,
+          id: volumeResult.resourceId,
         ),
-        message: e.toString(),
+      );
+    }
+    if (!volumeResult.success ||
+        volumeResult.data == null ||
+        volumeResult.outcome != ResourceCreationOutcome.confirmed) {
+      return ProvisioningFailed(
+        stage: ProvisioningStage.createVolume,
+        kind: switch (volumeResult.outcome) {
+          ResourceCreationOutcome.confirmed =>
+            ProvisioningFailureKind.unreadable,
+          ResourceCreationOutcome.rejected => ProvisioningFailureKind.rejected,
+          ResourceCreationOutcome.indeterminate =>
+            ProvisioningFailureKind.indeterminate,
+        },
+        resources: resources,
+        code: volumeResult.code,
       );
     }
 
-    await installationData.successCallback(serverDetails!);
-    return GenericResult(success: true, data: null);
+    final volume = volumeResult.data!;
+    final attachment = await _adapter.api().attachVolume(
+      uuid: volume.id!,
+      serverId: dropletId,
+      region: request.location,
+    );
+    if (!attachment.success || !attachment.data) {
+      return ProvisioningFailed(
+        stage: ProvisioningStage.attachVolume,
+        kind: ProvisioningFailureKind.actionFailed,
+        resources: resources,
+        code: attachment.code,
+      );
+    }
+
+    for (var attempt = 0; attempt < 10; attempt++) {
+      await Future<void>.delayed(const Duration(seconds: 20));
+      final servers = await getServers();
+      for (final server in servers.data) {
+        if (server.providerId == dropletId.toString() &&
+            server.ip != '0.0.0.0') {
+          return ProvisioningCompleted(
+            details: ServerHostingDetails(
+              providerId: dropletId.toString(),
+              ip4: server.ip,
+              createTime: DateTime.now(),
+              volume: volume,
+              apiToken: request.serverApiToken,
+              provider: type,
+            ),
+            resources: resources,
+          );
+        }
+      }
+    }
+    return ProvisioningFailed(
+      stage: ProvisioningStage.awaitIpv4,
+      kind: ProvisioningFailureKind.unavailable,
+      resources: resources,
+    );
   }
 
   @override
-  Future<GenericResult<CallbackDialogueBranching?>> deleteServer(
-    final String hostname,
+  Future<GenericResult<void>> deleteProvisionedResource(
+    final ProvisionedResource resource,
   ) async {
-    final String deletionName = getHostnameFromDomain(hostname);
-    final serversResult = await getServers();
-    try {
-      final servers = serversResult.data;
-      ServerBasicInfo? foundServer;
-      for (final server in servers) {
-        if (server.name == deletionName) {
-          foundServer = server;
-          break;
-        }
-      }
-
-      final volumes = await getVolumes();
-      final ServerProviderVolume volumeToRemove;
-      volumeToRemove = volumes.data.firstWhere(
-        (final el) => el.serverId == foundServer!.id,
-      );
-
-      if (volumeToRemove.location == null) {
-        throw Exception('Volume location is null!');
-      }
-
-      await _adapter.api().detachVolume(
-        name: volumeToRemove.name,
-        serverId: volumeToRemove.serverId!,
-        region: volumeToRemove.location!,
-      );
-
-      await Future.delayed(const Duration(seconds: 10));
-      final List<Future> laterFutures = <Future>[
-        _adapter.api().deleteVolume(volumeToRemove.uuid!),
-        _adapter.api().deleteServer(foundServer!.id),
-      ];
-
-      await Future.wait(laterFutures);
-    } catch (e) {
-      logger("Couldn't delete the server", error: e);
-      return GenericResult(
-        success: false,
-        data: CallbackDialogueBranching(
-          choices: [
-            CallbackDialogueChoice(title: 'basis.cancel'.tr(), callback: null),
-            CallbackDialogueChoice(
-              title: 'modals.try_again'.tr(),
-              callback: () async {
-                await Future.delayed(const Duration(seconds: 5));
-                return deleteServer(hostname);
-              },
-            ),
-          ],
-          description: 'modals.try_again'.tr(),
-          title: 'modals.server_deletion_error'.tr(),
-        ),
-        message: e.toString(),
-      );
+    if (resource.provider != type || resource.id == null) {
+      return GenericResult(success: false, data: null);
     }
-
-    return GenericResult(success: true, data: null);
+    return switch (resource.kind) {
+      ProvisionedResourceKind.server => deleteServer(resource.id!),
+      ProvisionedResourceKind.volume => _adapter.api().deleteVolume(
+        resource.id!,
+      ),
+    };
   }
 
   @override
-  Future<GenericResult<bool>> tryInitApiByToken(final String token) async {
-    final api = _adapter.api(getInitialized: false);
-    final result = await api.isApiTokenValid(token);
-    if (!result.data || !result.success) {
-      return result;
+  Future<GenericResult<void>> deleteServer(final String providerId) async {
+    final id = int.tryParse(providerId);
+    if (id == null || id <= 0) {
+      return GenericResult(success: false, data: null);
     }
+    return _adapter.api().deleteServer(id);
+  }
 
-    return result;
+  @override
+  Future<GenericResult<bool>> tryInitApiByToken(final String token) {
+    final api = _adapter.api(getInitialized: false);
+    return api.isApiTokenValid(token);
   }
 
   @override
@@ -389,7 +382,7 @@ class DigitalOceanServerProvider extends ServerProvider {
         success: result.success,
         data: locations,
         code: result.code,
-        message: result.message,
+        message: serverProviderConnectionErrorMessageKey,
       );
     }
 
@@ -424,13 +417,21 @@ class DigitalOceanServerProvider extends ServerProvider {
         success: result.success,
         data: types,
         code: result.code,
-        message: result.message,
+        message: serverProviderConnectionErrorMessageKey,
       );
     }
 
     final List<DigitalOceanServerType> rawSizes = result.data;
     for (final rawSize in rawSizes) {
-      for (final rawRegion in rawSize.regions) {
+      final regions = rawSize.regions;
+      if (regions == null) {
+        return GenericResult(
+          success: false,
+          data: [],
+          message: _missingSizeRegionsMessageKey,
+        );
+      }
+      for (final rawRegion in regions) {
         if (rawRegion == location.identifier && rawSize.memory > 1024) {
           types.add(
             ServerType(
@@ -451,9 +452,9 @@ class DigitalOceanServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<DateTime?>> powerOn(final int serverId) async {
+  Future<GenericResult<DateTime?>> powerOn(final String providerId) async {
     DateTime? timestamp;
-    final result = await _adapter.api().powerOn(serverId);
+    final result = await _adapter.api().powerOn(int.parse(providerId));
     if (!result.success) {
       return GenericResult(
         success: false,
@@ -469,9 +470,9 @@ class DigitalOceanServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<DateTime?>> restart(final int serverId) async {
+  Future<GenericResult<DateTime?>> restart(final String providerId) async {
     DateTime? timestamp;
-    final result = await _adapter.api().restart(serverId);
+    final result = await _adapter.api().restart(int.parse(providerId));
     if (!result.success) {
       return GenericResult(
         success: false,
@@ -519,25 +520,34 @@ class DigitalOceanServerProvider extends ServerProvider {
     }
 
     try {
-      int id = 0;
       for (final rawVolume in result.data) {
-        final String volumeName = rawVolume.name;
+        final String? volumeUuid = rawVolume.id;
+        final String? volumeName = rawVolume.name;
+        final int? sizeGigabytes = rawVolume.sizeGigabytes;
+        final DigitalOceanLocation? region = rawVolume.region;
+        if (volumeUuid == null ||
+            volumeUuid.trim().isEmpty ||
+            volumeName == null ||
+            sizeGigabytes == null ||
+            region == null) {
+          throw const FormatException(
+            'DigitalOcean returned an incomplete volume.',
+          );
+        }
         final volume = ServerProviderVolume(
-          id: id++,
+          id: volumeUuid,
           name: volumeName,
-          sizeByte: rawVolume.sizeGigabytes * 1024 * 1024 * 1024,
+          sizeByte: sizeGigabytes * 1024 * 1024 * 1024,
           serverId:
               (rawVolume.dropletIds != null && rawVolume.dropletIds!.isNotEmpty)
-                  ? rawVolume.dropletIds![0]
-                  : null,
+              ? rawVolume.dropletIds![0].toString()
+              : null,
           linuxDevice: 'scsi-0DO_Volume_$volumeName',
-          uuid: rawVolume.id,
-          location: rawVolume.region.slug,
+          location: region.slug,
         );
         volumes.add(volume);
       }
     } catch (e) {
-      logger("Couldn't parse volumes", error: e);
       return GenericResult(data: [], success: false, message: e.toString());
     }
 
@@ -545,7 +555,7 @@ class DigitalOceanServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<ServerProviderVolume?>> createVolume(
+  Future<ResourceCreationResult<ServerProviderVolume>> createVolume(
     final int gb,
     final String location,
   ) async {
@@ -554,36 +564,50 @@ class DigitalOceanServerProvider extends ServerProvider {
     final result = await _adapter.api().createVolume(gb: gb, region: location);
 
     if (!result.success || result.data == null) {
-      return GenericResult(
+      return ResourceCreationResult(
         data: null,
         success: false,
+        outcome: result.outcome,
+        resourceId: result.resourceId,
         code: result.code,
         message: result.message,
       );
     }
 
-    final getVolumesResult = await _adapter.api().getVolumes();
-
-    if (!getVolumesResult.success || getVolumesResult.data.isEmpty) {
-      return GenericResult(
+    final String? volumeUuid = result.data!.id;
+    final String? volumeName = result.data!.name;
+    final int? sizeGigabytes = result.data!.sizeGigabytes;
+    final DigitalOceanLocation? region = result.data!.region;
+    if (volumeUuid == null ||
+        volumeUuid.trim().isEmpty ||
+        volumeName == null ||
+        sizeGigabytes == null ||
+        region == null) {
+      return ResourceCreationResult(
         data: null,
         success: false,
+        outcome: result.outcome,
+        resourceId: result.resourceId,
         code: result.code,
-        message: result.message,
+        message: 'DigitalOcean returned an incomplete volume.',
       );
     }
 
-    final String volumeName = result.data!.name;
     volume = ServerProviderVolume(
-      id: getVolumesResult.data.length,
+      id: volumeUuid,
       name: volumeName,
-      sizeByte: result.data!.sizeGigabytes,
+      sizeByte: sizeGigabytes * 1024 * 1024 * 1024,
       serverId: null,
       linuxDevice: '/dev/disk/by-id/scsi-0DO_Volume_$volumeName',
-      uuid: result.data!.id,
+      location: region.slug,
     );
 
-    return GenericResult(data: volume, success: true);
+    return ResourceCreationResult(
+      data: volume,
+      success: true,
+      outcome: result.outcome,
+      resourceId: result.resourceId,
+    );
   }
 
   Future<GenericResult<ServerProviderVolume?>> getVolume(
@@ -603,7 +627,7 @@ class DigitalOceanServerProvider extends ServerProvider {
     }
 
     for (final volume in result.data) {
-      if (volume.uuid == volumeUuid) {
+      if (volume.id == volumeUuid) {
         requestedVolume = volume;
       }
     }
@@ -614,38 +638,64 @@ class DigitalOceanServerProvider extends ServerProvider {
   @override
   Future<GenericResult<bool>> attachVolume(
     final ServerProviderVolume volume,
-    final int serverId,
-  ) => _adapter.api().attachVolume(
-    name: volume.name,
-    serverId: serverId,
-    region: volume.location!,
-  );
+    final String providerId,
+  ) async {
+    final id = volume.id;
+    if (id == null || id.trim().isEmpty) {
+      return GenericResult(success: false, data: false);
+    }
+    return _adapter.api().attachVolume(
+      uuid: id,
+      serverId: int.parse(providerId),
+      region: volume.location!,
+    );
+  }
 
   @override
-  Future<GenericResult<bool>> detachVolume(final ServerProviderVolume volume) =>
-      _adapter.api().detachVolume(
-        name: volume.name,
-        serverId: volume.serverId!,
-        region: volume.location!,
-      );
+  Future<GenericResult<bool>> detachVolume(
+    final ServerProviderVolume volume,
+  ) async {
+    final id = volume.id;
+    if (id == null || id.trim().isEmpty) {
+      return GenericResult(success: false, data: false);
+    }
+    return _adapter.api().detachVolume(
+      uuid: id,
+      serverId: int.parse(volume.serverId!),
+      region: volume.location!,
+    );
+  }
 
   @override
-  Future<GenericResult<void>> deleteVolume(final ServerProviderVolume volume) =>
-      _adapter.api().deleteVolume(volume.uuid!);
+  Future<GenericResult<void>> deleteVolume(
+    final ServerProviderVolume volume,
+  ) async {
+    final id = volume.id;
+    if (id == null || id.trim().isEmpty) {
+      return GenericResult(success: false, data: null);
+    }
+    return _adapter.api().deleteVolume(id);
+  }
 
   @override
   Future<GenericResult<bool>> resizeVolume(
     final ServerProviderVolume volume,
     final DiskSize size,
-  ) => _adapter.api().resizeVolume(
-    uuid: volume.uuid!,
-    gb: size.gibibyte.toInt(),
-    region: volume.location!,
-  );
+  ) async {
+    final id = volume.id;
+    if (id == null || id.trim().isEmpty) {
+      return GenericResult(success: false, data: false);
+    }
+    return _adapter.api().resizeVolume(
+      uuid: id,
+      gb: size.gibibyte.toInt(),
+      region: volume.location!,
+    );
+  }
 
   @override
   Future<GenericResult<List<ServerMetadataEntity>>> getMetadata(
-    final int serverId,
+    final String providerId,
     final String location,
   ) async {
     List<ServerMetadataEntity> metadata = [];
@@ -682,12 +732,21 @@ class DigitalOceanServerProvider extends ServerProvider {
     try {
       final Price pricePerGb = resultPricePerGb.data!.perVolumeGb;
       final droplet = servers.firstWhere(
-        (final server) => server['id'] == serverId,
+        (final server) => server['id'].toString() == providerId,
       );
 
       final volume = volumes.firstWhere(
         (final volume) => droplet['volume_ids'].contains(volume.id),
       );
+      if (volume.id == null ||
+          volume.name == null ||
+          volume.sizeGigabytes == null ||
+          volume.region == null) {
+        throw const FormatException(
+          'DigitalOcean returned an incomplete volume.',
+        );
+      }
+      final int volumeSizeGigabytes = volume.sizeGigabytes!;
 
       metadata = [
         ServerMetadataEntity(
@@ -714,7 +773,7 @@ class DigitalOceanServerProvider extends ServerProvider {
           type: MetadataType.cost,
           trId: 'server.monthly_cost',
           value:
-              '${droplet['size']['price_monthly']} + ${(volume.sizeGigabytes * pricePerGb.value).toStringAsFixed(2)} ${currency.shortcode}',
+              '${droplet['size']['price_monthly']} + ${(volumeSizeGigabytes * pricePerGb.value).toStringAsFixed(2)} ${currency.shortcode}',
         ),
         ServerMetadataEntity(
           type: MetadataType.location,
@@ -753,8 +812,7 @@ class DigitalOceanServerProvider extends ServerProvider {
       double? currentMetricIdle;
       for (final rawProcStat in rawProcStatMetrics) {
         final String rawProcValue = rawProcStat['values'][i][1];
-        // Converting MBit into bit
-        final double procValue = double.parse(rawProcValue) * 1000000;
+        final double procValue = double.parse(rawProcValue);
         currentMetricLoad += procValue;
         if (currentMetricIdle == null &&
             rawProcStat['metric']['mode'] == 'idle') {
@@ -776,15 +834,16 @@ class DigitalOceanServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<ServerMetrics?>> getMetrics(
-    final int serverId,
+    final String providerId,
     final DateTime start,
     final DateTime end,
   ) async {
     ServerMetrics? metrics;
 
     const int step = 15;
+    const int bytesPerSecondPerMegabit = 1000000 ~/ 8;
     final inboundResult = await _adapter.api().getMetricsBandwidth(
-      serverId: serverId,
+      serverId: int.parse(providerId),
       start: start,
       end: end,
       isInbound: true,
@@ -800,7 +859,7 @@ class DigitalOceanServerProvider extends ServerProvider {
     }
 
     final outboundResult = await _adapter.api().getMetricsBandwidth(
-      serverId: serverId,
+      serverId: int.parse(providerId),
       start: start,
       end: end,
       isInbound: false,
@@ -815,7 +874,11 @@ class DigitalOceanServerProvider extends ServerProvider {
       );
     }
 
-    final cpuResult = await _adapter.api().getMetricsCpu(serverId, start, end);
+    final cpuResult = await _adapter.api().getMetricsCpu(
+      int.parse(providerId),
+      start,
+      end,
+    );
 
     if (cpuResult.data.isEmpty || !cpuResult.success) {
       return GenericResult(
@@ -827,20 +890,22 @@ class DigitalOceanServerProvider extends ServerProvider {
     }
 
     metrics = ServerMetrics(
-      bandwidthIn:
-          inboundResult.data
-              .map(
-                (final el) =>
-                    TimeSeriesData(el[0], double.parse(el[1]) * 100000),
-              )
-              .toList(),
-      bandwidthOut:
-          outboundResult.data
-              .map(
-                (final el) =>
-                    TimeSeriesData(el[0], double.parse(el[1]) * 100000),
-              )
-              .toList(),
+      bandwidthIn: inboundResult.data
+          .map(
+            (final el) => TimeSeriesData(
+              el[0],
+              double.parse(el[1]) * bytesPerSecondPerMegabit,
+            ),
+          )
+          .toList(),
+      bandwidthOut: outboundResult.data
+          .map(
+            (final el) => TimeSeriesData(
+              el[0],
+              double.parse(el[1]) * bytesPerSecondPerMegabit,
+            ),
+          )
+          .toList(),
       cpu: calculateCpuLoadMetrics(cpuResult.data),
       start: start,
       end: end,

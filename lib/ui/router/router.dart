@@ -16,16 +16,21 @@ import 'package:selfprivacy/ui/pages/more/app_settings/app_settings.dart';
 import 'package:selfprivacy/ui/pages/more/app_settings/developer_settings.dart';
 import 'package:selfprivacy/ui/pages/more/console/console_page.dart';
 import 'package:selfprivacy/ui/pages/more/more.dart';
+import 'package:selfprivacy/ui/pages/more/tokens/add_backups_token.dart';
 import 'package:selfprivacy/ui/pages/more/tokens/add_server_provider_token.dart';
 import 'package:selfprivacy/ui/pages/more/tokens/tokens_page.dart';
 import 'package:selfprivacy/ui/pages/onboarding/onboarding.dart';
 import 'package:selfprivacy/ui/pages/providers/providers.dart';
 import 'package:selfprivacy/ui/pages/recovery_key/recovery_key.dart';
-import 'package:selfprivacy/ui/pages/root_route.dart';
+import 'package:selfprivacy/ui/pages/root/main_shell.dart';
+import 'package:selfprivacy/ui/pages/root/root_route.dart';
 import 'package:selfprivacy/ui/pages/server/logs.dart';
 import 'package:selfprivacy/ui/pages/server/memory_usage_by_service.dart';
 import 'package:selfprivacy/ui/pages/server/server_details.dart';
-import 'package:selfprivacy/ui/pages/server/server_settings.dart';
+import 'package:selfprivacy/ui/pages/server/settings/credential_policy/credential_policy.dart';
+import 'package:selfprivacy/ui/pages/server/settings/server_settings.dart';
+import 'package:selfprivacy/ui/pages/server/settings/telemetry/telemetry.dart';
+import 'package:selfprivacy/ui/pages/server/settings/update_channel/select_update_channel.dart';
 import 'package:selfprivacy/ui/pages/server_storage/binds_migration/services_migration.dart';
 import 'package:selfprivacy/ui/pages/server_storage/extending_volume.dart';
 import 'package:selfprivacy/ui/pages/server_storage/server_storage.dart';
@@ -66,67 +71,95 @@ class RootRouter extends RootStackRouter {
   @override
   RouteType get defaultRouteType => const RouteType.material();
 
+  DeepLink buildDeepLink(final PlatformDeepLink link) {
+    final shell = link.matches.lastOrNull;
+    final children = shell?.children;
+    if (!link.initial ||
+        shell?.name != MainShellRoute.name ||
+        children == null ||
+        children.isEmpty ||
+        children.any((final child) => child.name == RootRoute.name)) {
+      return link;
+    }
+
+    return DeepLink([
+      MainShellRoute(
+        children: [const RootRoute(), ...children.map(PageRouteInfo.fromMatch)],
+      ),
+    ]);
+  }
+
   @override
   final List<AutoRoute> routes = [
     AutoRoute(page: OnboardingRoute.page),
     AutoRoute(page: InitializingRoute.page),
     AutoRoute(page: RecoveryRoutingRoute.page),
     AutoRoute(
-      page: RootRoute.page,
+      page: MainShellRoute.page,
       path: '/',
       children: [
-        CustomRoute(
-          page: ProvidersRoute.page,
-          usesPathAsKey: true,
+        AutoRoute(
+          page: RootRoute.page,
           path: '',
-          transitionsBuilder: fadeThroughTransition,
-          duration: const Duration(milliseconds: 400),
-        ),
-        CustomRoute(
-          page: ServicesRoute.page,
-          usesPathAsKey: true,
-          transitionsBuilder: fadeThroughTransition,
-          duration: const Duration(milliseconds: 400),
-        ),
-        CustomRoute(
-          page: UsersRoute.page,
-          usesPathAsKey: true,
-          transitionsBuilder: fadeThroughTransition,
-          duration: const Duration(milliseconds: 400),
-        ),
-        CustomRoute(
-          page: MoreRoute.page,
-          usesPathAsKey: true,
-          transitionsBuilder: fadeThroughTransition,
-          duration: const Duration(milliseconds: 400),
+          children: [
+            CustomRoute(
+              page: ProvidersRoute.page,
+              usesPathAsKey: true,
+              path: '',
+              transitionsBuilder: fadeThroughTransition,
+              duration: const Duration(milliseconds: 400),
+            ),
+            CustomRoute(
+              page: ServicesRoute.page,
+              usesPathAsKey: true,
+              transitionsBuilder: fadeThroughTransition,
+              duration: const Duration(milliseconds: 400),
+            ),
+            CustomRoute(
+              page: UsersRoute.page,
+              usesPathAsKey: true,
+              transitionsBuilder: fadeThroughTransition,
+              duration: const Duration(milliseconds: 400),
+            ),
+            CustomRoute(
+              page: MoreRoute.page,
+              usesPathAsKey: true,
+              transitionsBuilder: fadeThroughTransition,
+              duration: const Duration(milliseconds: 400),
+            ),
+            AutoRoute(page: UserDetailsRoute.page),
+            AutoRoute(page: NewUserRoute.page),
+            AutoRoute(page: ResetPasswordRoute.page),
+            AutoRoute(page: RecoveryKeyRoute.page),
+            AutoRoute(page: DevicesRoute.page),
+            AutoRoute(page: NewDeviceRoute.page),
+            AutoRoute(page: ServiceRoute.page),
+            AutoRoute(page: ServiceSettingsRoute.page),
+            AutoRoute(page: ServicesCatalogRoute.page),
+            AutoRoute(page: ServerDetailsRoute.page),
+            AutoRoute(page: SelectTimezoneRoute.page),
+            AutoRoute(page: SelectUpdateChannelRoute.page),
+            AutoRoute(page: CredentialPolicyRoute.page),
+            AutoRoute(page: TelemetryRoute.page),
+            AutoRoute(page: DnsDetailsRoute.page),
+            AutoRoute(page: BackupDetailsRoute.page),
+            AutoRoute(page: BackupsListRoute.page),
+            AutoRoute(page: ServerStorageRoute.page),
+            AutoRoute(page: ExtendingVolumeRoute.page),
+            AutoRoute(page: ServerSettingsRoute.page),
+            AutoRoute(page: ServerLogsRoute.page),
+            AutoRoute(page: MemoryUsageByServiceRoute.page),
+            AutoRoute(page: ServicesMigrationRoute.page),
+          ],
         ),
         AutoRoute(page: AppSettingsRoute.page),
-        AutoRoute(page: UserDetailsRoute.page),
-        AutoRoute(page: NewUserRoute.page),
-        AutoRoute(page: ResetPasswordRoute.page),
-        AutoRoute(page: RecoveryKeyRoute.page),
-        AutoRoute(page: DevicesRoute.page),
-        AutoRoute(page: NewDeviceRoute.page),
         AutoRoute(page: AboutApplicationRoute.page),
         AutoRoute(page: DeveloperSettingsRoute.page),
-        AutoRoute(page: ServiceRoute.page),
-        AutoRoute(page: ServiceSettingsRoute.page),
-        AutoRoute(page: ServicesCatalogRoute.page),
-        AutoRoute(page: ServerDetailsRoute.page),
-        AutoRoute(page: SelectTimezoneRoute.page),
-        AutoRoute(page: DnsDetailsRoute.page),
-        AutoRoute(page: BackupDetailsRoute.page),
-        AutoRoute(page: BackupsListRoute.page),
-        AutoRoute(page: ServerStorageRoute.page),
-        AutoRoute(page: ExtendingVolumeRoute.page),
-        AutoRoute(page: ServerSettingsRoute.page),
-        AutoRoute(page: ServerLogsRoute.page),
         AutoRoute(page: TokensRoute.page),
-        AutoRoute(page: MemoryUsageByServiceRoute.page),
         AutoRoute(page: AddServerProviderTokenRoute.page),
+        AutoRoute(page: AddBackupsTokenRoute.page),
       ],
     ),
-    AutoRoute(page: ServicesMigrationRoute.page),
     AutoRoute(page: ConsoleRoute.page),
   ];
 }
@@ -134,6 +167,7 @@ class RootRouter extends RootStackRouter {
 // Function to map route names to route titles
 String getRouteTitle(final String routeName) {
   switch (routeName) {
+    case 'MainShellRoute':
     case 'RootRoute':
       return 'basis.app_name';
     case 'ProvidersRoute':
@@ -173,6 +207,14 @@ String getRouteTitle(final String routeName) {
       return 'server.card_title';
     case 'ServerSettingsRoute':
       return 'server.settings';
+    case 'SelectUpdateChannelRoute':
+      return 'server.update_channel.title';
+    case 'CredentialPolicyRoute':
+      return 'server.credential_policy.title';
+    case 'TelemetryRoute':
+      return 'server.telemetry.title';
+    case 'SelectTimezoneRoute':
+      return 'server.select_timezone';
     case 'ServerLogsRoute':
       return 'server.logs';
     case 'BackupDetailsRoute':
@@ -181,14 +223,18 @@ String getRouteTitle(final String routeName) {
       return 'backup.snapshots_title';
     case 'ServerStorageRoute':
       return 'storage.card_title';
+    case 'ServicesMigrationRoute':
+      return 'storage.data_migration_title';
     case 'ExtendingVolumeRoute':
       return 'storage.extending_volume_title';
     case 'TokensRoute':
       return 'tokens.title';
     case 'MemoryUsageByServiceRoute':
       return 'resource_chart.memory';
-    case 'AddServerProviderTokenPage':
+    case 'AddServerProviderTokenRoute':
       return 'tokens.add_server_provider_token';
+    case 'AddBackupsTokenRoute':
+      return 'tokens.add_backups_token';
     default:
       return routeName;
   }

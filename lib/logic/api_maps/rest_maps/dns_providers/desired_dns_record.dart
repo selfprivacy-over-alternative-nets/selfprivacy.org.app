@@ -20,6 +20,7 @@ class DesiredDnsRecord {
   DnsRecordsCategory get category {
     switch (type) {
       case 'A':
+      case 'AAAA':
         return DnsRecordsCategory.services;
       case 'CAA':
         return DnsRecordsCategory.other;
@@ -27,6 +28,10 @@ class DesiredDnsRecord {
         return DnsRecordsCategory.email;
     }
   }
+
+  @override
+  String toString() =>
+      'DesiredDnsRecord(name: $name, type: $type, content: $content, description: $description, displayName: $displayName, isSatisfied: $isSatisfied)';
 
   DesiredDnsRecord copyWith({
     final String? name,

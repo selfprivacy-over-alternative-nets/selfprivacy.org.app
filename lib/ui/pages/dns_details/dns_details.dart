@@ -2,11 +2,10 @@ import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/dns_providers/desired_dns_record.dart';
+import 'package:selfprivacy/logic/cubit/app_readiness/app_readiness_cubit.dart';
 import 'package:selfprivacy/logic/cubit/dns_records/dns_records_cubit.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
-import 'package:selfprivacy/logic/get_it/resources_model.dart';
 import 'package:selfprivacy/ui/atoms/icons/brand_icons.dart';
 import 'package:selfprivacy/ui/atoms/list_tiles/section_headline.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
@@ -26,36 +25,32 @@ class DnsDetailsPage extends StatefulWidget {
 class _DnsDetailsPageState extends State<DnsDetailsPage> {
   @override
   Widget build(final BuildContext context) {
-    final bool isReady =
-        context.watch<ServerInstallationCubit>().state
-            is ServerInstallationFinished;
-    final String domain =
-        getIt<ResourcesModel>().serverDomain?.domainName ?? '';
-    final DnsRecordsState dnsCubit = context.watch<DnsRecordsCubit>().state;
-    final List<DesiredDnsRecord> dnsRecords =
-        context.watch<DnsRecordsCubit>().state.dnsRecords;
-
+    final AppReadinessState appReadinessState = context
+        .watch<AppReadinessCubit>()
+        .state;
+    final bool isReady = appReadinessState is ServerConfigured;
+    final String domain = appReadinessState.domain;
     if (!isReady) {
       return BrandHeroScreen(
         hasBackButton: true,
         heroIcon: BrandIcons.globe,
-        heroTitle: 'domain.screen_title'.tr(),
-        heroSubtitle: 'not_ready_card.in_menu'.tr(),
+        heroTitle: context.tr('domain.screen_title'),
+        heroSubtitle: context.tr('not_ready_card.in_menu'),
         children: const [],
       );
     }
 
-    // 'refreshing' (→ skeleton) must track the LOADING STATE, not emptiness: a genuinely
-    // empty result (provider NONE / a tunnel, where requiredDnsRecords is []) is 'good'
-    // and must render as empty — not skeleton forever (req 161).
-    final refreshing =
-        dnsCubit.dnsState == DnsRecordsStatus.refreshing ||
-        dnsCubit.dnsState == DnsRecordsStatus.uninitialized;
-    final recordsToShow =
-        refreshing ? FakeSelfPrivacyData.desiredDnsRecords : dnsRecords;
-    // Loaded AND genuinely empty (provider NONE / a tunnel): show an explicit
-    // "no records needed" message naming the setup, instead of empty headings (req 161).
-    final bool noRecords = !refreshing && dnsRecords.isEmpty;
+    final cubit = context.watch<DnsRecordsCubit>();
+    final state = cubit.state;
+    final dnsRecords = state.dnsRecords;
+    final recordsToShow = dnsRecords.isEmpty
+        ? FakeSelfPrivacyData.desiredDnsRecords
+        : dnsRecords;
+    final checking = state.dnsState == DnsRecordsStatus.refreshing;
+    // This fork: loaded and empty = this server needs no DNS records (.onion, a tunnel): say so, no placeholders.
+    final bool noRecords =
+        state.dnsState == DnsRecordsStatus.good && dnsRecords.isEmpty;
+    final refreshing = checking || (dnsRecords.isEmpty && !noRecords);
 
     List<Widget> recordsSection(
       final String title,
@@ -77,56 +72,72 @@ class _DnsDetailsPageState extends State<DnsDetailsPage> {
           ),
     ];
 
-    return BrandHeroScreen(
+    final screen = BrandHeroScreen(
       hasBackButton: true,
       heroSubtitle: domain,
       heroIcon: BrandIcons.globe,
-      heroTitle: 'domain.screen_title'.tr(),
-      children: <Widget>[
-        DnsStateCard(
-          dnsState: dnsCubit.dnsState,
-          fixCallback: () async {
-            await context.read<DnsRecordsCubit>().fix();
-          },
+      heroTitle: context.tr('domain.screen_title'),
+      actions: [
+        IconButton(
+          icon: const Icon(Icons.refresh),
+          tooltip: MaterialLocalizations.of(
+            context,
+          ).refreshIndicatorSemanticLabel,
+          onPressed: checking ? null : cubit.refresh,
         ),
+      ],
+      children: <Widget>[
+        DnsStateCard(dnsState: state.dnsState, fixCallback: cubit.fix),
         const Gap(8),
         if (noRecords)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Text(
-              'domain.no_records_needed'.tr(
+              context.tr(
+                'domain.no_records_needed',
                 namedArgs: {'setup': _setupLabel(domain)},
               ),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           )
-        else ...<Widget>[
+        else ...[
           ...recordsSection(
-            'domain.services_title'.tr(),
-            'domain.services_subtitle'.tr(),
+            context.tr('domain.services_title'),
+            context.tr('domain.services_subtitle'),
             DnsRecordsCategory.services,
           ),
           const Gap(8),
           ...recordsSection(
-            'domain.email_title'.tr(),
-            'domain.email_subtitle'.tr(),
+            context.tr('domain.email_title'),
+            context.tr('domain.email_subtitle'),
             DnsRecordsCategory.email,
           ),
           const Gap(8),
           ...recordsSection(
-            'domain.other_title'.tr(),
-            'domain.other_subtitle'.tr(),
+            context.tr('domain.other_title'),
+            context.tr('domain.other_subtitle'),
             DnsRecordsCategory.other,
           ),
         ],
       ],
     );
+    final scrollBehavior = ScrollConfiguration.of(context);
+    return RefreshIndicator(
+      onRefresh: cubit.refresh,
+      child: ScrollConfiguration(
+        behavior: scrollBehavior.copyWith(
+          physics: AlwaysScrollableScrollPhysics(
+            parent: scrollBehavior.getScrollPhysics(context),
+          ),
+        ),
+        child: screen,
+      ),
+    );
   }
 }
 
-/// Human label for the reachability setup, derived from the public domain, so the
-/// "no DNS records needed" message names WHY there is nothing to configure (req 161).
-/// A single-hostname tunnel (provider NONE) has no DNS records to manage.
+/// This fork: how the server is reached, read from its domain, so that the "no DNS records needed" text says why there is
+/// nothing to set up. A one-hostname tunnel or a .onion address has no DNS records for the app to manage.
 String _setupLabel(final String domain) {
   final String d = domain.toLowerCase();
   if (d.endsWith('.ts.net')) {

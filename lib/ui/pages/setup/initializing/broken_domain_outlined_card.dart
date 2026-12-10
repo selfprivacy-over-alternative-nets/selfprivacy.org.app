@@ -22,11 +22,10 @@ class BrokenDomainOutlinedCard extends StatelessWidget {
       error: true,
       child: InkResponse(
         highlightShape: BoxShape.rectangle,
-        onTap:
-            () => context.read<SupportSystemCubit>().showArticle(
-              article: dnsProvider.howToRegister,
-              context: context,
-            ),
+        onTap: () => context.read<SupportSystemCubit>().showArticle(
+          article: dnsProvider.howToRegister,
+          context: context,
+        ),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
@@ -49,7 +48,7 @@ class BrokenDomainOutlinedCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodyLarge,
                     ),
-                    Text('initializing.domain_critical_error'.tr()),
+                    Text(context.tr('initializing.domain_critical_error')),
                   ],
                 ),
               ),

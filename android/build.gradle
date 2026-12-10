@@ -1,5 +1,9 @@
 buildscript {
   ext.getVersionCode = { ->
+      def fromEnv = System.getenv("CI_VERSION_CODE")
+      if (fromEnv != null && !fromEnv.trim().isEmpty()) {
+        return Integer.parseInt(fromEnv.trim())
+      }
       try {
         // Gradle 9 removed Project.exec; providers.exec runs the same git command
         def count = providers.exec {

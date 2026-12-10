@@ -1,45 +1,35 @@
 part of 'server_jobs_bloc.dart';
 
 sealed class ServerJobsState extends Equatable {
-  ServerJobsState({final int? hashCode})
-    : _hashCode = hashCode ?? Object.hashAll([]);
+  ServerJobsState({
+    final List<ServerJob> serverJobList = const [],
+    this.isComplete = false,
+    this.hasError = false,
+  }) : serverJobList = List.unmodifiable(
+         <ServerJob>[...serverJobList]
+           ..sort((final a, final b) => b.createdAt.compareTo(a.createdAt)),
+       );
 
-  final int? _hashCode;
+  final List<ServerJob> serverJobList;
+  final bool isComplete;
+  final bool hasError;
 
-  final apiConnectionRepository = getIt<ApiConnectionRepository>();
+  List<ServerJob> get backupJobList => serverJobList
+      .where(
+        // The backup jobs has the format of 'service.<service_id>.backup'
+        (final job) =>
+            job.typeId.contains('backup') || job.typeId.contains('restore'),
+      )
+      .toList();
 
-  List<ServerJob> get _serverJobList =>
-      apiConnectionRepository.apiData.serverJobs.data ?? [];
-
-  List<ServerJob> get serverJobList {
-    try {
-      final List<ServerJob> list =
-          _serverJobList
-            ..sort((final a, final b) => b.createdAt.compareTo(a.createdAt));
-      return list;
-    } on UnsupportedError {
-      return _serverJobList;
-    }
-  }
-
-  List<ServerJob> get backupJobList =>
-      serverJobList
-          .where(
-            // The backup jobs has the format of 'service.<service_id>.backup'
-            (final job) =>
-                job.typeId.contains('backup') || job.typeId.contains('restore'),
-          )
-          .toList();
-
-  List<String> get busyServices =>
-      backupJobList
-          .where(
-            (final ServerJob job) =>
-                job.status == JobStatusEnum.running ||
-                job.status == JobStatusEnum.created,
-          )
-          .map((final ServerJob job) => job.typeId.split('.')[1])
-          .toList();
+  List<String> get busyServices => backupJobList
+      .where(
+        (final ServerJob job) =>
+            job.status == JobStatusEnum.running ||
+            job.status == JobStatusEnum.created,
+      )
+      .map((final ServerJob job) => job.typeId.split('.')[1])
+      .toList();
 
   bool get hasRemovableJobs => serverJobList.any(
     (final job) =>
@@ -57,18 +47,27 @@ sealed class ServerJobsState extends Equatable {
   );
 
   @override
-  List<Object?> get props => [_hashCode];
+  List<Object?> get props => [serverJobList, isComplete, hasError];
 }
 
 class ServerJobsInitialState extends ServerJobsState {
-  ServerJobsInitialState() : super(hashCode: Object.hashAll([]));
+  ServerJobsInitialState();
 }
 
 class ServerJobsListEmptyState extends ServerJobsState {
-  ServerJobsListEmptyState() : super(hashCode: Object.hashAll([]));
+  ServerJobsListEmptyState() : super(isComplete: true);
 }
 
 class ServerJobsListWithJobsState extends ServerJobsState {
-  ServerJobsListWithJobsState({required final List<ServerJob> serverJobList})
-    : super(hashCode: Object.hashAll([...serverJobList]));
+  ServerJobsListWithJobsState({
+    required super.serverJobList,
+    super.isComplete = true,
+    super.hasError,
+  });
+}
+
+class ServerJobsUnsupportedState extends ServerJobsState {}
+
+class ServerJobsErrorState extends ServerJobsState {
+  ServerJobsErrorState() : super(hasError: true);
 }

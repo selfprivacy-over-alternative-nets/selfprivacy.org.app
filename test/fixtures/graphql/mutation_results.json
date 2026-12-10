@@ -1,0 +1,795 @@
+{
+  "SetUpdateChannel": {
+    "__typename": "Mutation",
+    "system": {
+      "__typename": "SystemMutations",
+      "setUpdateChannel": {
+        "__typename": "GenericMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "Update channel set"
+      }
+    }
+  },
+  "DeleteDeviceApiToken": {
+    "__typename": "Mutation",
+    "api": {
+      "__typename": "ApiMutations",
+      "deleteDeviceApiToken": {
+        "__typename": "GenericMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "Device deleted"
+      }
+    }
+  },
+  "StartBackup": {
+    "__typename": "Mutation",
+    "backup": {
+      "__typename": "BackupMutations",
+      "startBackup": {
+        "__typename": "GenericJobMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "job": {
+          "__typename": "ApiJob",
+          "createdAt": "2026-09-10T10:00:00Z",
+          "updatedAt": "2026-09-10T10:01:00Z",
+          "description": "Backing up Outline",
+          "error": null,
+          "finishedAt": null,
+          "name": "Backup Outline",
+          "progress": 25,
+          "result": null,
+          "status": "RUNNING",
+          "statusText": "Running",
+          "uid": "job-backup-outline",
+          "typeId": "services.outline.backup"
+        }
+      }
+    }
+  },
+  "SetAutobackupPeriod": {
+    "__typename": "Mutation",
+    "backup": {
+      "__typename": "BackupMutations",
+      "setAutobackupPeriod": {
+        "__typename": "GenericBackupConfigReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "configuration": {
+          "__typename": "BackupConfiguration",
+          "autobackupPeriod": 60,
+          "encryptionKey": "fixture-key",
+          "isInitialized": true,
+          "locationId": "bucket-id",
+          "locationName": "Backups",
+          "provider": "BACKBLAZE",
+          "autobackupQuotas": {
+            "__typename": "AutobackupQuotas",
+            "last": 3,
+            "daily": 7,
+            "weekly": 4,
+            "monthly": 12,
+            "yearly": 1
+          }
+        }
+      }
+    }
+  },
+  "GetNewRecoveryApiKey": {
+    "__typename": "Mutation",
+    "api": {
+      "__typename": "ApiMutations",
+      "getNewRecoveryApiKey": {
+        "__typename": "ApiKeyMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "key": "fixture-secret"
+      }
+    }
+  },
+  "GetNewDeviceApiKey": {
+    "__typename": "Mutation",
+    "api": {
+      "__typename": "ApiMutations",
+      "getNewDeviceApiKey": {
+        "__typename": "ApiKeyMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "key": "fixture-secret"
+      }
+    }
+  },
+  "AuthorizeWithNewDeviceApiKey": {
+    "__typename": "Mutation",
+    "api": {
+      "__typename": "ApiMutations",
+      "authorizeWithNewDeviceApiKey": {
+        "__typename": "DeviceApiTokenMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "token": "fixture-secret"
+      }
+    }
+  },
+  "UseRecoveryApiKey": {
+    "__typename": "Mutation",
+    "api": {
+      "__typename": "ApiMutations",
+      "useRecoveryApiKey": {
+        "__typename": "DeviceApiTokenMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "token": "fixture-secret"
+      }
+    }
+  },
+  "RefreshDeviceApiToken": {
+    "__typename": "Mutation",
+    "api": {
+      "__typename": "ApiMutations",
+      "refreshDeviceApiToken": {
+        "__typename": "DeviceApiTokenMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "token": "fixture-secret"
+      }
+    }
+  },
+  "GeneratePasswordResetLink": {
+    "__typename": "Mutation",
+    "users": {
+      "__typename": "UsersMutations",
+      "generatePasswordResetLink": {
+        "__typename": "PasswordResetLinkReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "passwordResetLink": "https://auth.example.org/ui/reset?token=abcd-0123-abcd-0123"
+      }
+    }
+  },
+  "setAutobackupQuotas": {
+    "__typename": "Mutation",
+    "backup": {
+      "__typename": "BackupMutations",
+      "setAutobackupQuotas": {
+        "__typename": "GenericBackupConfigReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "configuration": {
+          "__typename": "BackupConfiguration",
+          "autobackupPeriod": 60,
+          "encryptionKey": "fixture-key",
+          "isInitialized": true,
+          "locationId": "bucket-id",
+          "locationName": "Backups",
+          "provider": "BACKBLAZE",
+          "autobackupQuotas": {
+            "__typename": "AutobackupQuotas",
+            "last": 3,
+            "daily": 7,
+            "weekly": 4,
+            "monthly": 12,
+            "yearly": 1
+          }
+        }
+      }
+    }
+  },
+  "RemoveRepository": {
+    "__typename": "Mutation",
+    "backup": {
+      "__typename": "BackupMutations",
+      "removeRepository": {
+        "__typename": "GenericBackupConfigReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "configuration": {
+          "__typename": "BackupConfiguration",
+          "autobackupPeriod": 60,
+          "encryptionKey": "fixture-key",
+          "isInitialized": false,
+          "locationId": null,
+          "locationName": null,
+          "provider": "NONE",
+          "autobackupQuotas": {
+            "__typename": "AutobackupQuotas",
+            "last": 3,
+            "daily": 7,
+            "weekly": 4,
+            "monthly": 12,
+            "yearly": 1
+          }
+        }
+      }
+    }
+  },
+  "InitializeRepository": {
+    "__typename": "Mutation",
+    "backup": {
+      "__typename": "BackupMutations",
+      "initializeRepository": {
+        "__typename": "GenericBackupConfigReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "configuration": {
+          "__typename": "BackupConfiguration",
+          "autobackupPeriod": 60,
+          "encryptionKey": "fixture-key",
+          "isInitialized": true,
+          "locationId": "bucket-id",
+          "locationName": "Backups",
+          "provider": "BACKBLAZE",
+          "autobackupQuotas": {
+            "__typename": "AutobackupQuotas",
+            "last": 3,
+            "daily": 7,
+            "weekly": 4,
+            "monthly": 12,
+            "yearly": 1
+          }
+        }
+      }
+    }
+  },
+  "SetServiceConfiguration": {
+    "__typename": "Mutation",
+    "services": {
+      "__typename": "ServicesMutations",
+      "setServiceConfiguration": {
+        "__typename": "GenericMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": ""
+      }
+    }
+  },
+  "ForceSnapshotsReload": {
+    "__typename": "Mutation",
+    "backup": {
+      "__typename": "BackupMutations",
+      "forceSnapshotsReload": {
+        "__typename": "GenericMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": ""
+      }
+    }
+  },
+  "ForgetSnapshot": {
+    "__typename": "Mutation",
+    "backup": {
+      "__typename": "BackupMutations",
+      "forgetSnapshot": {
+        "__typename": "GenericMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": ""
+      }
+    }
+  },
+  "RestoreBackup": {
+    "__typename": "Mutation",
+    "backup": {
+      "__typename": "BackupMutations",
+      "restoreBackup": {
+        "__typename": "GenericJobMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "job": {
+          "__typename": "ApiJob",
+          "createdAt": "2026-09-10T10:00:00Z",
+          "updatedAt": "2026-09-10T10:01:00Z",
+          "description": "Restoring Outline",
+          "error": null,
+          "finishedAt": null,
+          "name": "Restore Outline",
+          "progress": 25,
+          "result": null,
+          "status": "RUNNING",
+          "statusText": "Running",
+          "uid": "job-restore-outline",
+          "typeId": "services.outline.restore"
+        }
+      }
+    }
+  },
+  "CreateUser": {
+    "__typename": "Mutation",
+    "users": {
+      "__typename": "UsersMutations",
+      "createUser": {
+        "__typename": "UserMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "user": {
+          "__typename": "User",
+          "username": "bob",
+          "userType": "NORMAL",
+          "sshKeys": [],
+          "directmemberof": [
+            "sp.full_users"
+          ],
+          "displayName": "Bob",
+          "memberof": [
+            "sp.outline.users",
+            "sp.full_users",
+            "sp.vikunja.users",
+            "sp.roundcube.users",
+            "sp.nextcloud.users",
+            "ext_idm_provisioned_entities"
+          ],
+          "email": "bob@example.org",
+          "emailPasswordMetadata": []
+        }
+      }
+    }
+  },
+  "UpdateUser": {
+    "__typename": "Mutation",
+    "users": {
+      "__typename": "UsersMutations",
+      "updateUser": {
+        "__typename": "UserMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "user": {
+          "__typename": "User",
+          "username": "bob",
+          "userType": "NORMAL",
+          "sshKeys": [],
+          "directmemberof": [
+            "sp.full_users"
+          ],
+          "displayName": "Robert",
+          "memberof": [
+            "sp.outline.users",
+            "sp.full_users",
+            "sp.vikunja.users",
+            "sp.roundcube.users",
+            "sp.nextcloud.users",
+            "ext_idm_provisioned_entities"
+          ],
+          "email": "bob@example.org",
+          "emailPasswordMetadata": []
+        }
+      }
+    }
+  },
+  "AddSshKey": {
+    "__typename": "Mutation",
+    "users": {
+      "__typename": "UsersMutations",
+      "addSshKey": {
+        "__typename": "UserMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "user": {
+          "__typename": "User",
+          "username": "bob",
+          "userType": "NORMAL",
+          "sshKeys": [
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFixturePublicKeyOnly fixture@example.org"
+          ],
+          "directmemberof": [
+            "sp.full_users"
+          ],
+          "displayName": "Bob",
+          "memberof": [
+            "sp.outline.users",
+            "sp.full_users",
+            "sp.vikunja.users",
+            "sp.roundcube.users",
+            "sp.nextcloud.users",
+            "ext_idm_provisioned_entities"
+          ],
+          "email": "bob@example.org",
+          "emailPasswordMetadata": []
+        }
+      }
+    }
+  },
+  "RemoveSshKey": {
+    "__typename": "Mutation",
+    "users": {
+      "__typename": "UsersMutations",
+      "removeSshKey": {
+        "__typename": "UserMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "user": {
+          "__typename": "User",
+          "username": "bob",
+          "userType": "NORMAL",
+          "sshKeys": [],
+          "directmemberof": [
+            "sp.full_users"
+          ],
+          "displayName": "Bob",
+          "memberof": [
+            "sp.outline.users",
+            "sp.full_users",
+            "sp.vikunja.users",
+            "sp.roundcube.users",
+            "sp.nextcloud.users",
+            "ext_idm_provisioned_entities"
+          ],
+          "email": "bob@example.org",
+          "emailPasswordMetadata": []
+        }
+      }
+    }
+  },
+  "DeleteUser": {
+    "__typename": "Mutation",
+    "users": {
+      "__typename": "UsersMutations",
+      "deleteUser": {
+        "__typename": "GenericMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": ""
+      }
+    }
+  },
+  "DeleteEmailPassword": {
+    "__typename": "Mutation",
+    "emailPasswordMetadataMutations": {
+      "__typename": "EmailPasswordsMetadataMutations",
+      "deleteEmailPassword": {
+        "__typename": "GenericMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": ""
+      }
+    }
+  },
+  "ChangeTimezone": {
+    "__typename": "Mutation",
+    "system": {
+      "__typename": "SystemMutations",
+      "changeTimezone": {
+        "__typename": "TimezoneMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "timezone": "Europe/Berlin"
+      }
+    }
+  },
+  "ChangeAutoUpgradeSettings": {
+    "__typename": "Mutation",
+    "system": {
+      "__typename": "SystemMutations",
+      "changeAutoUpgradeSettings": {
+        "__typename": "AutoUpgradeSettingsMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "enableAutoUpgrade": true,
+        "allowReboot": true
+      }
+    }
+  },
+  "ChangeSshSettings": {
+    "__typename": "Mutation",
+    "system": {
+      "__typename": "SystemMutations",
+      "changeSshSettings": {
+        "__typename": "SSHSettingsMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "enable": true
+      }
+    }
+  },
+  "EnableService": {
+    "__typename": "Mutation",
+    "services": {
+      "__typename": "ServicesMutations",
+      "enableService": {
+        "__typename": "ServiceMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": ""
+      }
+    }
+  },
+  "DisableService": {
+    "__typename": "Mutation",
+    "services": {
+      "__typename": "ServicesMutations",
+      "disableService": {
+        "__typename": "ServiceMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": ""
+      }
+    }
+  },
+  "StartService": {
+    "__typename": "Mutation",
+    "services": {
+      "__typename": "ServicesMutations",
+      "startService": {
+        "__typename": "ServiceMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": ""
+      }
+    }
+  },
+  "StopService": {
+    "__typename": "Mutation",
+    "services": {
+      "__typename": "ServicesMutations",
+      "stopService": {
+        "__typename": "ServiceMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": ""
+      }
+    }
+  },
+  "RestartService": {
+    "__typename": "Mutation",
+    "services": {
+      "__typename": "ServicesMutations",
+      "restartService": {
+        "__typename": "ServiceMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": ""
+      }
+    }
+  },
+  "MoveService": {
+    "__typename": "Mutation",
+    "services": {
+      "__typename": "ServicesMutations",
+      "moveService": {
+        "__typename": "ServiceJobMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": "",
+        "job": {
+          "__typename": "ApiJob",
+          "createdAt": "2026-09-10T10:00:00Z",
+          "updatedAt": "2026-09-10T10:01:00Z",
+          "description": "Moving Outline to sdb",
+          "error": null,
+          "finishedAt": null,
+          "name": "Move Outline",
+          "progress": 25,
+          "result": null,
+          "status": "RUNNING",
+          "statusText": "Running",
+          "uid": "job-move-outline",
+          "typeId": "services.outline.move"
+        }
+      }
+    }
+  },
+  "RemoveJob": {
+    "__typename": "Mutation",
+    "jobs": {
+      "__typename": "JobMutations",
+      "removeJob": {
+        "__typename": "GenericMutationReturn",
+        "success": true,
+        "code": 200,
+        "message": ""
+      }
+    }
+  },
+  "RebootSystem": {
+    "__typename": "Mutation",
+    "system": {
+      "__typename": "SystemMutations",
+      "rebootSystem": {
+        "__typename": "GenericMutationReturn",
+        "code": 200,
+        "success": true,
+        "message": ""
+      }
+    }
+  },
+  "PullRepositoryChanges": {
+    "__typename": "Mutation",
+    "system": {
+      "__typename": "SystemMutations",
+      "pullRepositoryChanges": {
+        "__typename": "GenericMutationReturn",
+        "code": 200,
+        "success": true,
+        "message": ""
+      }
+    }
+  },
+  "RunSystemRebuild": {
+    "__typename": "Mutation",
+    "system": {
+      "__typename": "SystemMutations",
+      "runSystemRebuild": {
+        "__typename": "GenericJobMutationReturn",
+        "code": 200,
+        "success": true,
+        "message": "",
+        "job": {
+          "__typename": "ApiJob",
+          "createdAt": "2026-09-10T10:00:00Z",
+          "updatedAt": "2026-09-10T10:01:00Z",
+          "description": "Rebuild system",
+          "error": null,
+          "finishedAt": null,
+          "name": "Rebuild",
+          "progress": 25,
+          "result": null,
+          "status": "RUNNING",
+          "statusText": "Running",
+          "uid": "job-runSystemRebuild",
+          "typeId": "system.rebuild"
+        }
+      }
+    }
+  },
+  "RunSystemUpgrade": {
+    "__typename": "Mutation",
+    "system": {
+      "__typename": "SystemMutations",
+      "runSystemUpgrade": {
+        "__typename": "GenericJobMutationReturn",
+        "code": 200,
+        "success": true,
+        "message": "",
+        "job": {
+          "__typename": "ApiJob",
+          "createdAt": "2026-09-10T10:00:00Z",
+          "updatedAt": "2026-09-10T10:01:00Z",
+          "description": "Upgrading the system",
+          "error": null,
+          "finishedAt": null,
+          "name": "Upgrade system",
+          "progress": 25,
+          "result": null,
+          "status": "RUNNING",
+          "statusText": "Running",
+          "uid": "job-runSystemUpgrade",
+          "typeId": "system.upgrade"
+        }
+      }
+    }
+  },
+  "NixCollectGarbage": {
+    "__typename": "Mutation",
+    "system": {
+      "__typename": "SystemMutations",
+      "nixCollectGarbage": {
+        "__typename": "GenericJobMutationReturn",
+        "code": 200,
+        "success": true,
+        "message": "",
+        "job": {
+          "__typename": "ApiJob",
+          "createdAt": "2026-09-10T10:00:00Z",
+          "updatedAt": "2026-09-10T10:01:00Z",
+          "description": "Removing unused Nix store paths",
+          "error": null,
+          "finishedAt": null,
+          "name": "Collect Nix garbage",
+          "progress": 25,
+          "result": null,
+          "status": "RUNNING",
+          "statusText": "Running",
+          "uid": "job-nixCollectGarbage",
+          "typeId": "system.nix_collect_garbage"
+        }
+      }
+    }
+  },
+  "MountVolume": {
+    "__typename": "Mutation",
+    "storage": {
+      "__typename": "StorageMutations",
+      "mountVolume": {
+        "__typename": "GenericMutationReturn",
+        "code": 200,
+        "success": true,
+        "message": ""
+      }
+    }
+  },
+  "UnmountVolume": {
+    "__typename": "Mutation",
+    "storage": {
+      "__typename": "StorageMutations",
+      "unmountVolume": {
+        "__typename": "GenericMutationReturn",
+        "code": 200,
+        "success": true,
+        "message": ""
+      }
+    }
+  },
+  "ResizeVolume": {
+    "__typename": "Mutation",
+    "storage": {
+      "__typename": "StorageMutations",
+      "resizeVolume": {
+        "__typename": "GenericMutationReturn",
+        "code": 200,
+        "success": true,
+        "message": ""
+      }
+    }
+  },
+  "MigrateToBinds": {
+    "__typename": "Mutation",
+    "storage": {
+      "__typename": "StorageMutations",
+      "migrateToBinds": {
+        "__typename": "GenericJobMutationReturn",
+        "code": 200,
+        "success": true,
+        "message": "",
+        "job": {
+          "__typename": "ApiJob",
+          "createdAt": "2026-09-10T10:00:00Z",
+          "updatedAt": "2026-09-10T10:01:00Z",
+          "description": "Migrating service storage to bind mounts",
+          "error": null,
+          "finishedAt": null,
+          "name": "Migrate service storage",
+          "progress": 25,
+          "result": null,
+          "status": "RUNNING",
+          "statusText": "Running",
+          "uid": "job-migrateToBinds",
+          "typeId": "storage.migrate_to_binds"
+        }
+      }
+    }
+  },
+  "RunSystemRebuildFallback": {
+    "__typename": "Mutation",
+    "system": {
+      "__typename": "SystemMutations",
+      "runSystemRebuild": {
+        "__typename": "GenericMutationReturn",
+        "code": 200,
+        "success": true,
+        "message": ""
+      }
+    }
+  },
+  "RunSystemUpgradeFallback": {
+    "__typename": "Mutation",
+    "system": {
+      "__typename": "SystemMutations",
+      "runSystemUpgrade": {
+        "__typename": "GenericMutationReturn",
+        "code": 200,
+        "success": true,
+        "message": ""
+      }
+    }
+  }
+}

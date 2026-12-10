@@ -1,6 +1,6 @@
 import 'dart:math';
 
-Random _rnd = Random.secure();
+final Random _rnd = Random.secure();
 
 typedef StringGeneratorFunction = String Function();
 
@@ -86,7 +86,7 @@ class StringGenerators {
         ...genString(length - sum, chars),
       ];
     }
-    res.shuffle();
+    res.shuffle(_rnd);
     return res.join();
   }
 
@@ -94,31 +94,20 @@ class StringGenerators {
     for (int i = 0; i < length; i++) chars[_rnd.nextInt(chars.length)],
   ];
 
-  static StringGeneratorFunction simpleId =
-      () => getRandomString(5, hasLowercaseLetters: true);
+  static StringGeneratorFunction simpleId = () =>
+      getRandomString(5, hasLowercaseLetters: true);
 
-  static StringGeneratorFunction dbPassword =
-      () => getRandomString(
-        40,
-        hasLowercaseLetters: true,
-        hasUppercaseLetters: true,
-        hasNumbers: true,
-        hasSymbols: true,
-      );
+  static StringGeneratorFunction storageName = () => getRandomString(
+    6,
+    hasLowercaseLetters: true,
+    hasUppercaseLetters: false,
+    hasNumbers: true,
+  );
 
-  static StringGeneratorFunction storageName =
-      () => getRandomString(
-        6,
-        hasLowercaseLetters: true,
-        hasUppercaseLetters: false,
-        hasNumbers: true,
-      );
-
-  static StringGeneratorFunction apiToken =
-      () => getRandomString(
-        64,
-        hasLowercaseLetters: true,
-        hasUppercaseLetters: true,
-        hasNumbers: true,
-      );
+  static StringGeneratorFunction apiToken = () => getRandomString(
+    64,
+    hasLowercaseLetters: true,
+    hasUppercaseLetters: true,
+    hasNumbers: true,
+  );
 }

@@ -18,28 +18,29 @@ class ServerHostingDetailsAdapter extends TypeAdapter<ServerHostingDetails> {
     };
     return ServerHostingDetails(
       ip4: fields[0] as String,
-      id: (fields[1] as num).toInt(),
+      providerId: fields[10] as String?,
       createTime: fields[3] as DateTime?,
       volume: fields[4] as ServerProviderVolume,
       apiToken: fields[5] as String,
-      provider:
-          fields[6] == null
-              ? ServerProviderType.hetzner
-              : fields[6] as ServerProviderType,
+      provider: fields[6] == null
+          ? ServerProviderType.hetzner
+          : fields[6] as ServerProviderType,
+      legacyProviderId: (fields[1] as num?)?.toInt(),
       serverLocation: fields[7] as String?,
       serverType: fields[8] as String?,
       startTime: fields[2] as DateTime?,
+      apiTokenRotatedAt: fields[9] as DateTime?,
     );
   }
 
   @override
   void write(BinaryWriter writer, ServerHostingDetails obj) {
     writer
-      ..writeByte(9)
+      ..writeByte(11)
       ..writeByte(0)
       ..write(obj.ip4)
       ..writeByte(1)
-      ..write(obj.id)
+      ..write(obj.legacyProviderId)
       ..writeByte(2)
       ..write(obj.startTime)
       ..writeByte(3)
@@ -53,7 +54,11 @@ class ServerHostingDetailsAdapter extends TypeAdapter<ServerHostingDetails> {
       ..writeByte(7)
       ..write(obj.serverLocation)
       ..writeByte(8)
-      ..write(obj.serverType);
+      ..write(obj.serverType)
+      ..writeByte(9)
+      ..write(obj.apiTokenRotatedAt)
+      ..writeByte(10)
+      ..write(obj.providerId);
   }
 
   @override
@@ -78,12 +83,14 @@ class ServerProviderVolumeAdapter extends TypeAdapter<ServerProviderVolume> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return ServerProviderVolume(
-      id: (fields[1] as num).toInt(),
+      id: fields[9] as String?,
       name: fields[2] as String,
       sizeByte: fields[3] == null ? 10737418240 : (fields[3] as num).toInt(),
-      serverId: (fields[4] as num?)?.toInt(),
+      serverId: fields[8] as String?,
       linuxDevice: fields[5] as String?,
-      uuid: fields[6] as String?,
+      legacyId: (fields[1] as num?)?.toInt(),
+      legacyServerId: (fields[4] as num?)?.toInt(),
+      legacyUuid: fields[6] as String?,
       location: fields[7] as String?,
     );
   }
@@ -91,21 +98,25 @@ class ServerProviderVolumeAdapter extends TypeAdapter<ServerProviderVolume> {
   @override
   void write(BinaryWriter writer, ServerProviderVolume obj) {
     writer
-      ..writeByte(7)
+      ..writeByte(9)
       ..writeByte(1)
-      ..write(obj.id)
+      ..write(obj.legacyId)
       ..writeByte(2)
       ..write(obj.name)
       ..writeByte(3)
       ..write(obj.sizeByte)
       ..writeByte(4)
-      ..write(obj.serverId)
+      ..write(obj.legacyServerId)
       ..writeByte(5)
       ..write(obj.linuxDevice)
       ..writeByte(6)
-      ..write(obj.uuid)
+      ..write(obj.legacyUuid)
       ..writeByte(7)
-      ..write(obj.location);
+      ..write(obj.location)
+      ..writeByte(8)
+      ..write(obj.serverId)
+      ..writeByte(9)
+      ..write(obj.id);
   }
 
   @override

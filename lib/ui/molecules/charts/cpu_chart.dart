@@ -19,16 +19,18 @@ class CpuChart extends GenericLineChart {
         data.first
             .map((final e) => e.value)
             .reduce((final a, final b) => a + b) /
-        data.length;
+        data.first.length;
     final maxUsage = data.first
         .map((final e) => e.value)
         .reduce((final a, final b) => a > b ? a : b);
-    final maxUsageTime =
-        data.first.firstWhere((final e) => e.value == maxUsage).time;
+    final maxUsageTime = data.first
+        .firstWhere((final e) => e.value == maxUsage)
+        .time;
 
-    final label = 'resource_chart.cpu_chart_screen_reader_explanation'.tr(
+    final label = context.tr(
+      'resource_chart.cpu_chart_screen_reader_explanation',
       namedArgs: {
-        'period': 'resource_chart.${period.name}'.tr(),
+        'period': context.tr('resource_chart.${period.name}'),
         'lastValue': lastValue.toStringAsFixed(1),
         'averageUsage': averageUsage.toStringAsFixed(1),
         'maxUsage': maxUsage.toStringAsFixed(1),

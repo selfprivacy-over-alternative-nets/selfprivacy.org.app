@@ -9,8 +9,10 @@ class SupportDrawer extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) {
-    final currentArticle =
-        context.watch<SupportSystemCubit>().state.currentArticle;
+    final currentArticle = context
+        .watch<SupportSystemCubit>()
+        .state
+        .currentArticle;
     return Drawer(
       width: 440,
       child: SingleChildScrollView(
@@ -24,7 +26,7 @@ class SupportDrawer extends StatelessWidget {
                   const Icon(Icons.help_outline),
                   const SizedBox(width: 16),
                   Text(
-                    'support.title'.tr(),
+                    context.tr('support.title'),
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const Spacer(),

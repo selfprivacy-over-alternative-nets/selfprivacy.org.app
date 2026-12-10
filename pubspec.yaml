@@ -1,84 +1,103 @@
 name: selfprivacy
 description: selfprivacy.org
 publish_to: 'none'
-version: 0.13.3+32
+version: 0.14.0+41
 
 environment:
-  sdk: '>=3.7.0 <4.0.0'
-  # RECOMMENDED_FLUTTER_VERSION=3.32.6
-  flutter: ">=3.32.0 <3.33.0"
+  sdk: '>=3.9.0 <4.0.0'
+  # RECOMMENDED_FLUTTER_VERSION=3.35.7
+  # This fork builds with Flutter 3.44 (the flake's flutter344, and the computer's own Flutter for `./dash app`), so no
+  # upper bound here. Upstream: ">=3.35.0 <3.36.0".
+  flutter: ">=3.44.0"
 
 dependencies:
-  animations: ^2.0.11
-  auto_route: ^10.1.0+1
+  animations: ^2.2.0
+  auto_route: ^11.1.0
   auto_size_text: ^3.0.0
+  bip39_mnemonic: ^4.1.0
   bloc_concurrency: ^0.3.0
   collection: ^1.18.0
+  connectivity_plus: 7.1.1
   crypt: ^4.3.1
-  cubit_form: ^2.0.5
-  device_info_plus: ^11.5.0
-  dio: ^5.8.0+1
+  device_info_plus: ^12.4.0
+  dio: ^5.9.2
   duration: ^4.0.3
   # When updated, check if they now support new color roles and remove the
   # workaround from the theme factory.
-  dynamic_color: ^1.7.0
-  easy_localization: ^3.0.6
-  equatable: ^2.0.7
-  fl_chart: ^1.0.0
+  dynamic_color: ^1.8.1
+  easy_localization: ^3.0.8
+  equatable: ^2.0.8
+  fl_chart: ^1.2.0
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
   # Discontinued! Needs to be replaced
   # https://github.com/flutter/flutter/issues/162966
   flutter_markdown: ^0.7.7+1
-  flutter_secure_storage: ^9.2.4
-  flutter_svg: ^2.2.0
+  flutter_secure_storage: ^10.0.0
+  flutter_svg: ^2.2.4
+  flutter_timezone: ^5.1.1
   gap: ^3.0.1
-  get_it: ^8.0.3
-  gql: ^1.0.0+1
-  graphql: ^5.2.1
-  graphql_flutter: ^5.2.0
-  hive_ce: ^2.11.3
-  hive_ce_flutter: ^2.3.1
-  http: ^1.4.0
+  get_it: ^8.3.0
+  gql: ^1.0.1
+  graphql: ^5.2.4
+  graphql_flutter: ^5.3.0
+  hive_ce: ^2.19.3
+  hive_ce_flutter: ^2.3.4
+  http: ^1.6.0
   intl: ^0.20.2
   ionicons: ^0.2.2
-  json_annotation: ^4.9.0
-  local_auth: ^2.3.0
+  json_annotation: ^4.11.0
+  # Flutter 3.44 pins material_color_utilities 0.13.0 (upstream: ^0.11.1 for Flutter 3.35).
   material_color_utilities: ^0.13.0
   modal_bottom_sheet: ^3.0.0-pre
-  package_info_plus: ^8.3.0
+  package_info_plus: ^9.0.1
+  pool: 1.5.2
   pretty_dio_logger: ^1.4.0
   provider: ^6.1.5
   pub_semver: ^2.2.0
   qr_flutter: ^4.1.0
-  share_plus: ^11.0.0
-  skeletonizer: ^2.1.0
+  reactive_forms: ^18.2.2
+  share_plus: ^12.0.2
+  skeletonizer: ^2.1.3
+  # Tor: the app reaches a .onion server through a local SOCKS5 proxy (Tor on Linux, Orbot on Android).
   socks5_proxy: ^1.0.4
   timezone: ^0.10.1
   url_launcher: ^6.3.2
+  uuid: ^4.5.3
+  web_socket_channel: ^3.0.3
 #  wakelock: ^0.6.2 # TODO: Developer is not available, update later.
 
 dependency_overrides:
-  bloc: ^9.0.0
-  flutter_bloc: ^9.1.1
+  # ionicons 0.2.2 subclasses IconData, which Dart 3 made final: a patched copy (packages/ionicons).
   ionicons:
     path: packages/ionicons
+  # Upstream fetches its test helper sp_vcr from git.selfprivacy.org; this fork uses a vendored copy of the same
+  # revision (packages/sp_vcr/VENDORED.md), so no build or test run here contacts SelfPrivacy's server.
+  sp_vcr:
+    path: packages/sp_vcr
 
 dev_dependencies:
-  auto_route_generator: ^10.2.3
-  build_runner: ^2.5.4
-  cupertino_icons: ^1.0.8
-  custom_lint: ^0.7.5
+  analyzer: ^10.0.1
+  auto_route_generator: ^10.4.0
+  build_runner: ^2.14.1
+  cupertino_icons: ^1.0.9
   flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
-  graphql_codegen: ^1.2.4
-  hive_ce_generator: ^1.9.2
-  json_serializable: ^6.9.5
-  sp_lints:
-    git: https://git.selfprivacy.org/SelfPrivacy/sp-lints.git
+  graphql_codegen: ^3.0.1
+  hive_ce_generator: ^1.11.0
+  json_serializable: ^6.13.0
+  mocktail: ^1.0.0
+  shared_preferences: ^2.5.5
+  sp_vcr:
+    git:
+      url: https://git.selfprivacy.org/SelfPrivacy/sp_vcr.git
+      ref: 0.2.0
+  widgetbook: 3.21.0
+  widgetbook_annotation: 3.10.0
+  widgetbook_generator: 3.21.0
 
 flutter_launcher_icons:
   android: "launcher_icon"
@@ -94,16 +113,19 @@ flutter_launcher_icons:
 flutter:
   uses-material-design: true
   assets:
+    - assets/certs/
     - assets/images/
     - assets/images/onboarding/
     - assets/images/logos/
     - assets/images/gifs/
     - assets/translations/
     - assets/markdown/
+    - assets/icons/brand/LICENSE
+    - lib/generated/brand_icons/ATTRIBUTION.md
   fonts:
     - family: BrandIcons
       fonts:
-        - asset: assets/fonts/BrandIcons.ttf
+        - asset: lib/generated/brand_icons/fonts/BrandIcons.otf
     - family: RobotoMono
       fonts:
         - asset: assets/fonts/RobotoMono-VariableFont_wght.ttf

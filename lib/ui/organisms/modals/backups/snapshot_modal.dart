@@ -22,6 +22,7 @@ class SnapshotModal extends StatefulWidget {
   });
 
   final Backup snapshot;
+
   final ScrollController scrollController;
 
   @override
@@ -34,8 +35,10 @@ class _SnapshotModalState extends State<SnapshotModal> {
 
   @override
   Widget build(final BuildContext context) {
-    final List<String> busyServices =
-        context.watch<ServerJobsBloc>().state.busyServices;
+    final List<String> busyServices = context
+        .watch<ServerJobsBloc>()
+        .state
+        .busyServices;
 
     final bool isServiceBusy = busyServices.contains(widget.snapshot.serviceId);
 
@@ -51,7 +54,7 @@ class _SnapshotModalState extends State<SnapshotModal> {
         children: [
           const SizedBox(height: 16),
           Text(
-            'backup.snapshot_modal_heading'.tr(),
+            context.tr('backup.snapshot_modal_heading'),
             style: Theme.of(context).textTheme.headlineSmall,
             textAlign: TextAlign.center,
           ),
@@ -63,14 +66,14 @@ class _SnapshotModalState extends State<SnapshotModal> {
           SnapshotCreationTimeTile(time: widget.snapshot.time),
           SnapshotIdTile(snapshotId: widget.snapshot.id),
           SnapshotCreationReasonTile(
-            reason: widget.snapshot.reason.displayName.tr(),
+            reason: widget.snapshot.reason.displayName.tr(context: context),
           ),
           if (service != null)
             Column(
               children: [
                 const SizedBox(height: 16),
                 Text(
-                  'backup.snapshot_modal_select_strategy'.tr(),
+                  context.tr('backup.snapshot_modal_select_strategy'),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 16),
@@ -84,11 +87,12 @@ class _SnapshotModalState extends State<SnapshotModal> {
                           BackupRestoreStrategy.downloadVerifyOverwrite;
                     });
                   },
-                  title:
-                      'backup.snapshot_modal_download_verify_option_title'.tr(),
-                  subtitle:
-                      'backup.snapshot_modal_download_verify_option_description'
-                          .tr(),
+                  title: context.tr(
+                    'backup.snapshot_modal_download_verify_option_title',
+                  ),
+                  subtitle: context.tr(
+                    'backup.snapshot_modal_download_verify_option_description',
+                  ),
                 ),
                 const SizedBox(height: 8),
                 RadioSelectionCard(
@@ -98,29 +102,28 @@ class _SnapshotModalState extends State<SnapshotModal> {
                       selectedStrategy = BackupRestoreStrategy.inplace;
                     });
                   },
-                  title: 'backup.snapshot_modal_inplace_option_title'.tr(),
-                  subtitle:
-                      'backup.snapshot_modal_inplace_option_description'.tr(),
+                  title: context.tr(
+                    'backup.snapshot_modal_inplace_option_title',
+                  ),
+                  subtitle: context.tr(
+                    'backup.snapshot_modal_inplace_option_description',
+                  ),
                 ),
                 const SizedBox(height: 16),
                 // Restore backup button
                 BrandButton.filled(
-                  onPressed:
-                      isServiceBusy
-                          ? null
-                          : () {
-                            context.read<BackupsBloc>().add(
-                              RestoreBackup(
-                                widget.snapshot.id,
-                                selectedStrategy,
-                              ),
-                            );
-                            Navigator.of(context).pop();
-                            getIt<NavigationService>().showSnackBar(
-                              'backup.restore_started'.tr(),
-                            );
-                          },
-                  title: 'backup.restore'.tr(),
+                  onPressed: isServiceBusy
+                      ? null
+                      : () {
+                          context.read<BackupsBloc>().add(
+                            RestoreBackup(widget.snapshot.id, selectedStrategy),
+                          );
+                          Navigator.of(context).pop();
+                          getIt<NavigationService>().showSnackBar(
+                            context.tr('backup.restore_requested'),
+                          );
+                        },
+                  title: context.tr('backup.restore'),
                 ),
               ],
             )
@@ -129,7 +132,7 @@ class _SnapshotModalState extends State<SnapshotModal> {
               padding: const EdgeInsets.all(16),
               child: InfoBox(
                 isWarning: true,
-                text: 'backup.snapshot_modal_service_not_found'.tr(),
+                text: context.tr('backup.snapshot_modal_service_not_found'),
               ),
             ),
         ],

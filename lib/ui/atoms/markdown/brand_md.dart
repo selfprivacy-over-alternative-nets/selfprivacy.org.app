@@ -1,10 +1,11 @@
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:url_launcher/url_launcher_string.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class BrandMarkdown extends StatefulWidget {
   const BrandMarkdown({required this.fileName, super.key});
@@ -18,19 +19,42 @@ class BrandMarkdown extends StatefulWidget {
 class _BrandMarkdownState extends State<BrandMarkdown> {
   String _mdContent = '';
 
+  String? _loadedPath;
+
   @override
-  void initState() {
-    super.initState();
-    unawaited(_loadMdFile());
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _loadIfChanged();
   }
 
-  Future<void> _loadMdFile() async {
-    final String mdFromFile = await rootBundle.loadString(
-      'assets/markdown/${widget.fileName}-${'locale'.tr()}.md',
-    );
-    setState(() {
-      _mdContent = mdFromFile;
-    });
+  @override
+  void didUpdateWidget(final BrandMarkdown oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _loadIfChanged();
+  }
+
+  void _loadIfChanged() {
+    final locale = context.locale;
+    final path = 'assets/markdown/${widget.fileName}-${locale.languageCode}.md';
+    if (path == _loadedPath) {
+      return;
+    }
+    _loadedPath = path;
+    unawaited(_loadMdFile(path));
+  }
+
+  Future<void> _loadMdFile(final String path) async {
+    String content;
+    try {
+      content = await rootBundle.loadString(path);
+    } on FlutterError {
+      content = await rootBundle.loadString(
+        'assets/markdown/${widget.fileName}-en.md',
+      );
+    }
+    if (mounted && path == _loadedPath) {
+      setState(() => _mdContent = content);
+    }
   }
 
   @override
@@ -40,20 +64,36 @@ class _BrandMarkdownState extends State<BrandMarkdown> {
       shrinkWrap: true,
       styleSheet: markdown,
       selectable: true,
-      onTapLink: (
-        final String text,
-        final String? href,
-        final String title,
-      ) async {
-        if (href != null) {
-          await canLaunchUrlString(href).then((final bool canLaunchURL) async {
-            if (canLaunchURL) {
-              await launchUrlString(href);
+      onTapLink:
+          (final String text, final String? href, final String title) async {
+            if (href == null) {
+              return;
             }
-          });
-        }
-      },
+
+            final Uri? uri = Uri.tryParse(href);
+
+            if (uri == null) {
+              return;
+            }
+
+            await launchUrl(uri, mode: _launchModeForCurrentPlatform());
+          },
       data: _mdContent,
     );
+  }
+
+  LaunchMode _launchModeForCurrentPlatform() {
+    if (kIsWeb) {
+      return LaunchMode.platformDefault;
+    }
+
+    return switch (defaultTargetPlatform) {
+      TargetPlatform.android ||
+      TargetPlatform.iOS ||
+      TargetPlatform.fuchsia => LaunchMode.platformDefault,
+      TargetPlatform.linux ||
+      TargetPlatform.macOS ||
+      TargetPlatform.windows => LaunchMode.externalApplication,
+    };
   }
 }

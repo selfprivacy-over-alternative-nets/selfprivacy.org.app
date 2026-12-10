@@ -1,56 +1,25 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:dio/io.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/logic/models/console_log.dart';
-import 'package:selfprivacy/utils/app_logger.dart';
-import 'package:socks5_proxy/socks_client.dart';
+
+/// Creates a REST client for [options].
+///
+/// Each call must return a client that the API can close independently.
+typedef RestApiClientFactory = Dio Function(BaseOptions options);
 
 abstract class RestApiMap {
-  static final logger = const AppLogger(name: 'rest_api_map').log;
+  RestApiMap({final RestApiClientFactory? clientFactory})
+    : _clientFactory = clientFactory ?? Dio.new;
+
+  final RestApiClientFactory _clientFactory;
 
   Future<Dio> getClient({final BaseOptions? customOptions}) async {
-    final Dio dio = Dio(customOptions ?? (await options));
+    final Dio dio = _clientFactory(customOptions ?? (await options));
     dio.interceptors.add(ConsoleInterceptor());
-    dio.httpClientAdapter = IOHttpClientAdapter(
-      createHttpClient: () {
-        final bool isOnion = rootAddress.endsWith('.onion');
-        final HttpClient client = HttpClient();
-        client.badCertificateCallback = (
-          final X509Certificate cert,
-          final String host,
-          final int port,
-        ) => true;
-        if (isOnion) {
-          // Use SOCKS5 proxy for .onion domains
-          // Linux: Tor daemon on 9050
-          // Android: Orbot on 9050
-          SocksTCPClient.assignToHttpClientWithSecureOptions(client, [
-            ProxySettings(InternetAddress.loopbackIPv4,
-                const int.fromEnvironment('SOCKS_PORT', defaultValue: 9050)),
-          ],
-            onBadCertificate: (final X509Certificate certificate) => true,
-          );
-        }
-        return client;
-      },
-    );
 
-    dio.interceptors.add(
-      InterceptorsWrapper(
-        onError: (
-          final DioException exception,
-          final ErrorInterceptorHandler handler,
-        ) {
-          logger('got dio exception:', error: exception);
-
-          return handler.next(exception);
-        },
-      ),
-    );
     return dio;
   }
 
@@ -58,7 +27,6 @@ abstract class RestApiMap {
 
   String get rootAddress;
 
-  abstract final bool hasLogger;
   abstract final bool isWithToken;
 
   ValidateStatus? validateStatus;

@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:selfprivacy/config/get_it_config.dart';
-import 'package:selfprivacy/logic/get_it/resources_model.dart';
+import 'package:selfprivacy/logic/cubit/app_readiness/app_readiness_cubit.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 
 class DomainStringConfigItem extends StatefulWidget {
@@ -67,8 +67,7 @@ class _DomainStringConfigItemState extends State<DomainStringConfigItem> {
 
   @override
   Widget build(final BuildContext context) {
-    final String domain =
-        getIt<ResourcesModel>().serverDomain?.domainName ?? '';
+    final String domain = context.watch<AppReadinessCubit>().state.domain;
 
     return Column(
       children: [
@@ -78,37 +77,37 @@ class _DomainStringConfigItemState extends State<DomainStringConfigItem> {
             labelText: widget.configItem.description,
             hintText: widget.configItem.value,
             suffixText: '.$domain',
-            counter:
-                _controller.text != widget.configItem.value
-                    ? InkWell(
-                      onTap: () {
-                        _controller.text = widget.configItem.value;
-                      },
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Text(
-                            'service_page.modified'.tr(),
-                            style: Theme.of(
-                              context,
-                            ).textTheme.labelSmall?.copyWith(
-                              color: Theme.of(context).colorScheme.primary,
-                            ),
-                          ),
-                          const Gap(8),
-                          Icon(
-                            Icons.undo_outlined,
-                            size: 16,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
-                        ],
-                      ),
-                    )
-                    : Text(' ', style: Theme.of(context).textTheme.labelSmall),
+            counter: _controller.text != widget.configItem.value
+                ? InkWell(
+                    onTap: () {
+                      _controller.text = widget.configItem.value;
+                    },
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          context.tr('service_page.modified'),
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
+                        ),
+                        const Gap(8),
+                        Icon(
+                          Icons.undo_outlined,
+                          size: 16,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                      ],
+                    ),
+                  )
+                : Text(' ', style: Theme.of(context).textTheme.labelSmall),
             border: const OutlineInputBorder(),
-            errorText: _isValid ? null : 'service_page.invalid_input'.tr(),
+            errorText: _isValid
+                ? null
+                : context.tr('service_page.invalid_input'),
           ),
         ),
       ],

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
@@ -16,20 +15,24 @@ import 'package:selfprivacy/logic/providers/backups_providers/backups_provider_f
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider_factory.dart';
 import 'package:selfprivacy/logic/providers/provider_settings.dart';
 import 'package:selfprivacy/logic/providers/providers_controller.dart';
+import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider_factory.dart';
 
 part 'tokens_event.dart';
 part 'tokens_state.dart';
 
 class TokensBloc extends Bloc<TokensEvent, TokensState> {
-  TokensBloc() : super(const TokensInitial()) {
+  TokensBloc({
+    final ServerProvider Function(ServerProviderSettings)? createServerProvider,
+  }) : _createServerProvider =
+           createServerProvider ??
+           ServerProviderFactory.createServerProviderInterface,
+       super(const TokensInitial()) {
     on<RevalidateTokens>(validateTokens, transformer: droppable());
     on<AddServerProviderToken>(addServerProviderCredential);
+    on<AddBackupsProviderCredential>(addBackupsProviderCredential);
+    on<RemoveBackupsProviderCredential>(removeBackupsProviderCredential);
     on<ServerSelectedForProviderToken>(connectServerToProviderToken);
-    on<RefreshServerApiTokenEvent>(
-      refreshServerApiToken,
-      transformer: droppable(),
-    );
 
     add(const RevalidateTokens());
 
@@ -92,26 +95,32 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
   Future<TokenStatus> _validateServerProviderToken(
     final ServerProviderCredential credential,
   ) async {
+    final bearerToken = credential.bearerToken;
+    if (bearerToken == null) {
+      return TokenStatus.invalid;
+    }
     final ServerProviderSettings settings = ServerProviderSettings(
       provider: credential.provider,
-      token: credential.token,
-      isAuthorized: true,
+      credentials: credential.credentials,
     );
-    final serverProvider = ServerProviderFactory.createServerProviderInterface(
-      settings,
-    );
+    final serverProvider = _createServerProvider(settings);
     // First, we check if the token works at all
     final basicInitCheckResult = await serverProvider.tryInitApiByToken(
-      credential.token,
+      bearerToken,
     );
     if (!basicInitCheckResult.data) {
       return TokenStatus.invalid;
     }
     // Now, if there are associated servers, check if we have access to them
-    if (credential.associatedServerIds.isNotEmpty) {
+    if (credential.associatedServerUuids.isNotEmpty) {
       final servers = (await serverProvider.getServers()).data;
-      for (final serverId in credential.associatedServerIds) {
-        if (!servers.any((final server) => server.id == serverId)) {
+      for (final serverUuid in credential.associatedServerUuids) {
+        final localServer = getIt<ResourcesModel>().servers
+            .where((final server) => server.uuid == serverUuid)
+            .firstOrNull;
+        final providerId = localServer?.hostingDetails.providerId;
+        if (providerId == null ||
+            !servers.any((final server) => server.providerId == providerId)) {
           return TokenStatus.noAccess;
         }
       }
@@ -125,11 +134,15 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
     final DnsProviderSettings settings = DnsProviderSettings(
       provider: credential.provider,
       token: credential.token,
+      tokenId: credential.tokenId,
+      url: credential.url,
+      tenant: credential.tenant,
+      secondaryToken: credential.secondaryToken,
       isAuthorized: true,
     );
     final dnsProvider = DnsProviderFactory.createDnsProviderInterface(settings);
     final basicInitCheckResult = await dnsProvider.tryInitApiByToken(
-      credential.token,
+      credential,
     );
     if (!basicInitCheckResult.data) {
       return TokenStatus.invalid;
@@ -175,64 +188,63 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
 
     final ServerProviderSettings settings = ServerProviderSettings(
       provider: event.serverProviderCredential.provider,
-      token: event.serverProviderCredential.token,
-      isAuthorized: true,
+      credentials: event.serverProviderCredential.credentials,
     );
     ProvidersController.initServerProvider(settings);
+  }
+
+  Future<void> addBackupsProviderCredential(
+    final AddBackupsProviderCredential event,
+    final Emitter<TokensState> emit,
+  ) async {
+    // TODO(inex): Validate token
+    await getIt<ResourcesModel>().addBackupsCredential(event.credential);
+
+    final BackupsProviderSettings settings = BackupsProviderSettings(
+      provider: event.credential.provider,
+      token: event.credential.applicationKey,
+      tokenId: event.credential.keyId,
+      isAuthorized: true,
+    );
+
+    ProvidersController.initBackupsProvider(settings);
+  }
+
+  Future<void> removeBackupsProviderCredential(
+    final RemoveBackupsProviderCredential event,
+    final Emitter<TokensState> emit,
+  ) async {
+    await getIt<ResourcesModel>().removeBackupsCredential(event.credential);
+    ProvidersController.clearBackupsProvider();
   }
 
   Future<void> connectServerToProviderToken(
     final ServerSelectedForProviderToken event,
     final Emitter<TokensState> emit,
   ) async {
-    await getIt<ResourcesModel>().associateServerWithToken(
-      event.providerServer.id,
-      event.serverProviderCredential.token,
+    await getIt<ResourcesModel>().associateServerWithCredential(
+      event.server.uuid,
+      event.serverProviderCredential.uuid,
     );
     final Server newServerData = Server(
+      uuid: event.server.uuid,
       domain: event.server.domain,
-      hostingDetails: ServerHostingDetails(
+      hostingDetails: event.server.hostingDetails.copyWith(
         ip4: event.providerServer.ip,
-        id: event.providerServer.id,
+        providerId: event.providerServer.providerId,
         createTime: event.providerServer.created,
         volume: ServerProviderVolume(
-          id: 0,
+          id: null,
           name: 'recovered_volume',
           sizeByte: 0,
-          serverId: event.providerServer.id,
+          serverId: event.providerServer.providerId,
           linuxDevice: '',
         ),
-        apiToken: event.server.hostingDetails.apiToken,
         provider: event.serverProviderCredential.provider,
         serverLocation: event.providerServer.location,
-        serverType: event.server.hostingDetails.serverType,
       ),
     );
-    await getIt<ResourcesModel>().updateServerByDomain(newServerData);
-  }
-
-  Future<void> refreshServerApiToken(
-    final RefreshServerApiTokenEvent event,
-    final Emitter<TokensState> emit,
-  ) async {
-    final (success, newToken) =
-        await getIt<ApiConnectionRepository>().refreshDeviceToken();
-    if (!success) {
-      getIt<NavigationService>().showSnackBar(
-        'devices.refresh_token_alert.failed_to_refresh_token'.tr(),
-      );
-      return;
-    }
-    final Server serverDetails = state.servers.first;
-    final hostingDetails = serverDetails.hostingDetails.copyWith(
-      apiToken: newToken,
-    );
-    await getIt<ResourcesModel>().updateServerByDomain(
-      Server(hostingDetails: hostingDetails, domain: serverDetails.domain),
-    );
-    getIt<NavigationService>().showSnackBar(
-      'devices.refresh_token_alert.success_refresh_token'.tr(),
-    );
+    await getIt<ResourcesModel>().updateServerByUuid(newServerData);
   }
 
   @override
@@ -242,4 +254,5 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
   }
 
   late StreamSubscription _resourcesModelSubscription;
+  final ServerProvider Function(ServerProviderSettings) _createServerProvider;
 }

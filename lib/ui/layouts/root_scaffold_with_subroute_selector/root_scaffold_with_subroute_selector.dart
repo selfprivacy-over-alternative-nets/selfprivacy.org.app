@@ -20,43 +20,67 @@ class RootScaffoldWithSubrouteSelector extends StatelessWidget {
   const RootScaffoldWithSubrouteSelector({
     required this.child,
     required this.destinations,
+    this.showNavigation = true,
     this.showBottomBar = true,
     this.showFab = true,
+    this.jobsButton,
+    this.activeRouter,
     super.key,
   });
 
   final Widget child;
+  final bool showNavigation;
   final bool showBottomBar;
   final List<RouteDestination> destinations;
   final bool showFab;
+  final Widget? jobsButton;
+  final StackRouter? activeRouter;
 
   @override
   Widget build(final BuildContext context) => Scaffold(
-    appBar:
-        Breakpoints.mediumAndUp.isActive(context)
-            ? _RootAppBar(
-              title: getRouteTitle(context.router.current.name).tr(),
-            )
-            : null,
+    appBar: showNavigation && Breakpoints.mediumAndUp.isActive(context)
+        ? _RootAppBar(
+            title: getRouteTitle(
+              (activeRouter ?? context.router).current.name,
+            ).tr(context: context),
+            router: activeRouter,
+          )
+        : null,
     endDrawer: const SupportDrawer(),
     endDrawerEnableOpenDragGesture: false,
-    body: Row(
-      children: [
-        if (Breakpoints.medium.isActive(context))
-          _NavigationRail(subroutes: destinations, showFab: showFab)
-        else if (Breakpoints.large.isActive(context))
-          _NavigationDrawer(subroutes: destinations, showFab: showFab),
-        Expanded(child: child),
-      ],
+    body: Offstage(
+      offstage: !showNavigation,
+      child: Row(
+        children: [
+          if (showNavigation && Breakpoints.medium.isActive(context))
+            _NavigationRail(
+              subroutes: destinations,
+              showFab: showFab,
+              jobsButton: jobsButton,
+            )
+          else if (showNavigation && Breakpoints.large.isActive(context))
+            _NavigationDrawer(
+              subroutes: destinations,
+              showFab: showFab,
+              jobsButton: jobsButton,
+            ),
+          Expanded(child: child),
+        ],
+      ),
     ),
-    bottomNavigationBar: _BottomTabBar(
-      key: const ValueKey('bottomBar'),
-      subroutes: destinations,
-      hidden: !(Breakpoints.small.isActive(context) && showBottomBar),
-    ),
+    bottomNavigationBar: showNavigation
+        ? _BottomTabBar(
+            key: const ValueKey('bottomBar'),
+            subroutes: destinations,
+            hidden: !(Breakpoints.small.isActive(context) && showBottomBar),
+          )
+        : null,
     floatingActionButton:
-        showFab && Breakpoints.small.isActive(context) && showBottomBar
-            ? const BrandFab()
-            : null,
+        showNavigation &&
+            showFab &&
+            Breakpoints.small.isActive(context) &&
+            showBottomBar
+        ? jobsButton ?? const BrandFab()
+        : null,
   );
 }

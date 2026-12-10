@@ -24,20 +24,20 @@ class CreateBackupCheckboxItem extends StatelessWidget {
   Widget build(final BuildContext context) {
     final List<Widget> descriptionWidgets = [];
     if (busy) {
-      descriptionWidgets.add(Text('backup.service_busy'.tr()));
+      descriptionWidgets.add(Text(context.tr('backup.service_busy')));
     } else {
       descriptionWidgets
         ..add(
           Text(
-            'service_page.uses'.tr(
+            context.tr(
+              'service_page.uses',
               namedArgs: {
                 'usage': service.storageUsage.used.toString(),
-                'volume':
-                    context
-                        .read<VolumesBloc>()
-                        .state
-                        .getVolume(service.storageUsage.volume ?? '')
-                        .displayName,
+                'volume': context
+                    .read<VolumesBloc>()
+                    .state
+                    .getVolume(service.storageUsage.volume ?? '')
+                    .displayName,
               },
             ),
             style: Theme.of(context).textTheme.labelMedium?.copyWith(

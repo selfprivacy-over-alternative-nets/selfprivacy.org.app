@@ -1,31 +1,82 @@
 import 'package:get_it/get_it.dart';
+import 'package:hive_ce/hive.dart';
+import 'package:selfprivacy/config/hive_config.dart';
+import 'package:selfprivacy/logic/api_maps/graphql_maps/graphql_transport.dart';
+import 'package:selfprivacy/logic/api_maps/tls_policy.dart';
+import 'package:selfprivacy/logic/connection/server_connection_hub.dart';
 import 'package:selfprivacy/logic/get_it/api_config.dart';
-import 'package:selfprivacy/logic/get_it/api_connection_repository.dart';
 import 'package:selfprivacy/logic/get_it/console_model.dart';
+import 'package:selfprivacy/logic/get_it/developer_settings_model.dart';
 import 'package:selfprivacy/logic/get_it/navigation.dart';
 import 'package:selfprivacy/logic/get_it/resources_model.dart';
 
 export 'package:selfprivacy/logic/get_it/api_config.dart';
-export 'package:selfprivacy/logic/get_it/api_connection_repository.dart';
 export 'package:selfprivacy/logic/get_it/console_model.dart';
+export 'package:selfprivacy/logic/get_it/developer_settings_model.dart';
 export 'package:selfprivacy/logic/get_it/navigation.dart';
 
 final GetIt getIt = GetIt.instance;
 
-Future<void> getItSetup() async {
+GraphQLTransport createGraphQLTransport({
+  required final GraphQLDomainProvider domainProvider,
+  final GraphQLTokenProvider? tokenProvider,
+  final GraphQLAuthFailureHandler? onAuthFailure,
+  final void Function(GraphQLTransportEvent)? onEvent,
+  final void Function()? beforeRequest,
+  final TlsPolicy tlsPolicy = TlsPolicy.strict,
+}) => GraphQLTransport(
+  domainProvider: domainProvider,
+  tokenProvider: tokenProvider,
+  onAuthFailure: onAuthFailure,
+  onEvent: onEvent,
+  beforeRequest: beforeRequest,
+  localeProvider: () => getIt<ApiConfigModel>().localeCode,
+  tlsContext: getIt<TlsContext>(),
+  tlsPolicy: tlsPolicy,
+  consoleLog: getIt<ConsoleModel>().log,
+);
+
+/// [startConnections]: false leaves the server connections to [ServerConnectionHub.start] (this fork's main() first
+/// sets a debug build up for its own server, lib/config/fork_dev_setup.dart).
+Future<void> getItSetup({final bool startConnections = true}) async {
+  final developerSettings = DeveloperSettingsModel();
+  final consoleModel = ConsoleModel();
+  final tlsContext = TlsContext(
+    developerSettings,
+    consoleLog: consoleModel.log,
+  );
+  final resourcesModel = ResourcesModel()..init();
+  await tlsContext.loadStagingRoots();
+
   getIt
+    ..registerSingleton<DeveloperSettingsModel>(developerSettings)
+    ..registerSingleton<TlsContext>(tlsContext)
     ..registerSingleton<NavigationService>(NavigationService())
-    ..registerSingleton<ConsoleModel>(ConsoleModel())
-    ..registerSingleton<ResourcesModel>(ResourcesModel()..init())
+    ..registerSingleton<ConsoleModel>(consoleModel)
+    ..registerSingleton<ResourcesModel>(
+      resourcesModel,
+      dispose: (final ResourcesModel model) => model.dispose(),
+    )
     ..registerSingleton<WizardDataModel>(WizardDataModel()..init());
 
-  // The connection is registered here but NOT started: its first request (ApiConnectionRepository.init) goes to
-  // the configured server, and main() may still replace the server saved from an earlier run (a debug build
-  // made for another server). main() starts it once the server is settled.
   final apiConfigModel = ApiConfigModel();
+  final settings = Hive.box(BNames.appSettingsBox);
+  final hub = ServerConnectionHub(
+    resourcesModel: resourcesModel,
+    activeServerUuid: settings.get(BNames.activeServerUuid) as String?,
+    persistSelection: (final uuid) => uuid == null
+        ? settings.delete(BNames.activeServerUuid)
+        : settings.put(BNames.activeServerUuid, uuid),
+  );
   getIt
     ..registerSingleton<ApiConfigModel>(apiConfigModel)
-    ..registerSingleton<ApiConnectionRepository>(ApiConnectionRepository());
+    ..registerSingleton<ServerConnectionHub>(
+      hub,
+      dispose: (final hub) => hub.dispose(),
+    );
 
   await getIt.allReady();
+  if (startConnections) {
+    hub.start();
+  }
 }

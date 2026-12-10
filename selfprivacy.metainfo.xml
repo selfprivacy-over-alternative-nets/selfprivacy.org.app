@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>selfprivacy</id>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <content_rating type="oars-1.1" />
+
+  <name>SelfPrivacy</name>
+  <developer id="org.selfprivacy">
+    <name>SelfPrivacy</name>
+  </developer>
+
+  <url type="bugtracker">https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues</url>
+  <url type="homepage">https://selfprivacy.org/</url>
+  <url type="contact">https://forum.selfprivacy.org/</url>
+  <url type="faq">https://selfprivacy.org/docs</url>
+  <url type="translate">https://weblate.selfprivacy.org/</url>
+  <url type="vcs-browser">https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>https://selfprivacy.org/images/flathub/08.png</image>
+      <caption>Home screen showing the jobs list, server, DNS, and backups configuration buttons</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://selfprivacy.org/images/flathub/09.png</image>
+      <caption>Server stats screen that shows disk and CPU usage, with a button to access the server's settings</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://selfprivacy.org/images/flathub/10.png</image>
+      <caption>More verbose screen that shows used disk storage per each installed service</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://selfprivacy.org/images/flathub/11.png</image>
+      <caption>Services screen to configure individual installed services</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://selfprivacy.org/images/flathub/13.png</image>
+      <caption>Service's screen to manipulate its' settings: start/restart/stop, delete, backup etc.</caption>
+    </screenshot>
+  </screenshots>
+
+  <summary>SelfPrivacy app allows you to set up self-hosted services and manage them</summary>
+  <description><p>SelfPrivacy is a platform on your cloud hosting that allows to deploy your own private services and control them using a mobile application.</p></description>
+
+  <launchable type="desktop-id">selfprivacy.desktop</launchable>
+
+  <releases>
+    <release version="0.14.0" date="2026-12-07">
+      <description>
+        <p><em>Features</em></p>
+        <ul>
+          <li>Server update channel selection (#765)</li>
+          <li>Jobs are now Operations, and the operations screen now keeps track of every action in the app (#759)</li>
+          <li>Set minimum requirements for new SSO credentials (select between just password, MFA and passkey options) (#766, #781)</li>
+          <li>Add server-side OpenTelemetry settings (#767)</li>
+          <li>Allow using the device time zone in server settings (#765)</li>
+          <li>Search time zones by city, name, or GMT offset (#765)</li>
+          <li>DNS status page can now be refreshed (#781)</li>
+        </ul>
+        <p><em>Bug Fixes</em></p>
+        <ul>
+          <li>Check that the DNS token grants access to the domain when you connect to an existing server (#781)</li>
+          <li>Show an animated progress bar while a server rebuild or upgrade runs without a reported percentage (#781)</li>
+          <li>Keep finished jobs visible if the app cannot dismiss them (#781)</li>
+          <li>Use more specific names for operations such as restoring a backup or restarting a service (#771)</li>
+          <li>Report revoked server tokens as unauthorized (#743)</li>
+          <li>Show an accurate message when a new device authorization request returns no data (#759)</li>
+          <li>Open the operation progress panel as soon as you submit an operation (#759)</li>
+          <li>Close the confirmation dialog correctly when you delete a user (#759)</li>
+          <li>List Kanidm groups without an associated service under Other groups (#770)</li>
+          <li>Use 30 days for the monthly resource charts (#771)</li>
+          <li>Calculate average CPU and memory usage correctly in the resource charts (#771)</li>
+          <li>Correct the network usage units in DigitalOcean charts (#739)</li>
+          <li>Show the country and flag for newer DigitalOcean regions (#782)</li>
+          <li>Explain which permission the DigitalOcean API token needs to list server regions (#740)</li>
+          <li>Handle missing or invalid public IPv4 addresses in DigitalOcean server responses (#740)</li>
+          <li>Report incomplete volume data from DigitalOcean (#740)</li>
+          <li>Load DigitalOcean DNS records with missing optional fields (#740)</li>
+          <li>Recognize Hetzner volume attachments with the current provider API (#768, resolves #764)</li>
+          <li>Retry loading storage volumes after a provider lookup fails (#759)</li>
+          <li>During failed setup, use provider IDs to clean up only the server and volumes created by that setup attempt (#774)</li>
+          <li>Warn you to check your provider account when the app cannot confirm whether setup created a billable resource (#775)</li>
+          <li>Save reused backup credentials before configuring backup storage on the server (#759)</li>
+          <li>Keep the app from crashing when you enter a short DNS token (#769)</li>
+          <li>Detect a missing DKIM record on the DNS status page (#781)</li>
+          <li>Report when the DNS provider rejects creation of a DKIM record (#776)</li>
+          <li>Load all pages of DNS results from Cloudflare, deSEC, and DigitalOcean (#776)</li>
+          <li>Handle TXT record values correctly in Cloudflare (#776)</li>
+          <li>Handle TXT record values correctly in deSEC (#776)</li>
+          <li>Keep the correct MX record priorities in DigitalOcean DNS (#776)</li>
+          <li>Match Porkbun DNS records correctly when checking or repairing DNS (#776)</li>
+          <li>Respect the Porkbun API rate limits during DNS updates (#776)</li>
+          <li>Update open screens when you change the app language (#782)</li>
+          <li>Hide the operations button until you connect to a server (#744)</li>
+          <li>Keep the server setup illustration from growing too large on wide screens (#782)</li>
+        </ul>
+        <p><em>Refactor</em></p>
+        <ul>
+          <li>Keep server connections open when you switch between saved servers (#759)</li>
+          <li>Refresh server data affected by a completed job automatically (#759)</li>
+          <li>Store backup settings separately for each server (#759)</li>
+          <li>Limit the width of full-page forms and selection screens on wide displays (#765)</li>
+        </ul>
+        <p><em>Build &amp; Packaging</em></p>
+        <ul>
+          <li>Update the AppImage runtime to the September 2026 build (#759)</li>
+          <li>Update the Flatpak build SDK and runtime</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.7" date="2026-06-28">
+      <description>
+        <p>Note: versions 0.13.5 and 0.13.6 were only published on iOS. This changelog includes changes between 0.13.4 and 0.13.7.</p>
+        <p><em>Features</em></p>
+        <ul>
+        <li><em>Porkbun DNS provider support</em> (#677, resolves #507)</li>
+        <li><em>Automatic server token rotation</em> (#686)</li>
+        <li>Allow installing a server without Backblaze credentials (backups can be configured later)</li>
+        <li>Allow entering a new volume size manually when extending storage (#652, resolves #174)</li>
+        </ul>
+        <p><em>Bug Fixes</em></p>
+        <ul>
+        <li>Do not silently mint a new encryption key when the existing one cannot be loaded — prevents accidental data loss (#693)</li>
+        <li>Fix refetch TTL being a no-op, which caused the app to refresh everything every 10 seconds (#686)</li>
+        <li>Filter out Hetzner tiers that are no longer available, and sort the list by price (#681, resolves #665)</li>
+        <li>Improve job subscription teardown (#686)</li>
+        <li>Fix Hive failing to find its path on Linux, which resulted in a black screen (#687)</li>
+        <li>Fix unclickable hyperlinks in Markdown instructions on Flatpak builds (#674, resolves #578)</li>
+        <li>Re-enable APK compression after the Flutter update inflated APK size to ~80 MB (#694)</li>
+        <li>Report the correct app version on Flatpak and Windows builds (resolves #503)</li>
+        </ul>
+        <p><em>Refactor</em></p>
+        <ul>
+        <li>Detach non-setup layers of the UI from <code>ServerInstallationCubit</code> — a step towards retiring it as the global app status source of truth (#685)</li>
+        <li>Properly dispose subscriptions when rotating the GraphQL token (#686)</li>
+        <li>Fix potential cold start issues (#686)</li>
+        <li>Return <code>null</code> instead of empty lists on failures so callers can distinguish &quot;empty&quot; from &quot;errored&quot; (#686)</li>
+        </ul>
+        <p><em>Build &amp; Packaging</em></p>
+        <ul>
+        <li><em>Major CI rehaul: the entire build pipeline is now driven by a Nix flake</em> (#680, #684, resolves #498, #383)</li>
+        <li>Linux: native Nix package, portable build targeting glibc 2.28, AppImage, DEB, RPM, Arch Linux, Snap, and Flatpak packages</li>
+        <li>Windows: ZIP and unsigned MSIX packages</li>
+        <li>macOS and iOS: unsigned builds produced in CI (#682)</li>
+        <li>Android: signed Google Play, F-Droid, and Standalone APK/AAB releases built via gradle2nix</li>
+        <li>Update Flutter to 3.35 (#664, #671)</li>
+        <li>Flake maintenance and upgrades for building on current nixpkgs (#660)</li>
+        <li>Reformat the project to the new styling rules</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

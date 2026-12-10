@@ -1,33 +1,27 @@
-// ignore_for_file: unnecessary_lambdas
-
 import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:selfprivacy/logic/api_maps/generic_result.dart';
+import 'package:selfprivacy/logic/api_maps/rest_maps/http_link_header.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
-import 'package:selfprivacy/logic/models/json/dns_providers/desec_dns_info.dart';
-import 'package:selfprivacy/utils/app_logger.dart';
+import 'package:selfprivacy/logic/models/json/dns_providers/desec/desec_dns_info.dart';
 
 class DesecApi extends RestApiMap {
   DesecApi({
     this.token = '',
-    this.hasLogger = false,
     this.isWithToken = true,
     this.customToken,
+    super.clientFactory,
   }) : assert(
          !isWithToken || token.isNotEmpty,
          'Desec API requires a token to be set when isWithToken is true.',
        );
 
   @override
-  final bool hasLogger;
-  @override
   final bool isWithToken;
 
   final String token;
   final String? customToken;
-
-  static final logger = const AppLogger(name: 'desec_api_map').log;
 
   @override
   BaseOptions get options {
@@ -67,15 +61,13 @@ class DesecApi extends RestApiMap {
         '',
         options: Options(
           followRedirects: false,
-          validateStatus:
-              (final status) =>
-                  status != null && (status >= 200 || status == 401),
+          validateStatus: (final status) =>
+              status != null && (status >= 200 || status == 401),
           headers: {'Authorization': 'Token $token'},
         ),
       );
       await Future.delayed(const Duration(seconds: 1));
     } catch (e) {
-      logger('Error validating Desec API token', error: e);
       isValid = false;
       message = e.toString();
     } finally {
@@ -103,18 +95,16 @@ class DesecApi extends RestApiMap {
   Future<GenericResult<List<DesecDomain>>> getDomains() async {
     List<DesecDomain> domains = [];
 
-    late final Response? response;
+    Response? response;
     final Dio client = await getClient();
     try {
-      response = await client.get('');
-      await Future.delayed(const Duration(seconds: 1));
-      domains =
-          // ignore: avoid_dynamic_calls
-          response.data!
-              .map<DesecDomain>((final e) => DesecDomain.fromJson(e))
-              .toList();
+      domains = await _getAllPages(
+        client: client,
+        path: '',
+        parse: DesecDomain.fromJson,
+        onResponse: (final value) => response = value,
+      );
     } catch (e) {
-      logger('Error fetching Desec domains', error: e);
       return GenericResult(
         success: false,
         data: domains,
@@ -128,8 +118,8 @@ class DesecApi extends RestApiMap {
     return GenericResult(
       success: true,
       data: domains,
-      code: response.statusCode,
-      message: response.statusMessage,
+      code: response?.statusCode,
+      message: response?.statusMessage,
     );
   }
 
@@ -147,7 +137,6 @@ class DesecApi extends RestApiMap {
       );
       await Future.delayed(const Duration(seconds: 1));
     } catch (e) {
-      logger('Error creating multiple Desec DNS records', error: e);
       return GenericResult(success: false, data: null, message: e.toString());
     } finally {
       close(client);
@@ -170,7 +159,6 @@ class DesecApi extends RestApiMap {
       );
       await Future.delayed(const Duration(seconds: 1));
     } catch (e) {
-      logger('Error updating Desec DNS records', error: e);
       return GenericResult(success: false, data: null, message: e.toString());
     } finally {
       close(client);
@@ -189,15 +177,13 @@ class DesecApi extends RestApiMap {
 
     final Dio client = await getClient();
     try {
-      response = await client.get(url);
-      await Future.delayed(const Duration(seconds: 1));
-      allRecords =
-          // ignore: avoid_dynamic_calls
-          response.data!
-              .map<DesecDnsRecord>((final e) => DesecDnsRecord.fromJson(e))
-              .toList();
+      allRecords = await _getAllPages(
+        client: client,
+        path: url,
+        parse: DesecDnsRecord.fromJson,
+        onResponse: (final value) => response = value,
+      );
     } catch (e) {
-      logger('Error fetching Desec DNS records for $domainName', error: e);
       return GenericResult(
         data: allRecords,
         success: false,
@@ -209,5 +195,38 @@ class DesecApi extends RestApiMap {
     }
 
     return GenericResult(data: allRecords, success: true);
+  }
+
+  Future<List<T>> _getAllPages<T>({
+    required final Dio client,
+    required final String path,
+    required final T Function(Map<String, dynamic>) parse,
+    final void Function(Response<dynamic>)? onResponse,
+  }) async {
+    final result = <T>[];
+    final seen = <Uri>{};
+    final initial = Options()
+        .compose(client.options, path)
+        .uri
+        .replace(queryParameters: {'cursor': ''});
+    Uri? next = initial;
+    while (next != null) {
+      if (next.origin != initial.origin ||
+          next.path != initial.path ||
+          !seen.add(next)) {
+        throw const FormatException('deSEC returned invalid pagination.');
+      }
+      final response = await client.get<dynamic>(next.toString());
+      onResponse?.call(response);
+      await Future<void>.delayed(const Duration(seconds: 1));
+      result.addAll(
+        (response.data as List<dynamic>).map(
+          (final item) => parse(item as Map<String, dynamic>),
+        ),
+      );
+      final link = nextPageLink(response.headers['link'] ?? const []);
+      next = link == null ? null : next.resolveUri(link);
+    }
+    return result;
   }
 }

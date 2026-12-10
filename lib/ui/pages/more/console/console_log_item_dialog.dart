@@ -31,16 +31,14 @@ extension on ConsoleLog {
       _DataRow('${log.data}'),
     ],
     (final GraphQlRequestConsoleLog log) => [
-      // // context
-      // if (log.context != null) ...[
-      //   const _SectionRow('console_page.context'),
-      //   _DataRow('${log.context}'),
-      // ],
       const _SectionRow('console_page.operation'),
       if (log.operation != null) ...[
-        _KeyValueRow('console_page.operation_type'.tr(), log.operationType),
         _KeyValueRow(
-          'console_page.operation_name'.tr(),
+          context.tr('console_page.operation_type'),
+          log.operationType,
+        ),
+        _KeyValueRow(
+          context.tr('console_page.operation_name'),
           log.operation?.operationName,
         ),
         const Divider(),
@@ -55,9 +53,6 @@ extension on ConsoleLog {
       ],
     ],
     (final GraphQlResponseConsoleLog log) => [
-      // // context
-      // const _SectionRow('console_page.context'),
-      // _DataRow('${log.context}'),
       // data
       if (log.data != null) ...[
         const _SectionRow('console_page.data'),
@@ -68,16 +63,19 @@ extension on ConsoleLog {
       if (log.errors?.isNotEmpty ?? false) ...[
         const _SectionRow('console_page.errors'),
         for (final entry in log.errors!) ...[
-          _KeyValueRow('${'console_page.error_message'.tr()}: ', entry.message),
-          _KeyValueRow('${'console_page.error_path'.tr()}: ', '${entry.path}'),
+          _KeyValueRow('${context.tr('console_page.error')}: ', entry.message),
+          _KeyValueRow(
+            '${context.tr('console_page.error_path')}: ',
+            '${entry.path}',
+          ),
           if (entry.locations?.isNotEmpty ?? false)
             _KeyValueRow(
-              '${'console_page.error_locations'.tr()}: ',
+              '${context.tr('console_page.error_locations')}: ',
               '${entry.locations}',
             ),
           if (entry.extensions?.isNotEmpty ?? false)
             _KeyValueRow(
-              '${'console_page.error_extensions'.tr()}: ',
+              '${context.tr('console_page.error_extensions')}: ',
               '${entry.extensions}',
             ),
           const Divider(),
@@ -110,7 +108,7 @@ class ConsoleItemDialog extends StatelessWidget {
               style: DefaultTextStyle.of(context).style,
               children: <TextSpan>[
                 TextSpan(
-                  text: '${'console_page.logged_at'.tr()}: ',
+                  text: '${context.tr('console_page.logged_at')}: ',
                   style: const TextStyle(),
                 ),
                 TextSpan(
@@ -131,22 +129,21 @@ class ConsoleItemDialog extends StatelessWidget {
     actions: [
       if (log is LogWithRawResponse)
         TextButton(
-          onPressed:
-              () => PlatformAdapter.setClipboard(
-                (log as LogWithRawResponse).rawResponse,
-              ),
-          child: Text('console_page.copy_raw'.tr()),
+          onPressed: () => PlatformAdapter.setClipboard(
+            (log as LogWithRawResponse).rawResponse,
+          ),
+          child: Text(context.tr('console_page.copy_raw')),
         ),
       // A button to copy the request to the clipboard
       if (log.shareableData?.isNotEmpty ?? false)
         TextButton(
           onPressed: () => PlatformAdapter.setClipboard(log.shareableData!),
-          child: Text('console_page.copy'.tr()),
+          child: Text(context.tr('console_page.copy')),
         ),
       // close dialog
       TextButton(
         onPressed: () => Navigator.of(context).pop(),
-        child: Text('basis.close'.tr()),
+        child: Text(context.tr('basis.close')),
       ),
     ],
   );
@@ -171,7 +168,7 @@ class _SectionRow extends StatelessWidget {
         ),
       ),
       child: SelectableText(
-        title.tr(),
+        title.tr(context: context),
         style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 20),
       ),
     ),
@@ -192,24 +189,23 @@ class _KeyValueRow extends StatelessWidget {
   final String? value;
 
   @override
-  Widget build(final BuildContext context) =>
-      hideList.contains(title)
-          ? _ObscuredKeyValueRow(title, value)
-          : Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: SelectableText.rich(
-              TextSpan(
-                style: DefaultTextStyle.of(context).style,
-                children: <TextSpan>[
-                  TextSpan(
-                    text: '$title: ',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  TextSpan(text: value ?? ''),
-                ],
-              ),
+  Widget build(final BuildContext context) => hideList.contains(title)
+      ? _ObscuredKeyValueRow(title, value)
+      : Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: SelectableText.rich(
+            TextSpan(
+              style: DefaultTextStyle.of(context).style,
+              children: <TextSpan>[
+                TextSpan(
+                  text: '$title: ',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                TextSpan(text: value ?? ''),
+              ],
             ),
-          );
+          ),
+        );
 }
 
 class _ObscuredKeyValueRow extends StatefulWidget {
@@ -241,10 +237,9 @@ class _ObscuredKeyValueRowState extends State<_ObscuredKeyValueRow> {
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 TextSpan(
-                  text:
-                      _obscureValue
-                          ? obscuringCharacter * (widget.value?.length ?? 4)
-                          : widget.value ?? '',
+                  text: _obscureValue
+                      ? obscuringCharacter * (widget.value?.length ?? 4)
+                      : widget.value ?? '',
                   style: const TextStyle(
                     fontFeatures: [FontFeature.tabularFigures()],
                   ),

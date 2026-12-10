@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
+import 'package:selfprivacy/logic/cubit/app_readiness/app_readiness_cubit.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 import 'package:selfprivacy/logic/models/state_types.dart';
@@ -9,7 +10,6 @@ import 'package:selfprivacy/ui/atoms/masks/icon_status_mask.dart';
 import 'package:selfprivacy/ui/molecules/chips/support_level_chip.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 import 'package:selfprivacy/utils/launch_url.dart';
-import 'package:selfprivacy/utils/ui_helpers.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class ServicesPageCard extends StatelessWidget {
@@ -18,12 +18,12 @@ class ServicesPageCard extends StatelessWidget {
   final Service service;
   @override
   Widget build(final BuildContext context) {
-    final isReady =
-        context.watch<ServerInstallationCubit>().state
-            is ServerInstallationFinished;
+    final AppReadinessState appReadinessState = context
+        .watch<AppReadinessCubit>()
+        .state;
+    final isReady = appReadinessState is ServerConfigured;
 
-    final config = context.watch<ServerInstallationCubit>().state;
-    final domainName = UiHelpers.getDomainName(config);
+    final domainName = appReadinessState.domain;
 
     StateType getStatus(final ServiceStatus status) {
       switch (status) {
@@ -48,10 +48,9 @@ class ServicesPageCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkResponse(
         highlightShape: BoxShape.rectangle,
-        onTap:
-            isReady
-                ? () => context.pushRoute(ServiceRoute(serviceId: service.id))
-                : null,
+        onTap: isReady
+            ? () => context.pushRoute(ServiceRoute(serviceId: service.id))
+            : null,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -60,21 +59,20 @@ class ServicesPageCard extends StatelessWidget {
               Row(
                 children: [
                   Skeleton.leaf(
-                    child:
-                        service.svgIcon == ''
-                            ? const Icon(Icons.question_mark_outlined, size: 32)
-                            : IconStatusMask(
-                              status: getStatus(service.status),
-                              icon: SvgPicture.string(
-                                service.svgIcon,
-                                width: 32,
-                                height: 32,
-                                colorFilter: const ColorFilter.mode(
-                                  Colors.white,
-                                  BlendMode.srcIn,
-                                ),
+                    child: service.svgIcon == ''
+                        ? const Icon(Icons.question_mark_outlined, size: 32)
+                        : IconStatusMask(
+                            status: getStatus(service.status),
+                            icon: SvgPicture.string(
+                              service.svgIcon,
+                              width: 32,
+                              height: 32,
+                              colorFilter: const ColorFilter.mode(
+                                Colors.white,
+                                BlendMode.srcIn,
                               ),
                             ),
+                          ),
                   ),
                   const Gap(8),
                   Expanded(

@@ -5,27 +5,31 @@ import 'package:hive_ce/hive.dart';
 import 'package:pub_semver/pub_semver.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/config/hive_config.dart';
+import 'package:selfprivacy/logic/api_maps/fork_transport.dart';
+import 'package:selfprivacy/logic/api_maps/graphql_maps/graphql_transport.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_api.dart';
-import 'package:selfprivacy/logic/api_maps/tls_options.dart';
+import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutation_result.dart';
+import 'package:selfprivacy/logic/connection/server_connection_hub.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/logic/get_it/resources_model.dart';
-import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
+import 'package:selfprivacy/logic/models/hive/provider_credentials.dart';
 import 'package:selfprivacy/logic/models/hive/server.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/hive/server_provider_credential.dart';
-import 'package:selfprivacy/logic/models/hive/user.dart';
 import 'package:selfprivacy/logic/models/hive/wizards_data/server_installation_wizard_data.dart';
 import 'package:selfprivacy/logic/models/json/device_token.dart';
 import 'package:selfprivacy/logic/models/json/dns_records.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
 import 'package:selfprivacy/logic/models/server_type.dart';
+import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
+import 'package:selfprivacy/logic/providers/dns_providers/dns_provider_factory.dart';
 import 'package:selfprivacy/logic/providers/provider_settings.dart';
 import 'package:selfprivacy/logic/providers/providers_controller.dart';
-import 'package:selfprivacy/utils/app_logger.dart';
 import 'package:selfprivacy/utils/network_utils.dart';
 import 'package:selfprivacy/utils/platform_adapter.dart';
+import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 
 class IpNotFoundException implements Exception {
   IpNotFoundException(this.message);
@@ -37,11 +41,38 @@ class ServerAuthorizationException implements Exception {
   final String message;
 }
 
-class ServerInstallationRepository {
-  Box box = Hive.box(BNames.serverInstallationBox);
+typedef ServerApiFactory =
+    ServerApi Function({
+      required GraphQLDomainProvider domainProvider,
+      GraphQLTokenProvider? tokenProvider,
+    });
 
-  static final logger =
-      const AppLogger(name: 'server_installation_repository').log;
+ServerApi _createServerApi({
+  required final GraphQLDomainProvider domainProvider,
+  final GraphQLTokenProvider? tokenProvider,
+}) => ServerApi(
+  transport: createGraphQLTransport(
+    domainProvider: domainProvider,
+    tokenProvider: tokenProvider,
+  ),
+);
+
+typedef DeviceNameProvider = Future<String> Function();
+
+class ServerInstallationRepository {
+  ServerInstallationRepository({
+    final ServerApiFactory? serverApi,
+    final DeviceNameProvider? deviceName,
+    final DnsProvider? dnsProvider,
+  }) : _serverApi = serverApi ?? _createServerApi,
+       _dnsProvider = dnsProvider,
+       _deviceName = deviceName ?? (() => PlatformAdapter.deviceName);
+
+  final ServerApiFactory _serverApi;
+  final DeviceNameProvider _deviceName;
+  final DnsProvider? _dnsProvider;
+
+  Box box = Hive.box(BNames.serverInstallationBox);
 
   Future<ServerInstallationState> load() async {
     final ServerInstallationWizardData? wizardData =
@@ -49,14 +80,13 @@ class ServerInstallationRepository {
     final List<Server> servers = getIt<ResourcesModel>().servers;
     final String? providerApiToken = getIt<ResourcesModel>().serverProviderKey;
     final String? location = getIt<ResourcesModel>().serverLocation;
-    final String? dnsApiToken = getIt<ResourcesModel>().dnsProviderKey;
+    final DnsProviderCredential? dnsApiCredential =
+        getIt<ResourcesModel>().dnsProviderCredentials.firstOrNull;
     final String? serverTypeIdentificator = getIt<ResourcesModel>().serverType;
     final ServerDomain? serverDomain = getIt<ResourcesModel>().serverDomain;
     final DnsProviderType? dnsProvider = getIt<ResourcesModel>().dnsProvider;
     final ServerProviderType? serverProvider =
         getIt<ResourcesModel>().serverProvider;
-    final BackupsCredential? backblazeCredential =
-        getIt<ResourcesModel>().backblazeCredential;
     final ServerHostingDetails? serverDetails =
         getIt<ResourcesModel>().serverDetails;
 
@@ -67,8 +97,9 @@ class ServerInstallationRepository {
       ProvidersController.initServerProvider(
         ServerProviderSettings(
           provider: serverProvider ?? serverDetails!.provider,
-          isAuthorized: providerApiToken != null,
-          token: providerApiToken,
+          credentials: providerApiToken == null
+              ? null
+              : BearerTokenCredential(token: providerApiToken),
         ),
       );
     }
@@ -78,9 +109,13 @@ class ServerInstallationRepository {
             serverDomain.provider != DnsProviderType.unknown)) {
       ProvidersController.initDnsProvider(
         DnsProviderSettings(
-          isAuthorized: dnsApiToken != null,
+          isAuthorized: dnsApiCredential != null,
           provider: dnsProvider ?? serverDomain!.provider,
-          token: dnsApiToken,
+          token: dnsApiCredential?.token,
+          tokenId: dnsApiCredential?.tokenId,
+          url: dnsApiCredential?.url,
+          tenant: dnsApiCredential?.tenant,
+          secondaryToken: dnsApiCredential?.secondaryToken,
         ),
       );
     }
@@ -95,25 +130,12 @@ class ServerInstallationRepository {
         );
       } else {
         // We have a server set up, so we load it
-        // For .onion domains, don't verify TLS certificates (self-signed) and allow null DNS/backups
-        final bool isOnion = serverDomain?.domainName.endsWith('.onion') ?? false;
-        TlsOptions.verifyCertificate = !isOnion;
-
-        // For .onion domains, use empty/dummy values for DNS and backups since they don't apply
-        final String effectiveDnsApiToken = dnsApiToken ?? '';
-        final BackupsCredential effectiveBackupsCredential = backblazeCredential ??
-            BackupsCredential(
-              keyId: '',
-              applicationKey: '',
-              provider: BackupsProviderType.none,
-            );
-
         return ServerInstallationFinished(
           providerApiToken: providerApiToken,
           serverTypeIdentificator: serverTypeIdentificator,
-          dnsApiToken: effectiveDnsApiToken,
+          // This fork: none for a server reached without a DNS provider (.onion, a tunnel), see the state.
+          dnsApiCredential: dnsApiCredential,
           serverDomain: serverDomain!,
-          backblazeCredential: effectiveBackupsCredential,
           serverDetails: serverDetails!,
           serverLocation: location,
         );
@@ -126,8 +148,9 @@ class ServerInstallationRepository {
       ProvidersController.initServerProvider(
         ServerProviderSettings(
           provider: wizardData.serverProviderType!,
-          isAuthorized: wizardData.serverProviderKey != null,
-          token: wizardData.serverProviderKey,
+          credentials: wizardData.serverProviderKey == null
+              ? null
+              : BearerTokenCredential(token: wizardData.serverProviderKey!),
         ),
       );
     }
@@ -137,8 +160,12 @@ class ServerInstallationRepository {
       ProvidersController.initDnsProvider(
         DnsProviderSettings(
           provider: wizardData.dnsProviderType!,
-          isAuthorized: wizardData.dnsProviderKey != null,
-          token: wizardData.dnsProviderKey,
+          isAuthorized: wizardData.dnsProviderToken != null,
+          token: wizardData.dnsProviderCredential?.token,
+          tokenId: wizardData.dnsProviderCredential?.tokenId,
+          url: wizardData.dnsProviderCredential?.url,
+          tenant: wizardData.dnsProviderCredential?.tenant,
+          secondaryToken: wizardData.dnsProviderCredential?.secondaryToken,
         ),
       );
     }
@@ -146,15 +173,13 @@ class ServerInstallationRepository {
     if (wizardData.isRecoveringServer && wizardData.serverDomain != null) {
       return ServerInstallationRecovery(
         providerApiToken: wizardData.serverProviderKey,
-        dnsApiToken: wizardData.dnsProviderKey,
+        dnsApiCredential: wizardData.dnsProviderCredential,
         serverDomain: wizardData.serverDomain,
         serverTypeIdentificator: wizardData.serverTypeIdentifier,
         serverLocation: wizardData.serverLocation,
-        backblazeCredential: wizardData.backupsCredential,
         serverDetails: wizardData.serverDetails,
         currentStep: _getCurrentRecoveryStep(
           wizardData.serverProviderKey,
-          wizardData.dnsProviderKey,
           wizardData.serverDomain!,
           wizardData.serverDetails,
         ),
@@ -169,19 +194,10 @@ class ServerInstallationRepository {
 
   RecoveryStep _getCurrentRecoveryStep(
     final String? serverProviderToken,
-    final String? dnsProviderToken,
     final ServerDomain serverDomain,
     final ServerHostingDetails? serverDetails,
   ) {
     if (serverDetails == null) {
-      return RecoveryStep.selecting;
-    }
-
-    // For .onion domains, skip all provider steps including backups - they run locally without cloud providers
-    final bool isOnion = serverDomain.domainName.endsWith('.onion');
-    if (isOnion) {
-      // Return selecting to indicate recovery is essentially complete for .onion
-      // The cubit's setRecoveryAuth will auto-finish the recovery process
       return RecoveryStep.selecting;
     }
 
@@ -193,25 +209,25 @@ class ServerInstallationRepository {
       return RecoveryStep.serverSelection;
     }
 
-    if (dnsProviderToken == null) {
-      return RecoveryStep.dnsProviderToken;
-    }
-
-    return RecoveryStep.backblazeToken;
+    return RecoveryStep.dnsProviderToken;
   }
 
   Future<void> clearAppConfig() async {
+    getIt<ServerConnectionHub>().clear();
     await box.clear();
     await getIt<ResourcesModel>().clear();
     await getIt<WizardDataModel>().clear();
-    await getIt<ApiConnectionRepository>().clear();
   }
 
   Future<ServerHostingDetails> startServer(
     final ServerHostingDetails server,
   ) async {
+    final providerId = server.providerId;
+    if (providerId == null) {
+      return server;
+    }
     final result = await ProvidersController.currentServerProvider!.powerOn(
-      server.id,
+      providerId,
     );
 
     if (result.success && result.data != null) {
@@ -222,103 +238,85 @@ class ServerInstallationRepository {
   }
 
   Future<GenericResult<bool>> validateDnsToken(
-    final String token,
+    final DnsProviderCredential credential,
     final String domain,
   ) async {
-    // For .onion domains, DNS validation is not applicable
-    if (domain.endsWith('.onion') ||
-        ProvidersController.currentDnsProvider == null) {
-      return GenericResult(success: true, data: true);
-    }
-
-    final result = await ProvidersController.currentDnsProvider!
-        .tryInitApiByToken(token);
-    if (!result.success) {
+    final provider =
+        _dnsProvider ??
+        DnsProviderFactory.createDnsProviderInterface(
+          DnsProviderSettings(
+            provider: credential.provider,
+            token: credential.token,
+            tokenId: credential.tokenId,
+            url: credential.url,
+            tenant: credential.tenant,
+            secondaryToken: credential.secondaryToken,
+            isAuthorized: true,
+          ),
+        );
+    final result = await provider.tryInitApiByToken(credential);
+    if (!result.success || !result.data) {
       return result;
     }
-    await setDnsApiToken(token);
-    final domainResult =
-        await ProvidersController.currentDnsProvider!.domainList();
-    if (!domainResult.success || domainResult.data.isEmpty) {
-      return GenericResult(
-        success: false,
-        data: false,
-        message: domainResult.message,
-      );
-    }
-    await getIt<ResourcesModel>().removeDnsProviderToken(
-      getIt<ResourcesModel>().dnsProviderCredentials.first,
-    );
-
+    final domainResult = await provider.domainList();
     return GenericResult(
-      success: true,
-      data: domainResult.data.any(
-        (final serverDomain) => serverDomain.domainName == domain,
-      ),
+      success: domainResult.success,
+      data:
+          domainResult.success &&
+          domainResult.data.any(
+            (final serverDomain) => serverDomain.domainName == domain,
+          ),
+      code: domainResult.code,
+      message: domainResult.success ? null : domainResult.message,
     );
   }
 
   Future<void> createDkimRecord(final ServerDomain domain) async {
-    // Skip DKIM record creation for .onion domains or when no DNS provider
-    if (domain.domainName.endsWith('.onion') ||
-        ProvidersController.currentDnsProvider == null) {
-      return;
-    }
-
-    final ServerApi api = ServerApi(
-      overrideDomain: domain.domainName,
-      customToken:
+    final ServerApi api = _serverApi(
+      domainProvider: () => domain.domainName,
+      tokenProvider: () =>
           getIt<WizardDataModel>().serverInstallation!.serverDetails!.apiToken,
-      isWithToken: true,
     );
 
-    late DnsRecord record;
-    try {
-      record = extractDkimRecord(await api.getDnsRecords())!;
-    } catch (e) {
-      logger('Failed to extract DKIM record: $e');
-      rethrow;
-    }
+    final DnsRecord record = extractDkimRecord(
+      await api.getDnsRecords() ?? [],
+    )!;
 
-    await ProvidersController.currentDnsProvider!.setDnsRecord(record, domain);
+    final result =
+        await (_dnsProvider ?? ProvidersController.currentDnsProvider!)
+            .setDnsRecord(record, domain);
+    if (!result.success) {
+      throw StateError('DNS provider did not confirm DKIM creation.');
+    }
   }
 
   Future<bool> isHttpServerWorking() {
-    final ServerApi api = ServerApi(
-      overrideDomain:
+    final ServerApi api = _serverApi(
+      domainProvider: () =>
           getIt<WizardDataModel>().serverInstallation!.serverDomain!.domainName,
-      customToken:
+      tokenProvider: () =>
           getIt<WizardDataModel>().serverInstallation!.serverDetails!.apiToken,
-      isWithToken: true,
     );
     return api.isHttpServerWorking();
   }
 
-  Future<ServerHostingDetails> restart() async {
-    final server = getIt<WizardDataModel>().serverInstallation!.serverDetails!;
+  Future<ServerProbeResult> probeServer() {
+    final ServerApi api = _serverApi(
+      domainProvider: () =>
+          getIt<WizardDataModel>().serverInstallation!.serverDomain!.domainName,
+    );
+    return api.probe();
+  }
 
-    final result =
-        await ServerApi(
-          overrideDomain:
-              getIt<WizardDataModel>()
-                  .serverInstallation!
-                  .serverDomain!
-                  .domainName,
-          customToken:
-              getIt<WizardDataModel>()
-                  .serverInstallation!
-                  .serverDetails!
-                  .apiToken,
-          isWithToken: true,
-        ).reboot();
+  Future<ServerMutationResult<void>> restart() async {
+    final result = await _serverApi(
+      domainProvider: () =>
+          getIt<WizardDataModel>().serverInstallation!.serverDomain!.domainName,
+      tokenProvider: () =>
+          getIt<WizardDataModel>().serverInstallation!.serverDetails!.apiToken,
+    ).reboot();
 
-    if (result.success && result.data != null) {
-      server.copyWith(startTime: result.data);
-    } else {
-      // getIt<NavigationService>().showSnackBar('jobs.reboot_failed'.tr());
-    }
-
-    return server;
+    return result;
   }
 
   Future<ServerHostingDetails> powerOn() {
@@ -329,9 +327,8 @@ class ServerInstallationRepository {
   Future<ServerRecoveryCapabilities> getRecoveryCapabilities(
     final ServerDomain serverDomain,
   ) async {
-    final ServerApi serverApi = ServerApi(
-      isWithToken: false,
-      overrideDomain: serverDomain.domainName,
+    final ServerApi serverApi = _serverApi(
+      domainProvider: () => serverDomain.domainName,
     );
     final String? serverApiVersion = await serverApi.getApiVersion();
     if (serverApiVersion == null) {
@@ -349,8 +346,8 @@ class ServerInstallationRepository {
   }
 
   Future<String> getServerIpFromDomain(final ServerDomain serverDomain) async {
-    // For .onion domains, skip DNS lookup - Tor handles routing internally
-    if (serverDomain.domainName.endsWith('.onion')) {
+    // This fork: a .onion name has no IP the app could look up; Tor finds the server.
+    if (ForkTransport.isOnion(serverDomain.domainName)) {
       return serverDomain.domainName;
     }
     String? domain;
@@ -370,37 +367,37 @@ class ServerInstallationRepository {
     final String newDeviceKey,
     final ServerRecoveryCapabilities recoveryCapabilities,
   ) async {
-    final ServerApi serverApi = ServerApi(
-      isWithToken: false,
-      overrideDomain: serverDomain.domainName,
+    final ServerApi serverApi = _serverApi(
+      domainProvider: () => serverDomain.domainName,
     );
     final String serverIp = await getServerIpFromDomain(serverDomain);
-    final GenericResult<String> result = await serverApi.authorizeDevice(
-      DeviceToken(
-        device: await PlatformAdapter.deviceName,
-        token: newDeviceKey,
-      ),
+    final result = await serverApi.authorizeDevice(
+      DeviceToken(device: await _deviceName(), token: newDeviceKey),
     );
 
-    if (result.success) {
+    final secret = result.confirmedSecret;
+    if (secret != null) {
       return ServerHostingDetails(
-        apiToken: result.data,
+        apiToken: secret,
+        apiTokenRotatedAt: DateTime.now(),
         volume: ServerProviderVolume(
-          id: 0,
+          id: null,
           name: '',
           sizeByte: 0,
-          serverId: 0,
+          serverId: null,
           linuxDevice: '',
         ),
         provider: ServerProviderType.unknown,
-        id: 0,
+        providerId: null,
         ip4: serverIp,
         startTime: null,
         createTime: null,
       );
     }
 
-    throw ServerAuthorizationException(result.message ?? result.data);
+    throw ServerAuthorizationException(
+      serverMutationMessage(result, sensitive: true),
+    );
   }
 
   Future<ServerHostingDetails> authorizeByRecoveryKey(
@@ -408,34 +405,37 @@ class ServerInstallationRepository {
     final String recoveryKey,
     final ServerRecoveryCapabilities recoveryCapabilities,
   ) async {
-    final ServerApi serverApi = ServerApi(
-      isWithToken: false,
-      overrideDomain: serverDomain.domainName,
+    final ServerApi serverApi = _serverApi(
+      domainProvider: () => serverDomain.domainName,
     );
     final String serverIp = await getServerIpFromDomain(serverDomain);
-    final GenericResult<String> result = await serverApi.useRecoveryToken(
-      DeviceToken(device: await PlatformAdapter.deviceName, token: recoveryKey),
+    final result = await serverApi.useRecoveryToken(
+      DeviceToken(device: await _deviceName(), token: recoveryKey),
     );
 
-    if (result.success) {
+    final secret = result.confirmedSecret;
+    if (secret != null) {
       return ServerHostingDetails(
-        apiToken: result.data,
+        apiToken: secret,
+        apiTokenRotatedAt: DateTime.now(),
         volume: ServerProviderVolume(
-          id: 0,
+          id: null,
           name: '',
           sizeByte: 0,
-          serverId: 0,
+          serverId: null,
           linuxDevice: '',
         ),
         provider: ServerProviderType.unknown,
-        id: 0,
+        providerId: null,
         ip4: serverIp,
         startTime: null,
         createTime: null,
       );
     }
 
-    throw ServerAuthorizationException(result.message ?? result.data);
+    throw ServerAuthorizationException(
+      serverMutationMessage(result, sensitive: true),
+    );
   }
 
   Future<ServerHostingDetails> authorizeByApiToken(
@@ -443,10 +443,9 @@ class ServerInstallationRepository {
     final String apiToken,
     final ServerRecoveryCapabilities recoveryCapabilities,
   ) async {
-    final ServerApi serverApi = ServerApi(
-      isWithToken: true,
-      overrideDomain: serverDomain.domainName,
-      customToken: apiToken,
+    final ServerApi serverApi = _serverApi(
+      domainProvider: () => serverDomain.domainName,
+      tokenProvider: () => apiToken,
     );
     final String serverIp = await getServerIpFromDomain(serverDomain);
     if (recoveryCapabilities == ServerRecoveryCapabilities.legacy) {
@@ -454,14 +453,14 @@ class ServerInstallationRepository {
         return ServerHostingDetails(
           apiToken: apiToken,
           volume: ServerProviderVolume(
-            id: 0,
+            id: null,
             name: '',
-            serverId: 0,
+            serverId: null,
             sizeByte: 0,
             linuxDevice: '',
           ),
           provider: ServerProviderType.unknown,
-          id: 0,
+          providerId: null,
           ip4: serverIp,
           startTime: null,
           createTime: null,
@@ -472,34 +471,40 @@ class ServerInstallationRepository {
         );
       }
     }
-    final GenericResult<String> deviceAuthKey =
-        await serverApi.createDeviceToken();
-    final GenericResult<String> result = await serverApi.authorizeDevice(
-      DeviceToken(
-        device: await PlatformAdapter.deviceName,
-        token: deviceAuthKey.data,
-      ),
+    final deviceAuthKey = await serverApi.createDeviceToken();
+    final deviceKey = deviceAuthKey.confirmedSecret;
+    if (deviceKey == null) {
+      throw ServerAuthorizationException(
+        serverMutationMessage(deviceAuthKey, sensitive: true),
+      );
+    }
+    final result = await serverApi.authorizeDevice(
+      DeviceToken(device: await _deviceName(), token: deviceKey),
     );
 
-    if (result.success) {
+    final secret = result.confirmedSecret;
+    if (secret != null) {
       return ServerHostingDetails(
-        apiToken: result.data,
+        apiToken: secret,
+        apiTokenRotatedAt: DateTime.now(),
         volume: ServerProviderVolume(
-          id: 0,
+          id: null,
           name: '',
           sizeByte: 0,
-          serverId: 0,
+          serverId: null,
           linuxDevice: '',
         ),
         provider: ServerProviderType.unknown,
-        id: 0,
+        providerId: null,
         ip4: serverIp,
         startTime: null,
         createTime: null,
       );
     }
 
-    throw ServerAuthorizationException(result.message ?? result.data);
+    throw ServerAuthorizationException(
+      serverMutationMessage(result, sensitive: true),
+    );
   }
 
   Future<List<ServerBasicInfo>> getServersOnProviderAccount() async =>
@@ -526,22 +531,25 @@ class ServerInstallationRepository {
   Future<void> saveServerProviderKey(final String key) async {
     await getIt<WizardDataModel>().setServerProviderKey(key);
     await getIt<ResourcesModel>().addServerProviderToken(
-      ServerProviderCredential(
+      ServerProviderCredential.create(
         tokenId: null,
-        token: key,
+        credentials: BearerTokenCredential(token: key),
         provider:
             getIt<WizardDataModel>().serverInstallation!.serverProviderType!,
-        associatedServerIds: [],
+        associatedServerUuids: [],
       ),
     );
     ProvidersController.initServerProvider(
       ServerProviderSettings(
         provider:
             getIt<WizardDataModel>().serverInstallation!.serverProviderType!,
-        token: key,
-        isAuthorized: true,
+        credentials: BearerTokenCredential(token: key),
       ),
     );
+  }
+
+  Future<void> clearServerProviderKey() async {
+    await getIt<WizardDataModel>().clearServerProviderKey();
   }
 
   Future<void> saveServerType(final ServerType serverType) async {
@@ -553,26 +561,17 @@ class ServerInstallationRepository {
     );
   }
 
-  Future<void> saveBackupsCredential(
-    final BackupsCredential backupsCredential,
-  ) async {
-    await getIt<WizardDataModel>().setBackupsCredential(backupsCredential);
-  }
-
-  Future<void> setDnsApiToken(final String key) async {
-    await getIt<WizardDataModel>().setDnsProviderKey(key);
-    await getIt<ResourcesModel>().addDnsProviderToken(
-      DnsProviderCredential(
-        tokenId: null,
-        token: key,
-        provider: getIt<WizardDataModel>().serverInstallation!.dnsProviderType!,
-        associatedDomainNames: [],
-      ),
-    );
+  Future<void> setDnsApiToken(final DnsProviderCredential credential) async {
+    await getIt<WizardDataModel>().setDnsProviderCredential(credential);
+    await getIt<ResourcesModel>().addDnsProviderToken(credential);
     ProvidersController.initDnsProvider(
       DnsProviderSettings(
         provider: getIt<WizardDataModel>().serverInstallation!.dnsProviderType!,
-        token: key,
+        token: credential.token,
+        tokenId: credential.tokenId,
+        url: credential.url,
+        tenant: credential.tenant,
+        secondaryToken: credential.secondaryToken,
         isAuthorized: true,
       ),
     );
@@ -590,24 +589,20 @@ class ServerInstallationRepository {
     await getIt<WizardDataModel>().setIsServerStarted(isStarted: serverStarted);
   }
 
-  Future<void> saveIsServerRebootedFirstTime({
-    required final bool serverRebootedFirstTime,
+  Future<void> saveIsCertificateVerified({
+    required final bool certificateVerified,
   }) async {
-    await getIt<WizardDataModel>().setIsServerRebootedFirstTime(
-      isRebooted: serverRebootedFirstTime,
+    await getIt<WizardDataModel>().setIsCertificateVerified(
+      isVerified: certificateVerified,
     );
   }
 
-  Future<void> saveIsServerRebootedSecondTime({
-    required final bool serverRebootedSecondTime,
+  Future<void> saveIsServerRebooted({
+    required final bool serverRebooted,
   }) async {
-    await getIt<WizardDataModel>().setIsServerRebootedSecondTime(
-      isRebooted: serverRebootedSecondTime,
+    await getIt<WizardDataModel>().setIsServerRebooted(
+      isRebooted: serverRebooted,
     );
-  }
-
-  Future<void> saveRootUser(final User rootUser) async {
-    await getIt<WizardDataModel>().setRootUser(rootUser);
   }
 
   Future<void> saveIsRecoveringServer({
@@ -627,27 +622,27 @@ class ServerInstallationRepository {
     await getIt<WizardDataModel>().moveServerTypeToServerDetails();
     final ServerInstallationWizardData wizardData =
         getIt<WizardDataModel>().serverInstallation!;
-    await getIt<ResourcesModel>().addServer(
-      Server(
-        hostingDetails: wizardData.serverDetails!,
-        domain: wizardData.serverDomain!,
-      ),
+    final server = Server.create(
+      hostingDetails: wizardData.serverDetails!,
+      domain: wizardData.serverDomain!,
     );
+    await getIt<ResourcesModel>().addServer(server);
     if (wizardData.serverProviderKey != null) {
-      await getIt<ResourcesModel>().associateServerWithToken(
-        wizardData.serverDetails!.id,
-        wizardData.serverProviderKey!,
+      final serverProviderCredential = getIt<ResourcesModel>()
+          .serverProviderCredentials
+          .firstWhere(
+            (final credential) =>
+                credential.bearerToken == wizardData.serverProviderKey,
+          );
+      await getIt<ResourcesModel>().associateServerWithCredential(
+        server.uuid,
+        serverProviderCredential.uuid,
       );
     }
-    if (wizardData.dnsProviderKey != null) {
-      await getIt<ResourcesModel>().associateDomainWithToken(
+    if (wizardData.dnsProviderToken != null) {
+      await getIt<ResourcesModel>().associateDomainWithCredential(
         wizardData.serverDomain!.domainName,
-        wizardData.dnsProviderKey!,
-      );
-    }
-    if (wizardData.backupsCredential != null) {
-      await getIt<ResourcesModel>().addBackupsCredential(
-        wizardData.backupsCredential!,
+        wizardData.dnsProviderCredential!,
       );
     }
     await getIt<WizardDataModel>().clearServerInstallation();

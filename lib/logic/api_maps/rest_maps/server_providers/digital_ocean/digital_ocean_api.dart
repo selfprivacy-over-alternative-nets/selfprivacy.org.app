@@ -3,32 +3,29 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/logic/api_maps/generic_result.dart';
+import 'package:selfprivacy/logic/api_maps/resource_creation_result.dart';
+import 'package:selfprivacy/logic/api_maps/rest_maps/pagination.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
-import 'package:selfprivacy/logic/api_maps/tls_options.dart';
-import 'package:selfprivacy/logic/models/hive/user.dart';
+import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
 import 'package:selfprivacy/logic/models/json/digital_ocean_server_info.dart';
-import 'package:selfprivacy/utils/app_logger.dart';
 import 'package:selfprivacy/utils/password_generator.dart';
 
 class DigitalOceanApi extends RestApiMap {
   DigitalOceanApi({
     this.token = '',
-    this.hasLogger = true,
     this.isWithToken = true,
+    super.clientFactory,
   }) : assert(
          !isWithToken || token.isNotEmpty,
          'DigitalOcean API requires a token to be set when isWithToken is true.',
        );
 
   @override
-  bool hasLogger;
-  @override
   bool isWithToken;
 
   final String token;
-
-  static final logger = const AppLogger(name: 'digital_ocean_api_map').log;
 
   @override
   BaseOptions get options {
@@ -61,10 +58,13 @@ class DigitalOceanApi extends RestApiMap {
 
     final Dio client = await getClient();
     try {
-      final Response response = await client.get('/droplets');
-      servers = response.data['droplets'];
+      servers = await _getAllPages<dynamic>(
+        client: client,
+        path: '/droplets',
+        resourceKey: 'droplets',
+        parseItem: (final item) => item,
+      );
     } catch (e) {
-      logger('Error while fetching droplets: $e', error: e);
       return GenericResult(
         success: false,
         data: servers,
@@ -77,22 +77,22 @@ class DigitalOceanApi extends RestApiMap {
     return GenericResult(success: true, data: servers);
   }
 
-  Future<GenericResult<int?>> createServer({
-    required final String dnsApiToken,
-    required final String dnsProviderType,
+  Future<ResourceCreationResult<int>> createServer({
+    required final DnsProviderCredential dnsApiCredential,
     required final String serverApiToken,
-    required final User rootUser,
-    required final String base64Password,
-    required final String databasePassword,
     required final String domainName,
     required final String hostName,
     required final String serverType,
     required final String? customSshKey,
     required final String region,
   }) async {
-    final String stagingAcme = TlsOptions.stagingAcme ? 'true' : 'false';
+    final String stagingAcme = getIt<DeveloperSettingsModel>().stagingAcme
+        ? 'true'
+        : 'false';
+    final dnsProviderType = dnsApiCredential.provider.toInfectName();
 
     int? dropletId;
+    String? rawDropletId;
     Response? serverCreateResponse;
     final Dio client = await getClient();
     try {
@@ -104,26 +104,51 @@ class DigitalOceanApi extends RestApiMap {
             '#cloud-config\n'
             'runcmd:\n'
             '- curl https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-infect/raw/branch/master/nixos-infect | '
-            "API_TOKEN=$serverApiToken ENCODED_PASSWORD='$base64Password' "
-            "DNS_PROVIDER_TOKEN=$dnsApiToken DNS_PROVIDER_TYPE=$dnsProviderType DOMAIN='$domainName' "
-            "HOSTNAME=$hostName LUSER='${rootUser.login}' PROVIDER=$infectProviderName STAGING_ACME='$stagingAcme' "
+            'API_TOKEN=$serverApiToken '
+            "DNS_PROVIDER_TOKEN=${dnsApiCredential.token} DNS_PROVIDER_TYPE=$dnsProviderType DOMAIN='$domainName' "
+            "HOSTNAME=$hostName PROVIDER=$infectProviderName STAGING_ACME='$stagingAcme' "
             "${customSshKey != null ? "SSH_AUTHORIZED_KEY='$customSshKey'" : ""} "
+            "${dnsApiCredential.tokenId != null ? "DNS_PROVIDER_TOKEN_ID=${dnsApiCredential.tokenId}" : ""} "
+            "${dnsApiCredential.url != null ? "DNS_PROVIDER_URL=${dnsApiCredential.url}" : ""} "
+            "${dnsApiCredential.tenant != null ? "DNS_PROVIDER_TENANT=${dnsApiCredential.tenant}" : ""} "
+            "${dnsApiCredential.secondaryToken != null ? "DNS_PROVIDER_SECONDARY_TOKEN=${dnsApiCredential.secondaryToken}" : ""} "
             'bash 2>&1 | tee /root/nixos-infect.log',
         'region': region,
       };
-      logger('Decoded data: $data');
+
       serverCreateResponse = await client.post('/droplets', data: data);
-      dropletId = serverCreateResponse.data['droplet']['id'];
+      final rawId = serverCreateResponse.data['droplet']?['id'];
+      if (rawId is int) {
+        dropletId = rawId;
+        rawDropletId = rawId.toString();
+      }
     } catch (e) {
-      logger('Error while creating droplet: $e', error: e);
-      return GenericResult(success: false, data: null, message: e.toString());
+      if (e is DioException) {
+        serverCreateResponse ??= e.response;
+      }
+      return ResourceCreationResult(
+        success: false,
+        data: null,
+        outcome: resourceCreationOutcomeForStatus(
+          serverCreateResponse?.statusCode,
+        ),
+        resourceId: rawDropletId,
+        code: serverCreateResponse?.statusCode,
+        message: e.toString(),
+      );
     } finally {
       close(client);
     }
 
-    return GenericResult(
+    final outcome = resourceCreationOutcomeForStatus(
+      serverCreateResponse.statusCode,
+    );
+    return ResourceCreationResult(
       data: dropletId,
-      success: true,
+      success:
+          outcome == ResourceCreationOutcome.confirmed && dropletId != null,
+      outcome: outcome,
+      resourceId: rawDropletId,
       code: serverCreateResponse.statusCode,
       message: serverCreateResponse.statusMessage,
     );
@@ -134,8 +159,13 @@ class DigitalOceanApi extends RestApiMap {
     try {
       await client.delete('/droplets/$serverId');
     } catch (e) {
-      logger('Error while deleting droplet: $e', error: e);
-      return GenericResult(success: false, data: null, message: e.toString());
+      final status = e is DioException ? e.response?.statusCode : null;
+      return GenericResult(
+        success: status == 404,
+        data: null,
+        code: status,
+        message: status == 404 ? null : e.toString(),
+      );
     } finally {
       close(client);
     }
@@ -153,14 +183,12 @@ class DigitalOceanApi extends RestApiMap {
         '/account',
         options: Options(
           followRedirects: false,
-          validateStatus:
-              (final status) =>
-                  status != null && (status >= 200 || status == 401),
+          validateStatus: (final status) =>
+              status == HttpStatus.ok || status == HttpStatus.unauthorized,
           headers: {'Authorization': 'Bearer $token'},
         ),
       );
     } catch (e) {
-      logger('Error while validating API token: $e', error: e);
       isValid = false;
       message = e.toString();
     } finally {
@@ -178,8 +206,6 @@ class DigitalOceanApi extends RestApiMap {
     } else if (response.statusCode == HttpStatus.unauthorized) {
       message = 'initializing.provider_bad_key_error';
       isValid = false;
-    } else {
-      throw Exception('code: ${response.statusCode}');
     }
 
     return GenericResult(data: isValid, success: true, message: message);
@@ -187,17 +213,17 @@ class DigitalOceanApi extends RestApiMap {
 
   Future<GenericResult<List<DigitalOceanLocation>>>
   getAvailableLocations() async {
-    final List<DigitalOceanLocation> locations = [];
+    List<DigitalOceanLocation> locations = [];
 
     final Dio client = await getClient();
     try {
-      final Response response = await client.get('/regions');
-
-      for (final region in response.data!['regions']) {
-        locations.add(DigitalOceanLocation.fromJson(region));
-      }
+      locations = await _getAllPages(
+        client: client,
+        path: '/regions',
+        resourceKey: 'regions',
+        parseItem: DigitalOceanLocation.fromJson,
+      );
     } catch (e) {
-      logger('Error while fetching regions: $e', error: e);
       return GenericResult(data: [], success: false, message: e.toString());
     } finally {
       close(client);
@@ -208,16 +234,17 @@ class DigitalOceanApi extends RestApiMap {
 
   Future<GenericResult<List<DigitalOceanServerType>>>
   getAvailableServerTypes() async {
-    final List<DigitalOceanServerType> types = [];
+    List<DigitalOceanServerType> types = [];
 
     final Dio client = await getClient();
     try {
-      final Response response = await client.get('/sizes');
-      for (final size in response.data!['sizes']) {
-        types.add(DigitalOceanServerType.fromJson(size));
-      }
+      types = await _getAllPages(
+        client: client,
+        path: '/sizes',
+        resourceKey: 'sizes',
+        parseItem: DigitalOceanServerType.fromJson,
+      );
     } catch (e) {
-      logger('Error while fetching sizes: $e', error: e);
       return GenericResult(data: [], success: false, message: e.toString());
     } finally {
       close(client);
@@ -234,7 +261,6 @@ class DigitalOceanApi extends RestApiMap {
         data: {'type': 'power_on'},
       );
     } catch (e) {
-      logger('Error while powering on droplet: $e', error: e);
       return GenericResult(success: false, data: null, message: e.toString());
     } finally {
       close(client);
@@ -251,7 +277,6 @@ class DigitalOceanApi extends RestApiMap {
         data: {'type': 'reboot'},
       );
     } catch (e) {
-      logger('Error while rebooting droplet: $e', error: e);
       return GenericResult(success: false, data: null, message: e.toString());
     } finally {
       close(client);
@@ -263,20 +288,18 @@ class DigitalOceanApi extends RestApiMap {
   Future<GenericResult<List<DigitalOceanVolume>>> getVolumes({
     final String? status,
   }) async {
-    final List<DigitalOceanVolume> volumes = [];
+    List<DigitalOceanVolume> volumes = [];
 
-    Response? getVolumesResponse;
     final Dio client = await getClient();
     try {
-      getVolumesResponse = await client.get(
-        '/volumes',
+      volumes = await _getAllPages(
+        client: client,
+        path: '/volumes',
+        resourceKey: 'volumes',
+        parseItem: DigitalOceanVolume.fromJson,
         queryParameters: {'status': status},
       );
-      for (final volume in getVolumesResponse.data['volumes']) {
-        volumes.add(DigitalOceanVolume.fromJson(volume));
-      }
     } catch (e) {
-      logger('Error while fetching volumes: $e', error: e);
       return GenericResult(data: [], success: false, message: e.toString());
     } finally {
       client.close();
@@ -285,11 +308,64 @@ class DigitalOceanApi extends RestApiMap {
     return GenericResult(data: volumes, success: true);
   }
 
-  Future<GenericResult<DigitalOceanVolume?>> createVolume({
+  Future<List<T>> _getAllPages<T>({
+    required final Dio client,
+    required final String path,
+    required final String resourceKey,
+    required final T Function(Map<String, dynamic>) parseItem,
+    final Map<String, dynamic>? queryParameters,
+  }) => getAllPages((final page) async {
+    final response = await client.get<dynamic>(
+      path,
+      queryParameters: {...?queryParameters, 'page': page, 'per_page': 200},
+    );
+    final data = response.data as Map<String, dynamic>;
+    final rawItems = data[resourceKey] as List<dynamic>;
+    return PaginatedPage(
+      items: rawItems
+          .map((final item) => parseItem(item as Map<String, dynamic>))
+          .toList(),
+      nextPage: _getNextPage(data),
+    );
+  });
+
+  int? _getNextPage(final Map<String, dynamic> data) {
+    final rawLinks = data['links'];
+    if (rawLinks == null) {
+      return null;
+    }
+    final links = rawLinks as Map<String, dynamic>;
+    final rawPages = links['pages'];
+    if (rawPages == null) {
+      return null;
+    }
+    final pages = rawPages as Map<String, dynamic>;
+    final next = pages['next'];
+    if (next == null) {
+      return null;
+    }
+    if (next is! String) {
+      throw const FormatException(
+        'DigitalOcean returned an invalid next page.',
+      );
+    }
+    final nextPage = int.tryParse(
+      Uri.parse(next).queryParameters['page'] ?? '',
+    );
+    if (nextPage == null) {
+      throw const FormatException(
+        'DigitalOcean returned an invalid next page.',
+      );
+    }
+    return nextPage;
+  }
+
+  Future<ResourceCreationResult<DigitalOceanVolume>> createVolume({
     required final int gb,
     required final String region,
   }) async {
     DigitalOceanVolume? volume;
+    String? volumeId;
     Response? createVolumeResponse;
     final Dio client = await getClient();
     try {
@@ -305,24 +381,45 @@ class DigitalOceanApi extends RestApiMap {
           'filesystem_type': 'ext4',
         },
       );
-      volume = DigitalOceanVolume.fromJson(createVolumeResponse.data['volume']);
+      final rawVolume = createVolumeResponse.data['volume'];
+      final rawVolumeId = rawVolume?['id'];
+      if (rawVolumeId is String) {
+        volumeId = rawVolumeId;
+      }
+      volume = DigitalOceanVolume.fromJson(rawVolume);
     } catch (e) {
-      logger('Error while creating volume: $e', error: e);
-      return GenericResult(data: null, success: false, message: e.toString());
+      if (e is DioException) {
+        createVolumeResponse ??= e.response;
+      }
+      return ResourceCreationResult(
+        data: null,
+        success: false,
+        outcome: resourceCreationOutcomeForStatus(
+          createVolumeResponse?.statusCode,
+        ),
+        resourceId: volumeId,
+        code: createVolumeResponse?.statusCode,
+        message: e.toString(),
+      );
     } finally {
       client.close();
     }
 
-    return GenericResult(
+    final outcome = resourceCreationOutcomeForStatus(
+      createVolumeResponse.statusCode,
+    );
+    return ResourceCreationResult(
       data: volume,
-      success: true,
+      success: outcome == ResourceCreationOutcome.confirmed,
+      outcome: outcome,
+      resourceId: volumeId,
       code: createVolumeResponse.statusCode,
       message: createVolumeResponse.statusMessage,
     );
   }
 
   Future<GenericResult<bool>> attachVolume({
-    required final String name,
+    required final String uuid,
     required final int serverId,
     required final String region,
   }) async {
@@ -332,18 +429,12 @@ class DigitalOceanApi extends RestApiMap {
     final Dio client = await getClient();
     try {
       attachVolumeResponse = await client.post(
-        '/volumes/actions',
-        data: {
-          'type': 'attach',
-          'volume_name': name,
-          'region': region,
-          'droplet_id': serverId,
-        },
+        '/volumes/$uuid/actions',
+        data: {'type': 'attach', 'region': region, 'droplet_id': serverId},
       );
-      success =
-          attachVolumeResponse.data['action']['status'].toString() != 'error';
+      final status = attachVolumeResponse.data['action']['status'].toString();
+      success = status != 'error' && status != 'errored';
     } catch (e) {
-      logger('Error while attaching volume: $e', error: e);
       return GenericResult(data: false, success: false, message: e.toString());
     } finally {
       close(client);
@@ -358,7 +449,7 @@ class DigitalOceanApi extends RestApiMap {
   }
 
   Future<GenericResult<bool>> detachVolume({
-    required final String name,
+    required final String uuid,
     required final int serverId,
     required final String region,
   }) async {
@@ -368,18 +459,12 @@ class DigitalOceanApi extends RestApiMap {
     final Dio client = await getClient();
     try {
       detachVolumeResponse = await client.post(
-        '/volumes/actions',
-        data: {
-          'type': 'detach',
-          'volume_name': name,
-          'droplet_id': serverId,
-          'region': region,
-        },
+        '/volumes/$uuid/actions',
+        data: {'type': 'detach', 'droplet_id': serverId, 'region': region},
       );
-      success =
-          detachVolumeResponse.data['action']['status'].toString() != 'error';
+      final status = detachVolumeResponse.data['action']['status'].toString();
+      success = status != 'error' && status != 'errored';
     } catch (e) {
-      logger('Error while detaching volume: $e', error: e);
       return GenericResult(data: false, success: false, message: e.toString());
     } finally {
       client.close();
@@ -393,8 +478,13 @@ class DigitalOceanApi extends RestApiMap {
     try {
       await client.delete('/volumes/$uuid');
     } catch (e) {
-      logger('Error while deleting volume: $e', error: e);
-      return GenericResult(data: null, success: false, message: e.toString());
+      final status = e is DioException ? e.response?.statusCode : null;
+      return GenericResult(
+        success: status == 404,
+        data: null,
+        code: status,
+        message: status == 404 ? null : e.toString(),
+      );
     } finally {
       client.close();
     }
@@ -419,7 +509,6 @@ class DigitalOceanApi extends RestApiMap {
       success =
           resizeVolumeResponse.data['action']['status'].toString() != 'error';
     } catch (e) {
-      logger('Error while resizing volume: $e', error: e);
       return GenericResult(data: false, success: false, message: e.toString());
     } finally {
       client.close();
@@ -447,7 +536,6 @@ class DigitalOceanApi extends RestApiMap {
       );
       metrics = response.data['data']['result'];
     } catch (e) {
-      logger('Error while fetching CPU metrics: $e', error: e);
       return GenericResult(success: false, data: [], message: e.toString());
     } finally {
       close(client);
@@ -478,7 +566,6 @@ class DigitalOceanApi extends RestApiMap {
       );
       metrics = response.data['data']['result'][0]['values'];
     } catch (e) {
-      logger('Error while fetching bandwidth metrics: $e', error: e);
       return GenericResult(success: false, data: [], message: e.toString());
     } finally {
       close(client);

@@ -3,8 +3,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:selfprivacy/config/connection_blocs.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
-import 'package:selfprivacy/logic/cubit/forms/user/reset_password_bloc.dart';
+import 'package:selfprivacy/logic/bloc/users/reset_password_bloc.dart';
+import 'package:selfprivacy/logic/connection/server_connection.dart';
 import 'package:selfprivacy/logic/models/hive/user.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/atoms/buttons/outlined_button.dart';
@@ -24,8 +26,10 @@ class ResetPasswordPage extends StatelessWidget {
   @override
   Widget build(final BuildContext context) => BlocProvider(
     create: (final BuildContext context) {
-      final bloc = ResetPasswordBloc(user: user)
-        ..add(const RequestNewPassword());
+      final bloc = createResetPasswordBloc(
+        context.read<ServerConnection>(),
+        user,
+      )..add(const RequestNewPassword());
       return bloc;
     },
     child: BlocConsumer<ResetPasswordBloc, ResetPasswordState>(
@@ -37,7 +41,7 @@ class ResetPasswordPage extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 32),
               child: EmptyPagePlaceholder(
-                title: 'basis.error'.tr(),
+                title: context.tr('basis.error'),
                 description: state.errorMessage,
                 iconData: Icons.error_outline_outlined,
               ),
@@ -58,11 +62,10 @@ class ResetPasswordPage extends StatelessWidget {
                       Expanded(
                         child: Text(
                           state.passwordResetLink!.toString(),
-                          style: Theme.of(
-                            context,
-                          ).textTheme.bodyLarge?.copyWith(
-                            color: Theme.of(context).colorScheme.onSurface,
-                          ),
+                          style: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.onSurface,
+                              ),
                           overflow: TextOverflow.ellipsis,
                           maxLines: 2,
                         ),
@@ -89,25 +92,25 @@ class ResetPasswordPage extends StatelessWidget {
                     await showModalBottomSheet(
                       context: context,
                       isScrollControlled: true,
-                      useRootNavigator: true,
-                      builder:
-                          (final BuildContext context) =>
-                              DraggableScrollableSheet(
-                                expand: false,
-                                initialChildSize: 0.8,
-                                maxChildSize: 0.9,
-                                minChildSize: 0.4,
-                                builder:
-                                    (
-                                      final BuildContext context,
-                                      final ScrollController scrollController,
-                                    ) => QrModal(
-                                      title: 'users.password_reset_link'.tr(),
-                                      qrData:
-                                          state.passwordResetLink.toString(),
-                                      scrollController: scrollController,
-                                    ),
-                              ),
+                      useRootNavigator: false,
+                      builder: (final BuildContext context) =>
+                          DraggableScrollableSheet(
+                            expand: false,
+                            initialChildSize: 0.8,
+                            maxChildSize: 0.9,
+                            minChildSize: 0.4,
+                            builder:
+                                (
+                                  final BuildContext context,
+                                  final ScrollController scrollController,
+                                ) => QrModal(
+                                  title: context.tr(
+                                    'users.password_reset_link',
+                                  ),
+                                  qrData: state.passwordResetLink.toString(),
+                                  scrollController: scrollController,
+                                ),
+                          ),
                     );
                   },
                   child: Row(
@@ -119,7 +122,7 @@ class ResetPasswordPage extends StatelessWidget {
                         color: Theme.of(context).colorScheme.primary,
                       ),
                       const Gap(8),
-                      Text('basis.show_qr_code'.tr()),
+                      Text(context.tr('basis.show_qr_code')),
                     ],
                   ),
                 ),
@@ -139,7 +142,7 @@ class ResetPasswordPage extends StatelessWidget {
                         color: Theme.of(context).colorScheme.onPrimary,
                       ),
                       const Gap(8),
-                      Text('basis.share_link'.tr()),
+                      Text(context.tr('basis.share_link')),
                     ],
                   ),
                 ),
@@ -147,7 +150,8 @@ class ResetPasswordPage extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: InfoBox(
-                    text: 'users.password_reset_link_description'.tr(
+                    text: context.tr(
+                      'users.password_reset_link_description',
                       namedArgs: {'username': user.login},
                     ),
                   ),
@@ -159,7 +163,7 @@ class ResetPasswordPage extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 32),
                 child: EmptyPagePlaceholder(
-                  title: 'basis.error'.tr(),
+                  title: context.tr('basis.error'),
                   description: state.errorMessage,
                   iconData: Icons.error_outline_outlined,
                 ),
@@ -172,7 +176,7 @@ class ResetPasswordPage extends StatelessWidget {
                 children: [
                   const CircularProgressIndicator(),
                   const Gap(8),
-                  Text('users.creating_password_reset_link'.tr()),
+                  Text(context.tr('users.creating_password_reset_link')),
                 ],
               ),
             );
@@ -182,7 +186,7 @@ class ResetPasswordPage extends StatelessWidget {
         return BrandHeroScreen(
           hasBackButton: true,
           hasFlashButton: true,
-          heroTitle: 'users.password_reset_link'.tr(),
+          heroTitle: context.tr('users.password_reset_link'),
           children: [content],
         );
       },

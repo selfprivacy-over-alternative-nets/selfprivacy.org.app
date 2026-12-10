@@ -4,11 +4,10 @@ class Input$AutoUpgradeSettingsInput {
   factory Input$AutoUpgradeSettingsInput({
     bool? enableAutoUpgrade,
     bool? allowReboot,
-  }) =>
-      Input$AutoUpgradeSettingsInput._({
-        if (enableAutoUpgrade != null) r'enableAutoUpgrade': enableAutoUpgrade,
-        if (allowReboot != null) r'allowReboot': allowReboot,
-      });
+  }) => Input$AutoUpgradeSettingsInput._({
+    if (enableAutoUpgrade != null) r'enableAutoUpgrade': enableAutoUpgrade,
+    if (allowReboot != null) r'allowReboot': allowReboot,
+  });
 
   Input$AutoUpgradeSettingsInput._(this._$data);
 
@@ -45,10 +44,7 @@ class Input$AutoUpgradeSettingsInput {
   }
 
   CopyWith$Input$AutoUpgradeSettingsInput<Input$AutoUpgradeSettingsInput>
-      get copyWith => CopyWith$Input$AutoUpgradeSettingsInput(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Input$AutoUpgradeSettingsInput(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -100,18 +96,12 @@ abstract class CopyWith$Input$AutoUpgradeSettingsInput<TRes> {
   factory CopyWith$Input$AutoUpgradeSettingsInput.stub(TRes res) =
       _CopyWithStubImpl$Input$AutoUpgradeSettingsInput;
 
-  TRes call({
-    bool? enableAutoUpgrade,
-    bool? allowReboot,
-  });
+  TRes call({bool? enableAutoUpgrade, bool? allowReboot});
 }
 
 class _CopyWithImpl$Input$AutoUpgradeSettingsInput<TRes>
     implements CopyWith$Input$AutoUpgradeSettingsInput<TRes> {
-  _CopyWithImpl$Input$AutoUpgradeSettingsInput(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Input$AutoUpgradeSettingsInput(this._instance, this._then);
 
   final Input$AutoUpgradeSettingsInput _instance;
 
@@ -122,13 +112,14 @@ class _CopyWithImpl$Input$AutoUpgradeSettingsInput<TRes>
   TRes call({
     Object? enableAutoUpgrade = _undefined,
     Object? allowReboot = _undefined,
-  }) =>
-      _then(Input$AutoUpgradeSettingsInput._({
-        ..._instance._$data,
-        if (enableAutoUpgrade != _undefined)
-          'enableAutoUpgrade': (enableAutoUpgrade as bool?),
-        if (allowReboot != _undefined) 'allowReboot': (allowReboot as bool?),
-      }));
+  }) => _then(
+    Input$AutoUpgradeSettingsInput._({
+      ..._instance._$data,
+      if (enableAutoUpgrade != _undefined)
+        'enableAutoUpgrade': (enableAutoUpgrade as bool?),
+      if (allowReboot != _undefined) 'allowReboot': (allowReboot as bool?),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Input$AutoUpgradeSettingsInput<TRes>
@@ -137,11 +128,7 @@ class _CopyWithStubImpl$Input$AutoUpgradeSettingsInput<TRes>
 
   TRes _res;
 
-  call({
-    bool? enableAutoUpgrade,
-    bool? allowReboot,
-  }) =>
-      _res;
+  call({bool? enableAutoUpgrade, bool? allowReboot}) => _res;
 }
 
 class Input$AutobackupQuotasInput {
@@ -151,14 +138,13 @@ class Input$AutobackupQuotasInput {
     required int weekly,
     required int monthly,
     required int yearly,
-  }) =>
-      Input$AutobackupQuotasInput._({
-        r'last': last,
-        r'daily': daily,
-        r'weekly': weekly,
-        r'monthly': monthly,
-        r'yearly': yearly,
-      });
+  }) => Input$AutobackupQuotasInput._({
+    r'last': last,
+    r'daily': daily,
+    r'weekly': weekly,
+    r'monthly': monthly,
+    r'yearly': yearly,
+  });
 
   Input$AutobackupQuotasInput._(this._$data);
 
@@ -205,10 +191,7 @@ class Input$AutobackupQuotasInput {
   }
 
   CopyWith$Input$AutobackupQuotasInput<Input$AutobackupQuotasInput>
-      get copyWith => CopyWith$Input$AutobackupQuotasInput(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Input$AutobackupQuotasInput(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -254,13 +237,7 @@ class Input$AutobackupQuotasInput {
     final l$weekly = weekly;
     final l$monthly = monthly;
     final l$yearly = yearly;
-    return Object.hashAll([
-      l$last,
-      l$daily,
-      l$weekly,
-      l$monthly,
-      l$yearly,
-    ]);
+    return Object.hashAll([l$last, l$daily, l$weekly, l$monthly, l$yearly]);
   }
 }
 
@@ -273,21 +250,12 @@ abstract class CopyWith$Input$AutobackupQuotasInput<TRes> {
   factory CopyWith$Input$AutobackupQuotasInput.stub(TRes res) =
       _CopyWithStubImpl$Input$AutobackupQuotasInput;
 
-  TRes call({
-    int? last,
-    int? daily,
-    int? weekly,
-    int? monthly,
-    int? yearly,
-  });
+  TRes call({int? last, int? daily, int? weekly, int? monthly, int? yearly});
 }
 
 class _CopyWithImpl$Input$AutobackupQuotasInput<TRes>
     implements CopyWith$Input$AutobackupQuotasInput<TRes> {
-  _CopyWithImpl$Input$AutobackupQuotasInput(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Input$AutobackupQuotasInput(this._instance, this._then);
 
   final Input$AutobackupQuotasInput _instance;
 
@@ -301,16 +269,16 @@ class _CopyWithImpl$Input$AutobackupQuotasInput<TRes>
     Object? weekly = _undefined,
     Object? monthly = _undefined,
     Object? yearly = _undefined,
-  }) =>
-      _then(Input$AutobackupQuotasInput._({
-        ..._instance._$data,
-        if (last != _undefined && last != null) 'last': (last as int),
-        if (daily != _undefined && daily != null) 'daily': (daily as int),
-        if (weekly != _undefined && weekly != null) 'weekly': (weekly as int),
-        if (monthly != _undefined && monthly != null)
-          'monthly': (monthly as int),
-        if (yearly != _undefined && yearly != null) 'yearly': (yearly as int),
-      }));
+  }) => _then(
+    Input$AutobackupQuotasInput._({
+      ..._instance._$data,
+      if (last != _undefined && last != null) 'last': (last as int),
+      if (daily != _undefined && daily != null) 'daily': (daily as int),
+      if (weekly != _undefined && weekly != null) 'weekly': (weekly as int),
+      if (monthly != _undefined && monthly != null) 'monthly': (monthly as int),
+      if (yearly != _undefined && yearly != null) 'yearly': (yearly as int),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Input$AutobackupQuotasInput<TRes>
@@ -319,14 +287,7 @@ class _CopyWithStubImpl$Input$AutobackupQuotasInput<TRes>
 
   TRes _res;
 
-  call({
-    int? last,
-    int? daily,
-    int? weekly,
-    int? monthly,
-    int? yearly,
-  }) =>
-      _res;
+  call({int? last, int? daily, int? weekly, int? monthly, int? yearly}) => _res;
 }
 
 class Input$InitializeRepositoryInput {
@@ -337,23 +298,23 @@ class Input$InitializeRepositoryInput {
     required String login,
     required String password,
     String? localSecret,
-  }) =>
-      Input$InitializeRepositoryInput._({
-        r'provider': provider,
-        r'locationId': locationId,
-        r'locationName': locationName,
-        r'login': login,
-        r'password': password,
-        if (localSecret != null) r'localSecret': localSecret,
-      });
+  }) => Input$InitializeRepositoryInput._({
+    r'provider': provider,
+    r'locationId': locationId,
+    r'locationName': locationName,
+    r'login': login,
+    r'password': password,
+    if (localSecret != null) r'localSecret': localSecret,
+  });
 
   Input$InitializeRepositoryInput._(this._$data);
 
   factory Input$InitializeRepositoryInput.fromJson(Map<String, dynamic> data) {
     final result$data = <String, dynamic>{};
     final l$provider = data['provider'];
-    result$data['provider'] =
-        fromJson$Enum$BackupProvider((l$provider as String));
+    result$data['provider'] = fromJson$Enum$BackupProvider(
+      (l$provider as String),
+    );
     final l$locationId = data['locationId'];
     result$data['locationId'] = (l$locationId as String);
     final l$locationName = data['locationName'];
@@ -404,10 +365,7 @@ class Input$InitializeRepositoryInput {
   }
 
   CopyWith$Input$InitializeRepositoryInput<Input$InitializeRepositoryInput>
-      get copyWith => CopyWith$Input$InitializeRepositoryInput(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Input$InitializeRepositoryInput(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -495,10 +453,7 @@ abstract class CopyWith$Input$InitializeRepositoryInput<TRes> {
 
 class _CopyWithImpl$Input$InitializeRepositoryInput<TRes>
     implements CopyWith$Input$InitializeRepositoryInput<TRes> {
-  _CopyWithImpl$Input$InitializeRepositoryInput(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Input$InitializeRepositoryInput(this._instance, this._then);
 
   final Input$InitializeRepositoryInput _instance;
 
@@ -513,20 +468,21 @@ class _CopyWithImpl$Input$InitializeRepositoryInput<TRes>
     Object? login = _undefined,
     Object? password = _undefined,
     Object? localSecret = _undefined,
-  }) =>
-      _then(Input$InitializeRepositoryInput._({
-        ..._instance._$data,
-        if (provider != _undefined && provider != null)
-          'provider': (provider as Enum$BackupProvider),
-        if (locationId != _undefined && locationId != null)
-          'locationId': (locationId as String),
-        if (locationName != _undefined && locationName != null)
-          'locationName': (locationName as String),
-        if (login != _undefined && login != null) 'login': (login as String),
-        if (password != _undefined && password != null)
-          'password': (password as String),
-        if (localSecret != _undefined) 'localSecret': (localSecret as String?),
-      }));
+  }) => _then(
+    Input$InitializeRepositoryInput._({
+      ..._instance._$data,
+      if (provider != _undefined && provider != null)
+        'provider': (provider as Enum$BackupProvider),
+      if (locationId != _undefined && locationId != null)
+        'locationId': (locationId as String),
+      if (locationName != _undefined && locationName != null)
+        'locationName': (locationName as String),
+      if (login != _undefined && login != null) 'login': (login as String),
+      if (password != _undefined && password != null)
+        'password': (password as String),
+      if (localSecret != _undefined) 'localSecret': (localSecret as String?),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Input$InitializeRepositoryInput<TRes>
@@ -542,8 +498,7 @@ class _CopyWithStubImpl$Input$InitializeRepositoryInput<TRes>
     String? login,
     String? password,
     String? localSecret,
-  }) =>
-      _res;
+  }) => _res;
 }
 
 class Input$MigrateToBindsInput {
@@ -553,14 +508,13 @@ class Input$MigrateToBindsInput {
     required String giteaBlockDevice,
     required String nextcloudBlockDevice,
     required String pleromaBlockDevice,
-  }) =>
-      Input$MigrateToBindsInput._({
-        r'emailBlockDevice': emailBlockDevice,
-        r'bitwardenBlockDevice': bitwardenBlockDevice,
-        r'giteaBlockDevice': giteaBlockDevice,
-        r'nextcloudBlockDevice': nextcloudBlockDevice,
-        r'pleromaBlockDevice': pleromaBlockDevice,
-      });
+  }) => Input$MigrateToBindsInput._({
+    r'emailBlockDevice': emailBlockDevice,
+    r'bitwardenBlockDevice': bitwardenBlockDevice,
+    r'giteaBlockDevice': giteaBlockDevice,
+    r'nextcloudBlockDevice': nextcloudBlockDevice,
+    r'pleromaBlockDevice': pleromaBlockDevice,
+  });
 
   Input$MigrateToBindsInput._(this._$data);
 
@@ -607,10 +561,7 @@ class Input$MigrateToBindsInput {
   }
 
   CopyWith$Input$MigrateToBindsInput<Input$MigrateToBindsInput> get copyWith =>
-      CopyWith$Input$MigrateToBindsInput(
-        this,
-        (i) => i,
-      );
+      CopyWith$Input$MigrateToBindsInput(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -686,10 +637,7 @@ abstract class CopyWith$Input$MigrateToBindsInput<TRes> {
 
 class _CopyWithImpl$Input$MigrateToBindsInput<TRes>
     implements CopyWith$Input$MigrateToBindsInput<TRes> {
-  _CopyWithImpl$Input$MigrateToBindsInput(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Input$MigrateToBindsInput(this._instance, this._then);
 
   final Input$MigrateToBindsInput _instance;
 
@@ -703,20 +651,21 @@ class _CopyWithImpl$Input$MigrateToBindsInput<TRes>
     Object? giteaBlockDevice = _undefined,
     Object? nextcloudBlockDevice = _undefined,
     Object? pleromaBlockDevice = _undefined,
-  }) =>
-      _then(Input$MigrateToBindsInput._({
-        ..._instance._$data,
-        if (emailBlockDevice != _undefined && emailBlockDevice != null)
-          'emailBlockDevice': (emailBlockDevice as String),
-        if (bitwardenBlockDevice != _undefined && bitwardenBlockDevice != null)
-          'bitwardenBlockDevice': (bitwardenBlockDevice as String),
-        if (giteaBlockDevice != _undefined && giteaBlockDevice != null)
-          'giteaBlockDevice': (giteaBlockDevice as String),
-        if (nextcloudBlockDevice != _undefined && nextcloudBlockDevice != null)
-          'nextcloudBlockDevice': (nextcloudBlockDevice as String),
-        if (pleromaBlockDevice != _undefined && pleromaBlockDevice != null)
-          'pleromaBlockDevice': (pleromaBlockDevice as String),
-      }));
+  }) => _then(
+    Input$MigrateToBindsInput._({
+      ..._instance._$data,
+      if (emailBlockDevice != _undefined && emailBlockDevice != null)
+        'emailBlockDevice': (emailBlockDevice as String),
+      if (bitwardenBlockDevice != _undefined && bitwardenBlockDevice != null)
+        'bitwardenBlockDevice': (bitwardenBlockDevice as String),
+      if (giteaBlockDevice != _undefined && giteaBlockDevice != null)
+        'giteaBlockDevice': (giteaBlockDevice as String),
+      if (nextcloudBlockDevice != _undefined && nextcloudBlockDevice != null)
+        'nextcloudBlockDevice': (nextcloudBlockDevice as String),
+      if (pleromaBlockDevice != _undefined && pleromaBlockDevice != null)
+        'pleromaBlockDevice': (pleromaBlockDevice as String),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Input$MigrateToBindsInput<TRes>
@@ -731,19 +680,17 @@ class _CopyWithStubImpl$Input$MigrateToBindsInput<TRes>
     String? giteaBlockDevice,
     String? nextcloudBlockDevice,
     String? pleromaBlockDevice,
-  }) =>
-      _res;
+  }) => _res;
 }
 
 class Input$MoveServiceInput {
   factory Input$MoveServiceInput({
     required String serviceId,
     required String location,
-  }) =>
-      Input$MoveServiceInput._({
-        r'serviceId': serviceId,
-        r'location': location,
-      });
+  }) => Input$MoveServiceInput._({
+    r'serviceId': serviceId,
+    r'location': location,
+  });
 
   Input$MoveServiceInput._(this._$data);
 
@@ -772,10 +719,7 @@ class Input$MoveServiceInput {
   }
 
   CopyWith$Input$MoveServiceInput<Input$MoveServiceInput> get copyWith =>
-      CopyWith$Input$MoveServiceInput(
-        this,
-        (i) => i,
-      );
+      CopyWith$Input$MoveServiceInput(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -802,10 +746,7 @@ class Input$MoveServiceInput {
   int get hashCode {
     final l$serviceId = serviceId;
     final l$location = location;
-    return Object.hashAll([
-      l$serviceId,
-      l$location,
-    ]);
+    return Object.hashAll([l$serviceId, l$location]);
   }
 }
 
@@ -818,18 +759,12 @@ abstract class CopyWith$Input$MoveServiceInput<TRes> {
   factory CopyWith$Input$MoveServiceInput.stub(TRes res) =
       _CopyWithStubImpl$Input$MoveServiceInput;
 
-  TRes call({
-    String? serviceId,
-    String? location,
-  });
+  TRes call({String? serviceId, String? location});
 }
 
 class _CopyWithImpl$Input$MoveServiceInput<TRes>
     implements CopyWith$Input$MoveServiceInput<TRes> {
-  _CopyWithImpl$Input$MoveServiceInput(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Input$MoveServiceInput(this._instance, this._then);
 
   final Input$MoveServiceInput _instance;
 
@@ -837,17 +772,16 @@ class _CopyWithImpl$Input$MoveServiceInput<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? serviceId = _undefined,
-    Object? location = _undefined,
-  }) =>
-      _then(Input$MoveServiceInput._({
-        ..._instance._$data,
-        if (serviceId != _undefined && serviceId != null)
-          'serviceId': (serviceId as String),
-        if (location != _undefined && location != null)
-          'location': (location as String),
-      }));
+  TRes call({Object? serviceId = _undefined, Object? location = _undefined}) =>
+      _then(
+        Input$MoveServiceInput._({
+          ..._instance._$data,
+          if (serviceId != _undefined && serviceId != null)
+            'serviceId': (serviceId as String),
+          if (location != _undefined && location != null)
+            'location': (location as String),
+        }),
+      );
 }
 
 class _CopyWithStubImpl$Input$MoveServiceInput<TRes>
@@ -856,18 +790,371 @@ class _CopyWithStubImpl$Input$MoveServiceInput<TRes>
 
   TRes _res;
 
+  call({String? serviceId, String? location}) => _res;
+}
+
+class Input$OpenTelemetryHeaderInput {
+  factory Input$OpenTelemetryHeaderInput({
+    required String name,
+    String? value,
+  }) => Input$OpenTelemetryHeaderInput._({
+    r'name': name,
+    if (value != null) r'value': value,
+  });
+
+  Input$OpenTelemetryHeaderInput._(this._$data);
+
+  factory Input$OpenTelemetryHeaderInput.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$name = data['name'];
+    result$data['name'] = (l$name as String);
+    if (data.containsKey('value')) {
+      final l$value = data['value'];
+      result$data['value'] = (l$value as String?);
+    }
+    return Input$OpenTelemetryHeaderInput._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  String get name => (_$data['name'] as String);
+
+  String? get value => (_$data['value'] as String?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$name = name;
+    result$data['name'] = l$name;
+    if (_$data.containsKey('value')) {
+      final l$value = value;
+      result$data['value'] = l$value;
+    }
+    return result$data;
+  }
+
+  CopyWith$Input$OpenTelemetryHeaderInput<Input$OpenTelemetryHeaderInput>
+  get copyWith => CopyWith$Input$OpenTelemetryHeaderInput(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Input$OpenTelemetryHeaderInput ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$name = name;
+    final lOther$name = other.name;
+    if (l$name != lOther$name) {
+      return false;
+    }
+    final l$value = value;
+    final lOther$value = other.value;
+    if (_$data.containsKey('value') != other._$data.containsKey('value')) {
+      return false;
+    }
+    if (l$value != lOther$value) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$name = name;
+    final l$value = value;
+    return Object.hashAll([
+      l$name,
+      _$data.containsKey('value') ? l$value : const {},
+    ]);
+  }
+}
+
+abstract class CopyWith$Input$OpenTelemetryHeaderInput<TRes> {
+  factory CopyWith$Input$OpenTelemetryHeaderInput(
+    Input$OpenTelemetryHeaderInput instance,
+    TRes Function(Input$OpenTelemetryHeaderInput) then,
+  ) = _CopyWithImpl$Input$OpenTelemetryHeaderInput;
+
+  factory CopyWith$Input$OpenTelemetryHeaderInput.stub(TRes res) =
+      _CopyWithStubImpl$Input$OpenTelemetryHeaderInput;
+
+  TRes call({String? name, String? value});
+}
+
+class _CopyWithImpl$Input$OpenTelemetryHeaderInput<TRes>
+    implements CopyWith$Input$OpenTelemetryHeaderInput<TRes> {
+  _CopyWithImpl$Input$OpenTelemetryHeaderInput(this._instance, this._then);
+
+  final Input$OpenTelemetryHeaderInput _instance;
+
+  final TRes Function(Input$OpenTelemetryHeaderInput) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? name = _undefined, Object? value = _undefined}) => _then(
+    Input$OpenTelemetryHeaderInput._({
+      ..._instance._$data,
+      if (name != _undefined && name != null) 'name': (name as String),
+      if (value != _undefined) 'value': (value as String?),
+    }),
+  );
+}
+
+class _CopyWithStubImpl$Input$OpenTelemetryHeaderInput<TRes>
+    implements CopyWith$Input$OpenTelemetryHeaderInput<TRes> {
+  _CopyWithStubImpl$Input$OpenTelemetryHeaderInput(this._res);
+
+  TRes _res;
+
+  call({String? name, String? value}) => _res;
+}
+
+class Input$OpenTelemetrySettingsInput {
+  factory Input$OpenTelemetrySettingsInput({
+    required bool enable,
+    String? endpoint,
+    required bool uploadSystemLogs,
+    required bool uploadSystemMetrics,
+    List<Input$OpenTelemetryHeaderInput>? headers,
+  }) => Input$OpenTelemetrySettingsInput._({
+    r'enable': enable,
+    if (endpoint != null) r'endpoint': endpoint,
+    r'uploadSystemLogs': uploadSystemLogs,
+    r'uploadSystemMetrics': uploadSystemMetrics,
+    if (headers != null) r'headers': headers,
+  });
+
+  Input$OpenTelemetrySettingsInput._(this._$data);
+
+  factory Input$OpenTelemetrySettingsInput.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$enable = data['enable'];
+    result$data['enable'] = (l$enable as bool);
+    if (data.containsKey('endpoint')) {
+      final l$endpoint = data['endpoint'];
+      result$data['endpoint'] = (l$endpoint as String?);
+    }
+    final l$uploadSystemLogs = data['uploadSystemLogs'];
+    result$data['uploadSystemLogs'] = (l$uploadSystemLogs as bool);
+    final l$uploadSystemMetrics = data['uploadSystemMetrics'];
+    result$data['uploadSystemMetrics'] = (l$uploadSystemMetrics as bool);
+    if (data.containsKey('headers')) {
+      final l$headers = data['headers'];
+      result$data['headers'] = (l$headers as List<dynamic>?)
+          ?.map(
+            (e) => Input$OpenTelemetryHeaderInput.fromJson(
+              (e as Map<String, dynamic>),
+            ),
+          )
+          .toList();
+    }
+    return Input$OpenTelemetrySettingsInput._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  bool get enable => (_$data['enable'] as bool);
+
+  String? get endpoint => (_$data['endpoint'] as String?);
+
+  bool get uploadSystemLogs => (_$data['uploadSystemLogs'] as bool);
+
+  bool get uploadSystemMetrics => (_$data['uploadSystemMetrics'] as bool);
+
+  List<Input$OpenTelemetryHeaderInput>? get headers =>
+      (_$data['headers'] as List<Input$OpenTelemetryHeaderInput>?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$enable = enable;
+    result$data['enable'] = l$enable;
+    if (_$data.containsKey('endpoint')) {
+      final l$endpoint = endpoint;
+      result$data['endpoint'] = l$endpoint;
+    }
+    final l$uploadSystemLogs = uploadSystemLogs;
+    result$data['uploadSystemLogs'] = l$uploadSystemLogs;
+    final l$uploadSystemMetrics = uploadSystemMetrics;
+    result$data['uploadSystemMetrics'] = l$uploadSystemMetrics;
+    if (_$data.containsKey('headers')) {
+      final l$headers = headers;
+      result$data['headers'] = l$headers?.map((e) => e.toJson()).toList();
+    }
+    return result$data;
+  }
+
+  CopyWith$Input$OpenTelemetrySettingsInput<Input$OpenTelemetrySettingsInput>
+  get copyWith => CopyWith$Input$OpenTelemetrySettingsInput(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Input$OpenTelemetrySettingsInput ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$enable = enable;
+    final lOther$enable = other.enable;
+    if (l$enable != lOther$enable) {
+      return false;
+    }
+    final l$endpoint = endpoint;
+    final lOther$endpoint = other.endpoint;
+    if (_$data.containsKey('endpoint') !=
+        other._$data.containsKey('endpoint')) {
+      return false;
+    }
+    if (l$endpoint != lOther$endpoint) {
+      return false;
+    }
+    final l$uploadSystemLogs = uploadSystemLogs;
+    final lOther$uploadSystemLogs = other.uploadSystemLogs;
+    if (l$uploadSystemLogs != lOther$uploadSystemLogs) {
+      return false;
+    }
+    final l$uploadSystemMetrics = uploadSystemMetrics;
+    final lOther$uploadSystemMetrics = other.uploadSystemMetrics;
+    if (l$uploadSystemMetrics != lOther$uploadSystemMetrics) {
+      return false;
+    }
+    final l$headers = headers;
+    final lOther$headers = other.headers;
+    if (_$data.containsKey('headers') != other._$data.containsKey('headers')) {
+      return false;
+    }
+    if (l$headers != null && lOther$headers != null) {
+      if (l$headers.length != lOther$headers.length) {
+        return false;
+      }
+      for (int i = 0; i < l$headers.length; i++) {
+        final l$headers$entry = l$headers[i];
+        final lOther$headers$entry = lOther$headers[i];
+        if (l$headers$entry != lOther$headers$entry) {
+          return false;
+        }
+      }
+    } else if (l$headers != lOther$headers) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$enable = enable;
+    final l$endpoint = endpoint;
+    final l$uploadSystemLogs = uploadSystemLogs;
+    final l$uploadSystemMetrics = uploadSystemMetrics;
+    final l$headers = headers;
+    return Object.hashAll([
+      l$enable,
+      _$data.containsKey('endpoint') ? l$endpoint : const {},
+      l$uploadSystemLogs,
+      l$uploadSystemMetrics,
+      _$data.containsKey('headers')
+          ? l$headers == null
+                ? null
+                : Object.hashAll(l$headers.map((v) => v))
+          : const {},
+    ]);
+  }
+}
+
+abstract class CopyWith$Input$OpenTelemetrySettingsInput<TRes> {
+  factory CopyWith$Input$OpenTelemetrySettingsInput(
+    Input$OpenTelemetrySettingsInput instance,
+    TRes Function(Input$OpenTelemetrySettingsInput) then,
+  ) = _CopyWithImpl$Input$OpenTelemetrySettingsInput;
+
+  factory CopyWith$Input$OpenTelemetrySettingsInput.stub(TRes res) =
+      _CopyWithStubImpl$Input$OpenTelemetrySettingsInput;
+
+  TRes call({
+    bool? enable,
+    String? endpoint,
+    bool? uploadSystemLogs,
+    bool? uploadSystemMetrics,
+    List<Input$OpenTelemetryHeaderInput>? headers,
+  });
+  TRes headers(
+    Iterable<Input$OpenTelemetryHeaderInput>? Function(
+      Iterable<
+        CopyWith$Input$OpenTelemetryHeaderInput<Input$OpenTelemetryHeaderInput>
+      >?,
+    )
+    _fn,
+  );
+}
+
+class _CopyWithImpl$Input$OpenTelemetrySettingsInput<TRes>
+    implements CopyWith$Input$OpenTelemetrySettingsInput<TRes> {
+  _CopyWithImpl$Input$OpenTelemetrySettingsInput(this._instance, this._then);
+
+  final Input$OpenTelemetrySettingsInput _instance;
+
+  final TRes Function(Input$OpenTelemetrySettingsInput) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? enable = _undefined,
+    Object? endpoint = _undefined,
+    Object? uploadSystemLogs = _undefined,
+    Object? uploadSystemMetrics = _undefined,
+    Object? headers = _undefined,
+  }) => _then(
+    Input$OpenTelemetrySettingsInput._({
+      ..._instance._$data,
+      if (enable != _undefined && enable != null) 'enable': (enable as bool),
+      if (endpoint != _undefined) 'endpoint': (endpoint as String?),
+      if (uploadSystemLogs != _undefined && uploadSystemLogs != null)
+        'uploadSystemLogs': (uploadSystemLogs as bool),
+      if (uploadSystemMetrics != _undefined && uploadSystemMetrics != null)
+        'uploadSystemMetrics': (uploadSystemMetrics as bool),
+      if (headers != _undefined)
+        'headers': (headers as List<Input$OpenTelemetryHeaderInput>?),
+    }),
+  );
+
+  TRes headers(
+    Iterable<Input$OpenTelemetryHeaderInput>? Function(
+      Iterable<
+        CopyWith$Input$OpenTelemetryHeaderInput<Input$OpenTelemetryHeaderInput>
+      >?,
+    )
+    _fn,
+  ) => call(
+    headers: _fn(
+      _instance.headers?.map(
+        (e) => CopyWith$Input$OpenTelemetryHeaderInput(e, (i) => i),
+      ),
+    )?.toList(),
+  );
+}
+
+class _CopyWithStubImpl$Input$OpenTelemetrySettingsInput<TRes>
+    implements CopyWith$Input$OpenTelemetrySettingsInput<TRes> {
+  _CopyWithStubImpl$Input$OpenTelemetrySettingsInput(this._res);
+
+  TRes _res;
+
   call({
-    String? serviceId,
-    String? location,
-  }) =>
-      _res;
+    bool? enable,
+    String? endpoint,
+    bool? uploadSystemLogs,
+    bool? uploadSystemMetrics,
+    List<Input$OpenTelemetryHeaderInput>? headers,
+  }) => _res;
+
+  headers(_fn) => _res;
 }
 
 class Input$RecoveryKeyLimitsInput {
-  factory Input$RecoveryKeyLimitsInput({
-    DateTime? expirationDate,
-    int? uses,
-  }) =>
+  factory Input$RecoveryKeyLimitsInput({DateTime? expirationDate, int? uses}) =>
       Input$RecoveryKeyLimitsInput._({
         if (expirationDate != null) r'expirationDate': expirationDate,
         if (uses != null) r'uses': uses,
@@ -879,8 +1166,9 @@ class Input$RecoveryKeyLimitsInput {
     final result$data = <String, dynamic>{};
     if (data.containsKey('expirationDate')) {
       final l$expirationDate = data['expirationDate'];
-      result$data['expirationDate'] =
-          l$expirationDate == null ? null : dateTimeFromJson(l$expirationDate);
+      result$data['expirationDate'] = l$expirationDate == null
+          ? null
+          : dateTimeFromJson(l$expirationDate);
     }
     if (data.containsKey('uses')) {
       final l$uses = data['uses'];
@@ -899,8 +1187,9 @@ class Input$RecoveryKeyLimitsInput {
     final result$data = <String, dynamic>{};
     if (_$data.containsKey('expirationDate')) {
       final l$expirationDate = expirationDate;
-      result$data['expirationDate'] =
-          l$expirationDate == null ? null : dateTimeToJson(l$expirationDate);
+      result$data['expirationDate'] = l$expirationDate == null
+          ? null
+          : dateTimeToJson(l$expirationDate);
     }
     if (_$data.containsKey('uses')) {
       final l$uses = uses;
@@ -910,10 +1199,7 @@ class Input$RecoveryKeyLimitsInput {
   }
 
   CopyWith$Input$RecoveryKeyLimitsInput<Input$RecoveryKeyLimitsInput>
-      get copyWith => CopyWith$Input$RecoveryKeyLimitsInput(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Input$RecoveryKeyLimitsInput(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -964,18 +1250,12 @@ abstract class CopyWith$Input$RecoveryKeyLimitsInput<TRes> {
   factory CopyWith$Input$RecoveryKeyLimitsInput.stub(TRes res) =
       _CopyWithStubImpl$Input$RecoveryKeyLimitsInput;
 
-  TRes call({
-    DateTime? expirationDate,
-    int? uses,
-  });
+  TRes call({DateTime? expirationDate, int? uses});
 }
 
 class _CopyWithImpl$Input$RecoveryKeyLimitsInput<TRes>
     implements CopyWith$Input$RecoveryKeyLimitsInput<TRes> {
-  _CopyWithImpl$Input$RecoveryKeyLimitsInput(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Input$RecoveryKeyLimitsInput(this._instance, this._then);
 
   final Input$RecoveryKeyLimitsInput _instance;
 
@@ -983,16 +1263,15 @@ class _CopyWithImpl$Input$RecoveryKeyLimitsInput<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? expirationDate = _undefined,
-    Object? uses = _undefined,
-  }) =>
-      _then(Input$RecoveryKeyLimitsInput._({
-        ..._instance._$data,
-        if (expirationDate != _undefined)
-          'expirationDate': (expirationDate as DateTime?),
-        if (uses != _undefined) 'uses': (uses as int?),
-      }));
+  TRes call({Object? expirationDate = _undefined, Object? uses = _undefined}) =>
+      _then(
+        Input$RecoveryKeyLimitsInput._({
+          ..._instance._$data,
+          if (expirationDate != _undefined)
+            'expirationDate': (expirationDate as DateTime?),
+          if (uses != _undefined) 'uses': (uses as int?),
+        }),
+      );
 }
 
 class _CopyWithStubImpl$Input$RecoveryKeyLimitsInput<TRes>
@@ -1001,23 +1280,18 @@ class _CopyWithStubImpl$Input$RecoveryKeyLimitsInput<TRes>
 
   TRes _res;
 
-  call({
-    DateTime? expirationDate,
-    int? uses,
-  }) =>
-      _res;
+  call({DateTime? expirationDate, int? uses}) => _res;
 }
 
 class Input$SSHSettingsInput {
   factory Input$SSHSettingsInput({
     required bool enable,
     bool? passwordAuthentication,
-  }) =>
-      Input$SSHSettingsInput._({
-        r'enable': enable,
-        if (passwordAuthentication != null)
-          r'passwordAuthentication': passwordAuthentication,
-      });
+  }) => Input$SSHSettingsInput._({
+    r'enable': enable,
+    if (passwordAuthentication != null)
+      r'passwordAuthentication': passwordAuthentication,
+  });
 
   Input$SSHSettingsInput._(this._$data);
 
@@ -1052,10 +1326,7 @@ class Input$SSHSettingsInput {
   }
 
   CopyWith$Input$SSHSettingsInput<Input$SSHSettingsInput> get copyWith =>
-      CopyWith$Input$SSHSettingsInput(
-        this,
-        (i) => i,
-      );
+      CopyWith$Input$SSHSettingsInput(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -1104,18 +1375,12 @@ abstract class CopyWith$Input$SSHSettingsInput<TRes> {
   factory CopyWith$Input$SSHSettingsInput.stub(TRes res) =
       _CopyWithStubImpl$Input$SSHSettingsInput;
 
-  TRes call({
-    bool? enable,
-    bool? passwordAuthentication,
-  });
+  TRes call({bool? enable, bool? passwordAuthentication});
 }
 
 class _CopyWithImpl$Input$SSHSettingsInput<TRes>
     implements CopyWith$Input$SSHSettingsInput<TRes> {
-  _CopyWithImpl$Input$SSHSettingsInput(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Input$SSHSettingsInput(this._instance, this._then);
 
   final Input$SSHSettingsInput _instance;
 
@@ -1126,13 +1391,14 @@ class _CopyWithImpl$Input$SSHSettingsInput<TRes>
   TRes call({
     Object? enable = _undefined,
     Object? passwordAuthentication = _undefined,
-  }) =>
-      _then(Input$SSHSettingsInput._({
-        ..._instance._$data,
-        if (enable != _undefined && enable != null) 'enable': (enable as bool),
-        if (passwordAuthentication != _undefined)
-          'passwordAuthentication': (passwordAuthentication as bool?),
-      }));
+  }) => _then(
+    Input$SSHSettingsInput._({
+      ..._instance._$data,
+      if (enable != _undefined && enable != null) 'enable': (enable as bool),
+      if (passwordAuthentication != _undefined)
+        'passwordAuthentication': (passwordAuthentication as bool?),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Input$SSHSettingsInput<TRes>
@@ -1141,22 +1407,25 @@ class _CopyWithStubImpl$Input$SSHSettingsInput<TRes>
 
   TRes _res;
 
-  call({
-    bool? enable,
-    bool? passwordAuthentication,
-  }) =>
-      _res;
+  call({bool? enable, bool? passwordAuthentication}) => _res;
 }
 
 class Input$SetDnsProviderInput {
   factory Input$SetDnsProviderInput({
     required Enum$DnsProvider provider,
-    required String apiToken,
-  }) =>
-      Input$SetDnsProviderInput._({
-        r'provider': provider,
-        r'apiToken': apiToken,
-      });
+    required String token,
+    String? tokenId,
+    String? url,
+    String? tenant,
+    String? secondaryToken,
+  }) => Input$SetDnsProviderInput._({
+    r'provider': provider,
+    r'token': token,
+    if (tokenId != null) r'tokenId': tokenId,
+    if (url != null) r'url': url,
+    if (tenant != null) r'tenant': tenant,
+    if (secondaryToken != null) r'secondaryToken': secondaryToken,
+  });
 
   Input$SetDnsProviderInput._(this._$data);
 
@@ -1164,8 +1433,24 @@ class Input$SetDnsProviderInput {
     final result$data = <String, dynamic>{};
     final l$provider = data['provider'];
     result$data['provider'] = fromJson$Enum$DnsProvider((l$provider as String));
-    final l$apiToken = data['apiToken'];
-    result$data['apiToken'] = (l$apiToken as String);
+    final l$token = data['token'];
+    result$data['token'] = (l$token as String);
+    if (data.containsKey('tokenId')) {
+      final l$tokenId = data['tokenId'];
+      result$data['tokenId'] = (l$tokenId as String?);
+    }
+    if (data.containsKey('url')) {
+      final l$url = data['url'];
+      result$data['url'] = (l$url as String?);
+    }
+    if (data.containsKey('tenant')) {
+      final l$tenant = data['tenant'];
+      result$data['tenant'] = (l$tenant as String?);
+    }
+    if (data.containsKey('secondaryToken')) {
+      final l$secondaryToken = data['secondaryToken'];
+      result$data['secondaryToken'] = (l$secondaryToken as String?);
+    }
     return Input$SetDnsProviderInput._(result$data);
   }
 
@@ -1173,22 +1458,43 @@ class Input$SetDnsProviderInput {
 
   Enum$DnsProvider get provider => (_$data['provider'] as Enum$DnsProvider);
 
-  String get apiToken => (_$data['apiToken'] as String);
+  String get token => (_$data['token'] as String);
+
+  String? get tokenId => (_$data['tokenId'] as String?);
+
+  String? get url => (_$data['url'] as String?);
+
+  String? get tenant => (_$data['tenant'] as String?);
+
+  String? get secondaryToken => (_$data['secondaryToken'] as String?);
 
   Map<String, dynamic> toJson() {
     final result$data = <String, dynamic>{};
     final l$provider = provider;
     result$data['provider'] = toJson$Enum$DnsProvider(l$provider);
-    final l$apiToken = apiToken;
-    result$data['apiToken'] = l$apiToken;
+    final l$token = token;
+    result$data['token'] = l$token;
+    if (_$data.containsKey('tokenId')) {
+      final l$tokenId = tokenId;
+      result$data['tokenId'] = l$tokenId;
+    }
+    if (_$data.containsKey('url')) {
+      final l$url = url;
+      result$data['url'] = l$url;
+    }
+    if (_$data.containsKey('tenant')) {
+      final l$tenant = tenant;
+      result$data['tenant'] = l$tenant;
+    }
+    if (_$data.containsKey('secondaryToken')) {
+      final l$secondaryToken = secondaryToken;
+      result$data['secondaryToken'] = l$secondaryToken;
+    }
     return result$data;
   }
 
   CopyWith$Input$SetDnsProviderInput<Input$SetDnsProviderInput> get copyWith =>
-      CopyWith$Input$SetDnsProviderInput(
-        this,
-        (i) => i,
-      );
+      CopyWith$Input$SetDnsProviderInput(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -1204,9 +1510,42 @@ class Input$SetDnsProviderInput {
     if (l$provider != lOther$provider) {
       return false;
     }
-    final l$apiToken = apiToken;
-    final lOther$apiToken = other.apiToken;
-    if (l$apiToken != lOther$apiToken) {
+    final l$token = token;
+    final lOther$token = other.token;
+    if (l$token != lOther$token) {
+      return false;
+    }
+    final l$tokenId = tokenId;
+    final lOther$tokenId = other.tokenId;
+    if (_$data.containsKey('tokenId') != other._$data.containsKey('tokenId')) {
+      return false;
+    }
+    if (l$tokenId != lOther$tokenId) {
+      return false;
+    }
+    final l$url = url;
+    final lOther$url = other.url;
+    if (_$data.containsKey('url') != other._$data.containsKey('url')) {
+      return false;
+    }
+    if (l$url != lOther$url) {
+      return false;
+    }
+    final l$tenant = tenant;
+    final lOther$tenant = other.tenant;
+    if (_$data.containsKey('tenant') != other._$data.containsKey('tenant')) {
+      return false;
+    }
+    if (l$tenant != lOther$tenant) {
+      return false;
+    }
+    final l$secondaryToken = secondaryToken;
+    final lOther$secondaryToken = other.secondaryToken;
+    if (_$data.containsKey('secondaryToken') !=
+        other._$data.containsKey('secondaryToken')) {
+      return false;
+    }
+    if (l$secondaryToken != lOther$secondaryToken) {
       return false;
     }
     return true;
@@ -1215,10 +1554,18 @@ class Input$SetDnsProviderInput {
   @override
   int get hashCode {
     final l$provider = provider;
-    final l$apiToken = apiToken;
+    final l$token = token;
+    final l$tokenId = tokenId;
+    final l$url = url;
+    final l$tenant = tenant;
+    final l$secondaryToken = secondaryToken;
     return Object.hashAll([
       l$provider,
-      l$apiToken,
+      l$token,
+      _$data.containsKey('tokenId') ? l$tokenId : const {},
+      _$data.containsKey('url') ? l$url : const {},
+      _$data.containsKey('tenant') ? l$tenant : const {},
+      _$data.containsKey('secondaryToken') ? l$secondaryToken : const {},
     ]);
   }
 }
@@ -1234,16 +1581,17 @@ abstract class CopyWith$Input$SetDnsProviderInput<TRes> {
 
   TRes call({
     Enum$DnsProvider? provider,
-    String? apiToken,
+    String? token,
+    String? tokenId,
+    String? url,
+    String? tenant,
+    String? secondaryToken,
   });
 }
 
 class _CopyWithImpl$Input$SetDnsProviderInput<TRes>
     implements CopyWith$Input$SetDnsProviderInput<TRes> {
-  _CopyWithImpl$Input$SetDnsProviderInput(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Input$SetDnsProviderInput(this._instance, this._then);
 
   final Input$SetDnsProviderInput _instance;
 
@@ -1253,15 +1601,24 @@ class _CopyWithImpl$Input$SetDnsProviderInput<TRes>
 
   TRes call({
     Object? provider = _undefined,
-    Object? apiToken = _undefined,
-  }) =>
-      _then(Input$SetDnsProviderInput._({
-        ..._instance._$data,
-        if (provider != _undefined && provider != null)
-          'provider': (provider as Enum$DnsProvider),
-        if (apiToken != _undefined && apiToken != null)
-          'apiToken': (apiToken as String),
-      }));
+    Object? token = _undefined,
+    Object? tokenId = _undefined,
+    Object? url = _undefined,
+    Object? tenant = _undefined,
+    Object? secondaryToken = _undefined,
+  }) => _then(
+    Input$SetDnsProviderInput._({
+      ..._instance._$data,
+      if (provider != _undefined && provider != null)
+        'provider': (provider as Enum$DnsProvider),
+      if (token != _undefined && token != null) 'token': (token as String),
+      if (tokenId != _undefined) 'tokenId': (tokenId as String?),
+      if (url != _undefined) 'url': (url as String?),
+      if (tenant != _undefined) 'tenant': (tenant as String?),
+      if (secondaryToken != _undefined)
+        'secondaryToken': (secondaryToken as String?),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Input$SetDnsProviderInput<TRes>
@@ -1272,25 +1629,28 @@ class _CopyWithStubImpl$Input$SetDnsProviderInput<TRes>
 
   call({
     Enum$DnsProvider? provider,
-    String? apiToken,
-  }) =>
-      _res;
+    String? token,
+    String? tokenId,
+    String? url,
+    String? tenant,
+    String? secondaryToken,
+  }) => _res;
 }
 
 class Input$SetServiceConfigurationInput {
   factory Input$SetServiceConfigurationInput({
     required String serviceId,
     required Map<String, dynamic> configuration,
-  }) =>
-      Input$SetServiceConfigurationInput._({
-        r'serviceId': serviceId,
-        r'configuration': configuration,
-      });
+  }) => Input$SetServiceConfigurationInput._({
+    r'serviceId': serviceId,
+    r'configuration': configuration,
+  });
 
   Input$SetServiceConfigurationInput._(this._$data);
 
   factory Input$SetServiceConfigurationInput.fromJson(
-      Map<String, dynamic> data) {
+    Map<String, dynamic> data,
+  ) {
     final result$data = <String, dynamic>{};
     final l$serviceId = data['serviceId'];
     result$data['serviceId'] = (l$serviceId as String);
@@ -1316,11 +1676,9 @@ class Input$SetServiceConfigurationInput {
   }
 
   CopyWith$Input$SetServiceConfigurationInput<
-          Input$SetServiceConfigurationInput>
-      get copyWith => CopyWith$Input$SetServiceConfigurationInput(
-            this,
-            (i) => i,
-          );
+    Input$SetServiceConfigurationInput
+  >
+  get copyWith => CopyWith$Input$SetServiceConfigurationInput(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -1348,10 +1706,7 @@ class Input$SetServiceConfigurationInput {
   int get hashCode {
     final l$serviceId = serviceId;
     final l$configuration = configuration;
-    return Object.hashAll([
-      l$serviceId,
-      l$configuration,
-    ]);
+    return Object.hashAll([l$serviceId, l$configuration]);
   }
 }
 
@@ -1364,18 +1719,12 @@ abstract class CopyWith$Input$SetServiceConfigurationInput<TRes> {
   factory CopyWith$Input$SetServiceConfigurationInput.stub(TRes res) =
       _CopyWithStubImpl$Input$SetServiceConfigurationInput;
 
-  TRes call({
-    String? serviceId,
-    Map<String, dynamic>? configuration,
-  });
+  TRes call({String? serviceId, Map<String, dynamic>? configuration});
 }
 
 class _CopyWithImpl$Input$SetServiceConfigurationInput<TRes>
     implements CopyWith$Input$SetServiceConfigurationInput<TRes> {
-  _CopyWithImpl$Input$SetServiceConfigurationInput(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Input$SetServiceConfigurationInput(this._instance, this._then);
 
   final Input$SetServiceConfigurationInput _instance;
 
@@ -1386,14 +1735,15 @@ class _CopyWithImpl$Input$SetServiceConfigurationInput<TRes>
   TRes call({
     Object? serviceId = _undefined,
     Object? configuration = _undefined,
-  }) =>
-      _then(Input$SetServiceConfigurationInput._({
-        ..._instance._$data,
-        if (serviceId != _undefined && serviceId != null)
-          'serviceId': (serviceId as String),
-        if (configuration != _undefined && configuration != null)
-          'configuration': (configuration as Map<String, dynamic>),
-      }));
+  }) => _then(
+    Input$SetServiceConfigurationInput._({
+      ..._instance._$data,
+      if (serviceId != _undefined && serviceId != null)
+        'serviceId': (serviceId as String),
+      if (configuration != _undefined && configuration != null)
+        'configuration': (configuration as Map<String, dynamic>),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Input$SetServiceConfigurationInput<TRes>
@@ -1402,22 +1752,14 @@ class _CopyWithStubImpl$Input$SetServiceConfigurationInput<TRes>
 
   TRes _res;
 
-  call({
-    String? serviceId,
-    Map<String, dynamic>? configuration,
-  }) =>
-      _res;
+  call({String? serviceId, Map<String, dynamic>? configuration}) => _res;
 }
 
 class Input$SshMutationInput {
   factory Input$SshMutationInput({
     required String username,
     required String sshKey,
-  }) =>
-      Input$SshMutationInput._({
-        r'username': username,
-        r'sshKey': sshKey,
-      });
+  }) => Input$SshMutationInput._({r'username': username, r'sshKey': sshKey});
 
   Input$SshMutationInput._(this._$data);
 
@@ -1446,10 +1788,7 @@ class Input$SshMutationInput {
   }
 
   CopyWith$Input$SshMutationInput<Input$SshMutationInput> get copyWith =>
-      CopyWith$Input$SshMutationInput(
-        this,
-        (i) => i,
-      );
+      CopyWith$Input$SshMutationInput(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -1476,10 +1815,7 @@ class Input$SshMutationInput {
   int get hashCode {
     final l$username = username;
     final l$sshKey = sshKey;
-    return Object.hashAll([
-      l$username,
-      l$sshKey,
-    ]);
+    return Object.hashAll([l$username, l$sshKey]);
   }
 }
 
@@ -1492,18 +1828,12 @@ abstract class CopyWith$Input$SshMutationInput<TRes> {
   factory CopyWith$Input$SshMutationInput.stub(TRes res) =
       _CopyWithStubImpl$Input$SshMutationInput;
 
-  TRes call({
-    String? username,
-    String? sshKey,
-  });
+  TRes call({String? username, String? sshKey});
 }
 
 class _CopyWithImpl$Input$SshMutationInput<TRes>
     implements CopyWith$Input$SshMutationInput<TRes> {
-  _CopyWithImpl$Input$SshMutationInput(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Input$SshMutationInput(this._instance, this._then);
 
   final Input$SshMutationInput _instance;
 
@@ -1511,17 +1841,16 @@ class _CopyWithImpl$Input$SshMutationInput<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? username = _undefined,
-    Object? sshKey = _undefined,
-  }) =>
-      _then(Input$SshMutationInput._({
-        ..._instance._$data,
-        if (username != _undefined && username != null)
-          'username': (username as String),
-        if (sshKey != _undefined && sshKey != null)
-          'sshKey': (sshKey as String),
-      }));
+  TRes call({Object? username = _undefined, Object? sshKey = _undefined}) =>
+      _then(
+        Input$SshMutationInput._({
+          ..._instance._$data,
+          if (username != _undefined && username != null)
+            'username': (username as String),
+          if (sshKey != _undefined && sshKey != null)
+            'sshKey': (sshKey as String),
+        }),
+      );
 }
 
 class _CopyWithStubImpl$Input$SshMutationInput<TRes>
@@ -1530,22 +1859,14 @@ class _CopyWithStubImpl$Input$SshMutationInput<TRes>
 
   TRes _res;
 
-  call({
-    String? username,
-    String? sshKey,
-  }) =>
-      _res;
+  call({String? username, String? sshKey}) => _res;
 }
 
 class Input$UseNewDeviceKeyInput {
   factory Input$UseNewDeviceKeyInput({
     required String key,
     required String deviceName,
-  }) =>
-      Input$UseNewDeviceKeyInput._({
-        r'key': key,
-        r'deviceName': deviceName,
-      });
+  }) => Input$UseNewDeviceKeyInput._({r'key': key, r'deviceName': deviceName});
 
   Input$UseNewDeviceKeyInput._(this._$data);
 
@@ -1574,10 +1895,7 @@ class Input$UseNewDeviceKeyInput {
   }
 
   CopyWith$Input$UseNewDeviceKeyInput<Input$UseNewDeviceKeyInput>
-      get copyWith => CopyWith$Input$UseNewDeviceKeyInput(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Input$UseNewDeviceKeyInput(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -1605,10 +1923,7 @@ class Input$UseNewDeviceKeyInput {
   int get hashCode {
     final l$key = key;
     final l$deviceName = deviceName;
-    return Object.hashAll([
-      l$key,
-      l$deviceName,
-    ]);
+    return Object.hashAll([l$key, l$deviceName]);
   }
 }
 
@@ -1621,18 +1936,12 @@ abstract class CopyWith$Input$UseNewDeviceKeyInput<TRes> {
   factory CopyWith$Input$UseNewDeviceKeyInput.stub(TRes res) =
       _CopyWithStubImpl$Input$UseNewDeviceKeyInput;
 
-  TRes call({
-    String? key,
-    String? deviceName,
-  });
+  TRes call({String? key, String? deviceName});
 }
 
 class _CopyWithImpl$Input$UseNewDeviceKeyInput<TRes>
     implements CopyWith$Input$UseNewDeviceKeyInput<TRes> {
-  _CopyWithImpl$Input$UseNewDeviceKeyInput(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Input$UseNewDeviceKeyInput(this._instance, this._then);
 
   final Input$UseNewDeviceKeyInput _instance;
 
@@ -1640,16 +1949,15 @@ class _CopyWithImpl$Input$UseNewDeviceKeyInput<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? key = _undefined,
-    Object? deviceName = _undefined,
-  }) =>
-      _then(Input$UseNewDeviceKeyInput._({
-        ..._instance._$data,
-        if (key != _undefined && key != null) 'key': (key as String),
-        if (deviceName != _undefined && deviceName != null)
-          'deviceName': (deviceName as String),
-      }));
+  TRes call({Object? key = _undefined, Object? deviceName = _undefined}) =>
+      _then(
+        Input$UseNewDeviceKeyInput._({
+          ..._instance._$data,
+          if (key != _undefined && key != null) 'key': (key as String),
+          if (deviceName != _undefined && deviceName != null)
+            'deviceName': (deviceName as String),
+        }),
+      );
 }
 
 class _CopyWithStubImpl$Input$UseNewDeviceKeyInput<TRes>
@@ -1658,22 +1966,14 @@ class _CopyWithStubImpl$Input$UseNewDeviceKeyInput<TRes>
 
   TRes _res;
 
-  call({
-    String? key,
-    String? deviceName,
-  }) =>
-      _res;
+  call({String? key, String? deviceName}) => _res;
 }
 
 class Input$UseRecoveryKeyInput {
   factory Input$UseRecoveryKeyInput({
     required String key,
     required String deviceName,
-  }) =>
-      Input$UseRecoveryKeyInput._({
-        r'key': key,
-        r'deviceName': deviceName,
-      });
+  }) => Input$UseRecoveryKeyInput._({r'key': key, r'deviceName': deviceName});
 
   Input$UseRecoveryKeyInput._(this._$data);
 
@@ -1702,10 +2002,7 @@ class Input$UseRecoveryKeyInput {
   }
 
   CopyWith$Input$UseRecoveryKeyInput<Input$UseRecoveryKeyInput> get copyWith =>
-      CopyWith$Input$UseRecoveryKeyInput(
-        this,
-        (i) => i,
-      );
+      CopyWith$Input$UseRecoveryKeyInput(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -1733,10 +2030,7 @@ class Input$UseRecoveryKeyInput {
   int get hashCode {
     final l$key = key;
     final l$deviceName = deviceName;
-    return Object.hashAll([
-      l$key,
-      l$deviceName,
-    ]);
+    return Object.hashAll([l$key, l$deviceName]);
   }
 }
 
@@ -1749,18 +2043,12 @@ abstract class CopyWith$Input$UseRecoveryKeyInput<TRes> {
   factory CopyWith$Input$UseRecoveryKeyInput.stub(TRes res) =
       _CopyWithStubImpl$Input$UseRecoveryKeyInput;
 
-  TRes call({
-    String? key,
-    String? deviceName,
-  });
+  TRes call({String? key, String? deviceName});
 }
 
 class _CopyWithImpl$Input$UseRecoveryKeyInput<TRes>
     implements CopyWith$Input$UseRecoveryKeyInput<TRes> {
-  _CopyWithImpl$Input$UseRecoveryKeyInput(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Input$UseRecoveryKeyInput(this._instance, this._then);
 
   final Input$UseRecoveryKeyInput _instance;
 
@@ -1768,16 +2056,15 @@ class _CopyWithImpl$Input$UseRecoveryKeyInput<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? key = _undefined,
-    Object? deviceName = _undefined,
-  }) =>
-      _then(Input$UseRecoveryKeyInput._({
-        ..._instance._$data,
-        if (key != _undefined && key != null) 'key': (key as String),
-        if (deviceName != _undefined && deviceName != null)
-          'deviceName': (deviceName as String),
-      }));
+  TRes call({Object? key = _undefined, Object? deviceName = _undefined}) =>
+      _then(
+        Input$UseRecoveryKeyInput._({
+          ..._instance._$data,
+          if (key != _undefined && key != null) 'key': (key as String),
+          if (deviceName != _undefined && deviceName != null)
+            'deviceName': (deviceName as String),
+        }),
+      );
 }
 
 class _CopyWithStubImpl$Input$UseRecoveryKeyInput<TRes>
@@ -1786,11 +2073,7 @@ class _CopyWithStubImpl$Input$UseRecoveryKeyInput<TRes>
 
   TRes _res;
 
-  call({
-    String? key,
-    String? deviceName,
-  }) =>
-      _res;
+  call({String? key, String? deviceName}) => _res;
 }
 
 class Input$UserMutationInput {
@@ -1799,13 +2082,12 @@ class Input$UserMutationInput {
     List<String>? directmemberof,
     String? password,
     String? displayName,
-  }) =>
-      Input$UserMutationInput._({
-        r'username': username,
-        if (directmemberof != null) r'directmemberof': directmemberof,
-        if (password != null) r'password': password,
-        if (displayName != null) r'displayName': displayName,
-      });
+  }) => Input$UserMutationInput._({
+    r'username': username,
+    if (directmemberof != null) r'directmemberof': directmemberof,
+    if (password != null) r'password': password,
+    if (displayName != null) r'displayName': displayName,
+  });
 
   Input$UserMutationInput._(this._$data);
 
@@ -1861,10 +2143,7 @@ class Input$UserMutationInput {
   }
 
   CopyWith$Input$UserMutationInput<Input$UserMutationInput> get copyWith =>
-      CopyWith$Input$UserMutationInput(
-        this,
-        (i) => i,
-      );
+      CopyWith$Input$UserMutationInput(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -1930,8 +2209,8 @@ class Input$UserMutationInput {
       l$username,
       _$data.containsKey('directmemberof')
           ? l$directmemberof == null
-              ? null
-              : Object.hashAll(l$directmemberof.map((v) => v))
+                ? null
+                : Object.hashAll(l$directmemberof.map((v) => v))
           : const {},
       _$data.containsKey('password') ? l$password : const {},
       _$data.containsKey('displayName') ? l$displayName : const {},
@@ -1958,10 +2237,7 @@ abstract class CopyWith$Input$UserMutationInput<TRes> {
 
 class _CopyWithImpl$Input$UserMutationInput<TRes>
     implements CopyWith$Input$UserMutationInput<TRes> {
-  _CopyWithImpl$Input$UserMutationInput(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Input$UserMutationInput(this._instance, this._then);
 
   final Input$UserMutationInput _instance;
 
@@ -1974,16 +2250,17 @@ class _CopyWithImpl$Input$UserMutationInput<TRes>
     Object? directmemberof = _undefined,
     Object? password = _undefined,
     Object? displayName = _undefined,
-  }) =>
-      _then(Input$UserMutationInput._({
-        ..._instance._$data,
-        if (username != _undefined && username != null)
-          'username': (username as String),
-        if (directmemberof != _undefined)
-          'directmemberof': (directmemberof as List<String>?),
-        if (password != _undefined) 'password': (password as String?),
-        if (displayName != _undefined) 'displayName': (displayName as String?),
-      }));
+  }) => _then(
+    Input$UserMutationInput._({
+      ..._instance._$data,
+      if (username != _undefined && username != null)
+        'username': (username as String),
+      if (directmemberof != _undefined)
+        'directmemberof': (directmemberof as List<String>?),
+      if (password != _undefined) 'password': (password as String?),
+      if (displayName != _undefined) 'displayName': (displayName as String?),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Input$UserMutationInput<TRes>
@@ -1997,8 +2274,7 @@ class _CopyWithStubImpl$Input$UserMutationInput<TRes>
     List<String>? directmemberof,
     String? password,
     String? displayName,
-  }) =>
-      _res;
+  }) => _res;
 }
 
 enum Enum$BackupProvider {
@@ -2086,6 +2362,7 @@ enum Enum$DnsProvider {
   CLOUDFLARE,
   DIGITALOCEAN,
   DESEC,
+  PORKBUN,
   $unknown;
 
   factory Enum$DnsProvider.fromJson(String value) =>
@@ -2102,6 +2379,8 @@ String toJson$Enum$DnsProvider(Enum$DnsProvider e) {
       return r'DIGITALOCEAN';
     case Enum$DnsProvider.DESEC:
       return r'DESEC';
+    case Enum$DnsProvider.PORKBUN:
+      return r'PORKBUN';
     case Enum$DnsProvider.$unknown:
       return r'$unknown';
   }
@@ -2115,8 +2394,53 @@ Enum$DnsProvider fromJson$Enum$DnsProvider(String value) {
       return Enum$DnsProvider.DIGITALOCEAN;
     case r'DESEC':
       return Enum$DnsProvider.DESEC;
+    case r'PORKBUN':
+      return Enum$DnsProvider.PORKBUN;
     default:
       return Enum$DnsProvider.$unknown;
+  }
+}
+
+enum Enum$KanidmCredentialType {
+  any,
+  mfa,
+  passkey,
+  attested_passkey,
+  $unknown;
+
+  factory Enum$KanidmCredentialType.fromJson(String value) =>
+      fromJson$Enum$KanidmCredentialType(value);
+
+  String toJson() => toJson$Enum$KanidmCredentialType(this);
+}
+
+String toJson$Enum$KanidmCredentialType(Enum$KanidmCredentialType e) {
+  switch (e) {
+    case Enum$KanidmCredentialType.any:
+      return r'any';
+    case Enum$KanidmCredentialType.mfa:
+      return r'mfa';
+    case Enum$KanidmCredentialType.passkey:
+      return r'passkey';
+    case Enum$KanidmCredentialType.attested_passkey:
+      return r'attested_passkey';
+    case Enum$KanidmCredentialType.$unknown:
+      return r'$unknown';
+  }
+}
+
+Enum$KanidmCredentialType fromJson$Enum$KanidmCredentialType(String value) {
+  switch (value) {
+    case r'any':
+      return Enum$KanidmCredentialType.any;
+    case r'mfa':
+      return Enum$KanidmCredentialType.mfa;
+    case r'passkey':
+      return Enum$KanidmCredentialType.passkey;
+    case r'attested_passkey':
+      return Enum$KanidmCredentialType.attested_passkey;
+    default:
+      return Enum$KanidmCredentialType.$unknown;
   }
 }
 
@@ -2570,6 +2894,8 @@ const possibleTypesMap = <String, Set<String>>{
     'GenericBackupConfigReturn',
     'GenericJobMutationReturn',
     'GenericMutationReturn',
+    'KanidmCredentialTypeMutationReturn',
+    'OpenTelemetrySettingsMutationReturn',
     'PasswordResetLinkReturn',
     'SSHSettingsMutationReturn',
     'ServiceJobMutationReturn',
@@ -2577,18 +2903,8 @@ const possibleTypesMap = <String, Set<String>>{
     'TimezoneMutationReturn',
     'UserMutationReturn',
   },
-  'ConfigItem': {
-    'BoolConfigItem',
-    'EnumConfigItem',
-    'StringConfigItem',
-  },
-  'MonitoringMetricsResult': {
-    'MonitoringMetrics',
-    'MonitoringQueryError',
-  },
-  'MonitoringValuesResult': {
-    'MonitoringValues',
-    'MonitoringQueryError',
-  },
+  'ConfigItem': {'BoolConfigItem', 'EnumConfigItem', 'StringConfigItem'},
+  'MonitoringMetricsResult': {'MonitoringMetrics', 'MonitoringQueryError'},
+  'MonitoringValuesResult': {'MonitoringValues', 'MonitoringQueryError'},
   'StorageUsageInterface': {'ServiceStorageUsage'},
 };

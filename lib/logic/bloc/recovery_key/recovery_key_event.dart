@@ -4,13 +4,13 @@ sealed class RecoveryKeyEvent extends Equatable {
   const RecoveryKeyEvent();
 }
 
-class RecoveryKeyStatusChanged extends RecoveryKeyEvent {
-  const RecoveryKeyStatusChanged(this.recoveryKeyStatus);
+class _RecoveryKeyObserved extends RecoveryKeyEvent {
+  const _RecoveryKeyObserved(this.observation);
 
-  final RecoveryKeyStatus? recoveryKeyStatus;
+  final CachedValue<RecoveryKeyStatus>? observation;
 
   @override
-  List<Object?> get props => [recoveryKeyStatus];
+  List<Object?> get props => [observation];
 }
 
 class RecoveryKeyStatusRefresh extends RecoveryKeyEvent {

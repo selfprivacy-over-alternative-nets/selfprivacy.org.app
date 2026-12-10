@@ -1,82 +1,112 @@
 import 'dart:async';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:selfprivacy/config/get_it_config.dart';
-import 'package:selfprivacy/logic/api_maps/generic_result.dart';
+import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutation_result.dart';
+import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
 import 'package:selfprivacy/logic/models/json/recovery_token_status.dart';
+import 'package:selfprivacy/logic/operations/secret_recipient.dart';
+import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 
 part 'recovery_key_event.dart';
 part 'recovery_key_state.dart';
 
 class RecoveryKeyBloc extends Bloc<RecoveryKeyEvent, RecoveryKeyState> {
-  RecoveryKeyBloc() : super(RecoveryKeyInitial()) {
-    on<RecoveryKeyStatusChanged>(
-      _mapRecoveryKeyStatusChangedToState,
-      transformer: sequential(),
-    );
-    on<RecoveryKeyStatusRefresh>(
-      _mapRecoveryKeyStatusRefreshToState,
-      transformer: droppable(),
-    );
-
-    final apiConnectionRepository = getIt<ApiConnectionRepository>();
-    _apiDataSubscription = apiConnectionRepository.dataStream.listen((
-      final ApiData apiData,
-    ) {
-      add(RecoveryKeyStatusChanged(apiData.recoveryKeyStatus.data));
+  RecoveryKeyBloc({
+    required final Stream<CachedValue<RecoveryKeyStatus>?> status,
+    required final Future<void> Function() refresh,
+    required final Future<ServerMutationResult<String>?> Function(
+      SecretRecipient,
+      DateTime?,
+      int?,
+    )
+    generate,
+  }) : _refresh = refresh,
+       _generate = generate,
+       super(const RecoveryKeyInitial()) {
+    on<_RecoveryKeyObserved>(_observe, transformer: sequential());
+    on<RecoveryKeyStatusRefresh>((final event, _) async {
+      if (_isActive) {
+        await _refresh();
+      }
+    }, transformer: droppable());
+    _subscription = status.listen((final observation) {
+      _latest = observation;
+      add(_RecoveryKeyObserved(observation));
     });
   }
 
-  StreamSubscription? _apiDataSubscription;
+  final Future<void> Function() _refresh;
+  final Future<ServerMutationResult<String>?> Function(
+    SecretRecipient,
+    DateTime?,
+    int?,
+  )
+  _generate;
+  late final StreamSubscription<CachedValue<RecoveryKeyStatus>?> _subscription;
+  CachedValue<RecoveryKeyStatus>? _latest;
+  final _recipients = <SecretRecipient>{};
 
-  Future<void> _mapRecoveryKeyStatusChangedToState(
-    final RecoveryKeyStatusChanged event,
+  void _observe(
+    final _RecoveryKeyObserved event,
     final Emitter<RecoveryKeyState> emit,
-  ) async {
-    if (event.recoveryKeyStatus == null) {
-      emit(RecoveryKeyError());
-      return;
+  ) {
+    final snapshot = event.observation;
+    if (snapshot == null) {
+      emit(const RecoveryKeyInitial());
+    } else if (snapshot.isRefreshing) {
+      emit(RecoveryKeyRefreshing(keyStatus: snapshot.data));
+    } else if (snapshot.lastError != null ||
+        snapshot.support == DomainSupport.unsupported) {
+      emit(RecoveryKeyError(keyStatus: snapshot.data));
+    } else if (snapshot.data != null) {
+      emit(RecoveryKeyLoaded(keyStatus: snapshot.data));
+    } else {
+      emit(const RecoveryKeyInitial());
     }
-    emit(RecoveryKeyLoaded(keyStatus: event.recoveryKeyStatus));
   }
+
+  bool get _isActive => !isClosed && _latest != null;
 
   Future<String> generateRecoveryKey({
     final DateTime? expirationDate,
     final int? numberOfUses,
+    final SecretRecipient? recipient,
   }) async {
-    final GenericResult<String> response =
-        await getIt<ApiConnectionRepository>().api.generateRecoveryToken(
-          expirationDate,
-          numberOfUses,
-        );
-    if (response.success) {
-      getIt<ApiConnectionRepository>().apiData.recoveryKeyStatus.invalidate();
-      unawaited(getIt<ApiConnectionRepository>().reload(null));
-      return response.data;
-    } else {
-      throw GenerationError(response.message ?? 'Unknown error');
+    if (!_isActive) {
+      throw GenerationError('server_mutation.not_sent'.tr());
     }
-  }
-
-  Future<void> _mapRecoveryKeyStatusRefreshToState(
-    final RecoveryKeyEvent event,
-    final Emitter<RecoveryKeyState> emit,
-  ) async {
-    emit(RecoveryKeyRefreshing(keyStatus: state._status));
-    getIt<ApiConnectionRepository>().apiData.recoveryKeyStatus.invalidate();
-    await getIt<ApiConnectionRepository>().reload(null);
-  }
-
-  @override
-  void onChange(final Change<RecoveryKeyState> change) {
-    super.onChange(change);
+    final target = recipient ?? SecretRecipient();
+    if (recipient == null) {
+      _recipients.add(target);
+    }
+    try {
+      final response = await _generate(target, expirationDate, numberOfUses);
+      if (response == null || !_isActive) {
+        throw GenerationError('server_mutation.not_sent'.tr());
+      }
+      final secret = response.confirmedSecret;
+      if (secret == null) {
+        throw GenerationError(serverMutationMessage(response, sensitive: true));
+      }
+      return secret;
+    } finally {
+      if (_recipients.remove(target)) {
+        target.dispose();
+      }
+    }
   }
 
   @override
   Future<void> close() async {
-    await _apiDataSubscription?.cancel();
+    _latest = null;
+    for (final recipient in _recipients) {
+      recipient.dispose();
+    }
+    _recipients.clear();
+    await _subscription.cancel();
     return super.close();
   }
 }

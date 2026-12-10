@@ -4,405 +4,481 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:selfprivacy/config/get_it_config.dart';
-import 'package:selfprivacy/logic/get_it/resources_model.dart';
+import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutation_result.dart';
+import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
+import 'package:selfprivacy/logic/connection/repositories/backups_repository.dart';
 import 'package:selfprivacy/logic/models/backup.dart';
 import 'package:selfprivacy/logic/models/hive/backblaze_bucket.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
-import 'package:selfprivacy/logic/models/initialize_repository_input.dart';
-import 'package:selfprivacy/logic/models/json/server_job.dart';
 import 'package:selfprivacy/logic/models/service.dart';
-import 'package:selfprivacy/logic/providers/backups_providers/backups_provider.dart';
-import 'package:selfprivacy/logic/providers/backups_providers/backups_provider_factory.dart';
-import 'package:selfprivacy/logic/providers/provider_settings.dart';
+import 'package:selfprivacy/logic/operations/backups/initialize_backups_operation.dart';
+import 'package:selfprivacy/logic/operations/backups/remove_backups.dart';
+import 'package:selfprivacy/logic/operations/backups/start_backups.dart';
+import 'package:selfprivacy/logic/operations/operation_queue.dart';
+import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 
 part 'backups_event.dart';
 part 'backups_state.dart';
 
+typedef AdmitBackupOperation =
+    Future<OperationResult<void>> Function(
+      OperationKind kind,
+      Future<void> Function(BackupsRepository) action,
+    );
+
 class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
-  BackupsBloc() : super(BackupsInitial()) {
-    on<BackupsServerLoaded>(_loadState, transformer: droppable());
-    on<BackupsServerReset>(_resetState, transformer: droppable());
-    on<BackupsStateChanged>(_updateState, transformer: droppable());
-    on<InitializeBackupsRepository>(
+  BackupsBloc({
+    required final Stream<BackupsSnapshot?> backups,
+    required final AdmitBackupOperation admitOperation,
+    required final BackblazeBucket? Function() currentBucket,
+    required final Future<void> Function(BackblazeBucket) saveBucket,
+    required final Future<void> Function(BackblazeBucket?) removeBucket,
+    required final Future<ServerMutationResult<BackupConfiguration>> Function(
+      BackupsRepository,
+      BackupsCredential,
+    )
+    initialize,
+    required final void Function(String) showMessage,
+  }) : _admitOperation = admitOperation,
+       _currentBucket = currentBucket,
+       _saveBucket = saveBucket,
+       _removeBucket = removeBucket,
+       _initialize = initialize,
+       _showMessage = showMessage,
+       super(const BackupsInitial()) {
+    on<_BackupsObserved>(_observe, transformer: restartable());
+    _register<InitializeBackupsRepository>(
+      OperationKind.initializeBackups,
       _initializeRepository,
-      transformer: droppable(),
+      droppable(),
     );
-    on<ForceSnapshotListUpdate>(
+    _register<ForceSnapshotListUpdate>(
+      OperationKind.refreshBackupList,
       _forceSnapshotListUpdate,
-      transformer: droppable(),
+      droppable(),
     );
-    on<CreateBackups>(_createBackups, transformer: sequential());
-    on<RestoreBackup>(_restoreBackup, transformer: sequential());
-    on<SetAutobackupPeriod>(_setAutobackupPeriod, transformer: restartable());
-    on<SetAutobackupQuotas>(_setAutobackupQuotas, transformer: restartable());
-    on<ForgetSnapshot>(_forgetSnapshot, transformer: sequential());
-
-    final connectionRepository = getIt<ApiConnectionRepository>();
-
-    _apiStatusSubscription = connectionRepository.connectionStatusStream.listen(
-      (final ConnectionStatus connectionStatus) {
-        switch (connectionStatus) {
-          case ConnectionStatus.nonexistent:
-            add(const BackupsServerReset());
-            isLoaded = false;
-          case ConnectionStatus.connected:
-            if (!isLoaded) {
-              add(const BackupsServerLoaded());
-              isLoaded = true;
-            }
-          case ConnectionStatus.reconnecting:
-          case ConnectionStatus.offline:
-          case ConnectionStatus.unauthorized:
-            break;
-        }
-      },
+    _register<CreateBackups>(
+      OperationKind.createBackups,
+      _createBackups,
+      sequential(),
     );
-
-    _apiDataSubscription = connectionRepository.dataStream.listen((
-      final ApiData apiData,
-    ) {
-      if (apiData.backups.data == null || apiData.backupConfig.data == null) {
-        add(const BackupsServerReset());
-        isLoaded = false;
-      } else {
-        add(
-          BackupsStateChanged(apiData.backups.data!, apiData.backupConfig.data),
-        );
-        isLoaded = true;
-      }
+    _register<RestoreBackup>(
+      OperationKind.restoreBackup,
+      _restoreBackup,
+      sequential(),
+    );
+    _register<SetAutobackupPeriod>(
+      OperationKind.setAutobackupPeriod,
+      _setAutobackupPeriod,
+      restartable(),
+    );
+    _register<SetAutobackupQuotas>(
+      OperationKind.setAutobackupQuotas,
+      _setAutobackupQuotas,
+      restartable(),
+    );
+    _register<ForgetSnapshot>(
+      OperationKind.forgetBackup,
+      _forgetSnapshot,
+      sequential(),
+    );
+    _register<RemoveBackupsRepository>(
+      OperationKind.removeBackups,
+      _removeRepository,
+      droppable(),
+    );
+    _subscription = backups.listen((final observation) {
+      _latest = observation;
+      add(_BackupsObserved(observation));
     });
-
-    if (connectionRepository.connectionStatus == ConnectionStatus.connected) {
-      add(const BackupsServerLoaded());
-      isLoaded = true;
-    }
   }
 
-  Future<void> _loadState(
-    final BackupsServerLoaded event,
+  final AdmitBackupOperation _admitOperation;
+  final BackblazeBucket? Function() _currentBucket;
+  final Future<void> Function(BackblazeBucket) _saveBucket;
+  final Future<void> Function(BackblazeBucket?) _removeBucket;
+  final Future<ServerMutationResult<BackupConfiguration>> Function(
+    BackupsRepository,
+    BackupsCredential,
+  )
+  _initialize;
+  final void Function(String) _showMessage;
+  late final StreamSubscription<BackupsSnapshot?> _subscription;
+  BackupsSnapshot? _latest;
+
+  bool get _isActive => !isClosed && _latest != null;
+
+  void _register<T extends BackupsEvent>(
+    final OperationKind kind,
+    final Future<void> Function(
+      T,
+      BackupsRepository,
+      void Function(BackupsState),
+    )
+    action,
+    final EventTransformer<T> transformer,
+  ) {
+    on<T>((final event, final emit) async {
+      if (!_isActive) {
+        return;
+      }
+      final OperationResult<void> result;
+      try {
+        result = await _admitOperation(
+          kind,
+          (final repository) => action(event, repository, (final value) {
+            if (!emit.isDone && _isActive) {
+              emit(value);
+            }
+          }),
+        );
+      } catch (_) {
+        if (!_isActive || emit.isDone) {
+          return;
+        }
+        _settleInterrupted(emit);
+        _showMessage('server_mutation.outcome_unknown'.tr());
+        return;
+      }
+      if (!_isActive || emit.isDone) {
+        return;
+      }
+      if (state is BackupsBusy || state is BackupsInitializing) {
+        _settleInterrupted(emit);
+        _showMessage(result.status.translationKey.tr());
+      } else if (result.status == OperationStatus.notSent ||
+          result.status == OperationStatus.cancelled) {
+        _showMessage(result.status.translationKey.tr());
+      }
+    }, transformer: transformer);
+  }
+
+  void _settleInterrupted(final Emitter<BackupsState> emit) {
+    final snapshot = _latest!;
+    final configuration = snapshot.configuration.data;
+    final bucket = _currentBucket();
+    emit(
+      (configuration?.isInitialized ?? false)
+          ? BackupsInitialized(
+              backupConfig: configuration,
+              backups: snapshot.backups.data ?? const [],
+              backblazeBucket: bucket,
+            )
+          : BackupsUninitialized(backblazeBucket: bucket),
+    );
+  }
+
+  Future<void> _observe(
+    final _BackupsObserved event,
     final Emitter<BackupsState> emit,
   ) async {
-    BackblazeBucket? bucket = getIt<ResourcesModel>().backblazeBucket;
-    final backups = getIt<ApiConnectionRepository>().apiData.backups;
-    final backupConfig = getIt<ApiConnectionRepository>().apiData.backupConfig;
-    if (backupConfig.data == null || backups.data == null) {
-      emit(BackupsLoading());
+    if (event.observation == null) {
+      emit(const BackupsInitial());
       return;
     }
-    if (bucket != null &&
-        backupConfig.data!.encryptionKey != bucket.encryptionKey) {
-      bucket = bucket.copyWith(encryptionKey: backupConfig.data!.encryptionKey);
-      await getIt<ApiConfigModel>().setBackblazeBucket(bucket);
+    final snapshot = event.observation!;
+    final configuration = snapshot.configuration.data;
+    var bucket = _currentBucket();
+    if (configuration != null &&
+        configuration.encryptionKey.isNotEmpty &&
+        bucket != null &&
+        configuration.encryptionKey != bucket.encryptionKey) {
+      bucket = bucket.copyWith(encryptionKey: configuration.encryptionKey);
+      try {
+        await _saveBucket(bucket);
+      } catch (_) {
+        if (!emit.isDone && _isActive) {
+          _showMessage('backup.save_storage_failed'.tr());
+        }
+      }
+      if (!_isActive || emit.isDone) {
+        return;
+      }
     }
-    if (backupConfig.data!.isInitialized) {
+    if (configuration == null || snapshot.backups.data == null) {
+      final unsupported =
+          snapshot.configuration.support == DomainSupport.unsupported ||
+          snapshot.backups.support == DomainSupport.unsupported;
+      final failed =
+          snapshot.configuration.lastError != null ||
+          snapshot.backups.lastError != null;
       emit(
-        BackupsInitialized(
-          backblazeBucket: bucket,
-          backupConfig: backupConfig.data,
-          backups: backups.data ?? [],
-        ),
+        unsupported || failed
+            ? BackupsUnavailable(
+                isUnsupported: unsupported,
+                backblazeBucket: bucket,
+              )
+            : BackupsLoading(backblazeBucket: bucket),
       );
+    } else if (!configuration.isInitialized) {
+      if (state is BackupsInitializing) {
+        return;
+      }
+      emit(BackupsUninitialized(backblazeBucket: bucket));
     } else {
-      emit(BackupsUnititialized());
+      final loaded = BackupsInitialized(
+        backups: snapshot.backups.data!,
+        backupConfig: configuration,
+        backblazeBucket: bucket,
+      );
+      emit(state is BackupsBusy ? BackupsBusy.fromState(loaded) : loaded);
     }
-  }
-
-  Future<void> _resetState(
-    final BackupsServerReset event,
-    final Emitter<BackupsState> emit,
-  ) async {
-    emit(BackupsInitial());
   }
 
   Future<void> _initializeRepository(
     final InitializeBackupsRepository event,
-    final Emitter<BackupsState> emit,
+    final BackupsRepository repository,
+    final void Function(BackupsState) emit,
   ) async {
-    if (state is! BackupsUnititialized) {
+    if (state is! BackupsUninitialized) {
       return;
     }
-    // Required-data guard: never show the initializing spinner if the backup
-    // storage credentials are missing — surface a clear error instead.
-    if (event.credential.keyId.trim().isEmpty ||
-        event.credential.applicationKey.trim().isEmpty) {
-      emit(BackupsUnititialized());
-      getIt<NavigationService>().showSnackBar(
-        'Cannot initialize backups: backup storage credentials are missing. '
-        'Required: Backblaze B2 Key ID and Application Key '
-        '(add them under More → API tokens).',
-      );
-      return;
-    }
-    emit(BackupsInitializing());
-    final String? encryptionKey =
-        getIt<ApiConnectionRepository>()
-            .apiData
-            .backupConfig
-            .data
-            ?.encryptionKey;
-    if (encryptionKey == null) {
-      emit(BackupsUnititialized());
-      getIt<NavigationService>().showSnackBar(
-        "Couldn't get encryption key from your server.",
-      );
-      return;
-    }
-
-    final BackblazeBucket bucket;
-
-    if (state.backblazeBucket == null) {
-      final settings = BackupsProviderSettings(
-        provider: BackupsProviderType.backblaze,
-        tokenId: event.credential.keyId,
-        token: event.credential.applicationKey,
-        isAuthorized: true,
-      );
-      final provider = BackupsProviderFactory.createBackupsProviderInterface(
-        settings,
-      );
-      final String domain = getIt<ApiConnectionRepository>()
-          .serverDomain!
-          .domainName
-          .replaceAll(RegExp('[^a-zA-Z0-9]'), '-');
-      final int serverId = getIt<ApiConnectionRepository>().serverDetails!.id;
-      String bucketName =
-          '${DateTime.now().millisecondsSinceEpoch}-$serverId-$domain';
-      if (bucketName.length > 49) {
-        bucketName = bucketName.substring(0, 49);
-      }
-
-      final createStorageResult = await provider.createStorage(bucketName);
-      if (!createStorageResult.success || createStorageResult.data.isEmpty) {
-        getIt<NavigationService>().showSnackBar(
-          createStorageResult.message ??
-              "Couldn't create storage on your server.",
-        );
-        emit(BackupsUnititialized());
-        return;
-      }
-      final String bucketId = createStorageResult.data;
-
-      final BackupsApplicationKey? key =
-          (await provider.createApplicationKey(bucketId)).data;
-
-      if (key == null) {
-        getIt<NavigationService>().showSnackBar(
-          "Couldn't create application key on your server.",
-        );
-        emit(BackupsUnititialized());
-        return;
-      }
-
-      bucket = BackblazeBucket(
-        bucketId: bucketId,
-        bucketName: bucketName,
-        applicationKey: key.applicationKey,
-        applicationKeyId: key.applicationKeyId,
-        encryptionKey: encryptionKey,
-      );
-
-      await getIt<ApiConfigModel>().setBackblazeBucket(bucket);
-      emit(state.copyWith(backblazeBucket: bucket));
-    } else {
-      bucket = state.backblazeBucket!;
-    }
-
-    final GenericResult result = await getIt<ApiConnectionRepository>().api
-        .initializeRepository(
-          InitializeRepositoryInput(
-            provider: BackupsProviderType.backblaze,
-            locationId: bucket.bucketId,
-            locationName: bucket.bucketName,
-            login: bucket.applicationKeyId,
-            password: bucket.applicationKey,
-          ),
-        );
-    if (!result.success) {
-      getIt<NavigationService>().showSnackBar(
-        result.message ?? "Couldn't initialize repository on your server.",
-      );
-      emit(BackupsUnititialized());
-      return;
-    }
-    getIt<ApiConnectionRepository>().apiData.backupConfig.invalidate();
-    getIt<ApiConnectionRepository>().apiData.backups.invalidate();
-    await getIt<ApiConnectionRepository>().reload(null);
-
-    getIt<NavigationService>().showSnackBar(
-      'Backups repository is now initializing. It may take a while.',
-    );
-  }
-
-  Future<void> _updateState(
-    final BackupsStateChanged event,
-    final Emitter<BackupsState> emit,
-  ) async {
-    if (event.backupConfiguration == null ||
-        !event.backupConfiguration!.isInitialized) {
-      emit(BackupsUnititialized());
-      return;
-    }
-    final BackblazeBucket? bucket = getIt<ResourcesModel>().backblazeBucket;
+    final previous = state;
     emit(
-      BackupsInitialized(
-        backblazeBucket: bucket,
-        backupConfig: event.backupConfiguration,
-        backups: event.backups,
+      BackupsInitializing(
+        backblazeBucket: previous.backblazeBucket ?? _currentBucket(),
+      ),
+    );
+    final ServerMutationResult<BackupConfiguration> result;
+    try {
+      result = await _initialize(repository, event.credential);
+    } on BackupStorageFailure catch (failure) {
+      if (!repository.commands.isAttached || !_isActive) {
+        return;
+      }
+      emit(BackupsUninitialized(backblazeBucket: previous.backblazeBucket));
+      _showMessage(switch (failure) {
+        BackupStorageFailure.missingEncryptionKey =>
+          'backup.backups_encryption_key_not_found'.tr(),
+        BackupStorageFailure.createStorage =>
+          'backup.create_storage_failed'.tr(),
+        BackupStorageFailure.createApplicationKey =>
+          'backup.create_application_key_failed'.tr(),
+      });
+      return;
+    }
+    if (!repository.commands.isAttached || !_isActive) {
+      return;
+    }
+    final bucket = _currentBucket();
+    if (!_configurationConfirmed(result)) {
+      emit(BackupsUninitialized(backblazeBucket: bucket));
+      return;
+    }
+    emit(
+      _configuredState(
+        bucket == null ? previous : previous.copyWith(backblazeBucket: bucket),
+        result.payload.value,
       ),
     );
   }
 
   Future<void> _forceSnapshotListUpdate(
     final ForceSnapshotListUpdate event,
-    final Emitter<BackupsState> emit,
+    final BackupsRepository repository,
+    final void Function(BackupsState) emit,
   ) async {
     final currentState = state;
     if (currentState is BackupsInitialized) {
       emit(BackupsBusy.fromState(currentState));
-      getIt<NavigationService>().showSnackBar('backup.refetching_list'.tr());
-      await getIt<ApiConnectionRepository>().api.forceBackupListReload();
-      getIt<ApiConnectionRepository>().apiData.backups.invalidate();
-      emit(currentState);
+      _showMessage('backup.refetching_list'.tr());
+      final result = await repository.forceBackupListReload();
+      if (!repository.commands.isAttached || !_isActive) {
+        return;
+      }
+      _isConfirmed(result);
+      emit(_currentState(repository, currentState));
     }
   }
 
   Future<void> _createBackups(
     final CreateBackups event,
-    final Emitter<BackupsState> emit,
+    final BackupsRepository repository,
+    final void Function(BackupsState) emit,
   ) async {
     final currentState = state;
     if (currentState is BackupsInitialized) {
       emit(BackupsBusy.fromState(currentState));
-      for (final service in event.services) {
-        final GenericResult<ServerJob?> result =
-            await getIt<ApiConnectionRepository>().api.startBackup(service.id);
-        if (!result.success) {
-          getIt<NavigationService>().showSnackBar(
-            result.message ?? 'Unknown error',
-          );
-        }
-        if (result.data != null) {
-          getIt<ApiConnectionRepository>().apiData.serverJobs.data?.add(
-            result.data!,
-          );
+      final results = await startBackups(
+        repository,
+        event.services.map((final service) => service.id),
+      );
+      if (!repository.commands.isAttached || !_isActive) {
+        return;
+      }
+      for (final result in results) {
+        if (_isConfirmed(result) && result.payload.value == null) {
+          _showMessage(serverMutationMessage(result));
         }
       }
-      emit(currentState);
-      getIt<ApiConnectionRepository>().emitData();
+      emit(_currentState(repository, currentState));
     }
   }
 
   Future<void> _restoreBackup(
     final RestoreBackup event,
-    final Emitter<BackupsState> emit,
+    final BackupsRepository repository,
+    final void Function(BackupsState) emit,
   ) async {
     final currentState = state;
     if (currentState is BackupsInitialized) {
       emit(BackupsBusy.fromState(currentState));
-      final GenericResult result = await getIt<ApiConnectionRepository>().api
-          .restoreBackup(event.backupId, event.restoreStrategy);
-      if (!result.success) {
-        getIt<NavigationService>().showSnackBar(
-          result.message ?? 'Unknown error',
-        );
+      final result = await repository.restoreBackup(
+        event.backupId,
+        event.restoreStrategy,
+      );
+      if (!repository.commands.isAttached || !_isActive) {
+        return;
       }
-      emit(currentState);
+      if (_isConfirmed(result) && result.payload.value == null) {
+        _showMessage(serverMutationMessage(result));
+      }
+      emit(_currentState(repository, currentState));
     }
   }
 
   Future<void> _setAutobackupPeriod(
     final SetAutobackupPeriod event,
-    final Emitter<BackupsState> emit,
-  ) async {
-    final currentState = state;
-    if (currentState is BackupsInitialized) {
-      emit(BackupsBusy.fromState(currentState));
-      final GenericResult result = await getIt<ApiConnectionRepository>().api
-          .setAutobackupPeriod(period: event.period?.inMinutes);
-      if (!result.success) {
-        getIt<NavigationService>().showSnackBar(
-          result.message ?? 'Unknown error',
-        );
-      }
-      if (result.success) {
-        getIt<ApiConnectionRepository>()
-            .apiData
-            .backupConfig
-            .data = getIt<ApiConnectionRepository>().apiData.backupConfig.data
-            ?.copyWith(autobackupPeriod: event.period);
-      }
-      emit(currentState);
-      getIt<ApiConnectionRepository>().emitData();
-    }
-  }
+    final BackupsRepository repository,
+    final void Function(BackupsState) emit,
+  ) => _changeConfiguration(
+    repository,
+    (final repository) =>
+        repository.setAutobackupPeriod(period: event.period?.inMinutes),
+    emit,
+  );
 
   Future<void> _setAutobackupQuotas(
     final SetAutobackupQuotas event,
-    final Emitter<BackupsState> emit,
+    final BackupsRepository repository,
+    final void Function(BackupsState) emit,
+  ) => _changeConfiguration(
+    repository,
+    (final repository) => repository.setAutobackupQuotas(event.quotas),
+    emit,
+  );
+
+  Future<void> _changeConfiguration(
+    final BackupsRepository repository,
+    final Future<ServerMutationResult<BackupConfiguration>> Function(
+      BackupsRepository,
+    )
+    change,
+    final void Function(BackupsState) emit,
   ) async {
     final currentState = state;
-    if (currentState is BackupsInitialized) {
-      emit(BackupsBusy.fromState(currentState));
-      final GenericResult result = await getIt<ApiConnectionRepository>().api
-          .setAutobackupQuotas(event.quotas);
-      if (!result.success) {
-        getIt<NavigationService>().showSnackBar(
-          result.message ?? 'Unknown error',
-        );
-      }
-      if (result.success) {
-        getIt<ApiConnectionRepository>()
-            .apiData
-            .backupConfig
-            .data = getIt<ApiConnectionRepository>().apiData.backupConfig.data
-            ?.copyWith(autobackupQuotas: event.quotas);
-      }
-      emit(currentState);
-      getIt<ApiConnectionRepository>().emitData();
+    if (currentState is! BackupsInitialized) {
+      return;
     }
+    emit(BackupsBusy.fromState(currentState));
+    final result = await change(repository);
+    if (!repository.commands.isAttached || !_isActive) {
+      return;
+    }
+    _configurationConfirmed(result);
+    emit(_currentState(repository, currentState));
   }
 
   Future<void> _forgetSnapshot(
     final ForgetSnapshot event,
-    final Emitter<BackupsState> emit,
+    final BackupsRepository repository,
+    final void Function(BackupsState) emit,
   ) async {
     final currentState = state;
     if (currentState is BackupsInitialized) {
-      // Optimistically remove the snapshot from the list
-      getIt<ApiConnectionRepository>().apiData.backups.data =
-          getIt<ApiConnectionRepository>().apiData.backups.data
-              ?.where((final Backup backup) => backup.id != event.backupId)
-              .toList();
       emit(BackupsBusy.fromState(currentState));
-      final GenericResult result = await getIt<ApiConnectionRepository>().api
-          .forgetSnapshot(event.backupId);
-      if (!result.success) {
-        getIt<NavigationService>().showSnackBar(
-          result.message ?? 'jobs.generic_error'.tr(),
-        );
-      } else if (result.data == false) {
-        getIt<NavigationService>().showSnackBar(
-          'backup.forget_snapshot_error'.tr(),
-        );
+      final result = await repository.forgetSnapshot(event.backupId);
+      if (!repository.commands.isAttached || !_isActive) {
+        return;
       }
-      emit(currentState);
+      _isConfirmed(result);
+      emit(_currentState(repository, currentState));
     }
   }
 
+  Future<void> _removeRepository(
+    final RemoveBackupsRepository event,
+    final BackupsRepository repository,
+    final void Function(BackupsState) emit,
+  ) async {
+    final currentState = state;
+    if (currentState is! BackupsInitialized) {
+      return;
+    }
+    emit(BackupsBusy.fromState(currentState));
+    final result = await removeBackups(
+      repository,
+      removeBucket: () => _removeBucket(currentState.backblazeBucket),
+    );
+    if (!repository.commands.isAttached || !_isActive) {
+      return;
+    }
+    if (!_configurationConfirmed(result)) {
+      emit(currentState);
+      return;
+    }
+    emit(_configuredState(currentState, result.payload.value));
+    if (result.payload.value != null) {
+      _showMessage('backup.repository_removed'.tr());
+    }
+  }
+
+  bool _isConfirmed<T>(
+    final ServerMutationResult<T> result, {
+    final bool sensitive = false,
+  }) {
+    if (result.outcome == ServerMutationOutcome.confirmed) {
+      return true;
+    }
+    _showMessage(serverMutationMessage(result, sensitive: sensitive));
+    return false;
+  }
+
+  bool _configurationConfirmed(
+    final ServerMutationResult<BackupConfiguration> result,
+  ) {
+    if (!_isConfirmed(result, sensitive: true)) {
+      return false;
+    }
+    final returned = result.payload.value;
+    if (returned == null) {
+      _showMessage(serverMutationMessage(result, sensitive: true));
+    }
+    return true;
+  }
+
+  BackupsState _configuredState(
+    final BackupsState previous,
+    final BackupConfiguration? config,
+  ) {
+    if (config == null) {
+      return previous;
+    }
+    return config.isInitialized
+        ? BackupsInitialized(
+            backups: previous.backups,
+            backupConfig: config,
+            backblazeBucket: previous.backblazeBucket,
+          )
+        : BackupsUninitialized(backblazeBucket: previous.backblazeBucket);
+  }
+
+  BackupsState _currentState(
+    final BackupsRepository repository,
+    final BackupsInitialized previous,
+  ) => _configuredState(
+    BackupsInitialized(
+      backups: repository.value.data ?? previous.backups,
+      backupConfig: repository.configValue.data,
+      backblazeBucket: previous.backblazeBucket,
+    ),
+    repository.configValue.data,
+  );
+
   @override
   Future<void> close() async {
-    await _apiStatusSubscription.cancel();
-    await _apiDataSubscription.cancel();
+    _latest = null;
+    await _subscription.cancel();
     return super.close();
   }
-
-  @override
-  void onChange(final Change<BackupsState> change) {
-    super.onChange(change);
-  }
-
-  late StreamSubscription _apiStatusSubscription;
-  late StreamSubscription _apiDataSubscription;
-  bool isLoaded = false;
 }

@@ -27,6 +27,22 @@ class AboutApplicationRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [AddBackupsTokenPage]
+class AddBackupsTokenRoute extends PageRouteInfo<void> {
+  const AddBackupsTokenRoute({List<PageRouteInfo>? children})
+    : super(AddBackupsTokenRoute.name, initialChildren: children);
+
+  static const String name = 'AddBackupsTokenRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const AddBackupsTokenPage();
+    },
+  );
+}
+
+/// generated route for
 /// [AddServerProviderTokenPage]
 class AddServerProviderTokenRoute
     extends PageRouteInfo<AddServerProviderTokenRouteArgs> {
@@ -170,6 +186,22 @@ class ConsoleRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [CredentialPolicyPage]
+class CredentialPolicyRoute extends PageRouteInfo<void> {
+  const CredentialPolicyRoute({List<PageRouteInfo>? children})
+    : super(CredentialPolicyRoute.name, initialChildren: children);
+
+  static const String name = 'CredentialPolicyRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const CredentialPolicyPage();
+    },
+  );
+}
+
+/// generated route for
 /// [DeveloperSettingsPage]
 class DeveloperSettingsRoute extends PageRouteInfo<void> {
   const DeveloperSettingsRoute({List<PageRouteInfo>? children})
@@ -294,6 +326,22 @@ class InitializingRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const InitializingPage();
+    },
+  );
+}
+
+/// generated route for
+/// [MainShellPage]
+class MainShellRoute extends PageRouteInfo<void> {
+  const MainShellRoute({List<PageRouteInfo>? children})
+    : super(MainShellRoute.name, initialChildren: children);
+
+  static const String name = 'MainShellRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const MainShellPage();
     },
   );
 }
@@ -531,6 +579,22 @@ class SelectTimezoneRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const SelectTimezonePage();
+    },
+  );
+}
+
+/// generated route for
+/// [SelectUpdateChannelPage]
+class SelectUpdateChannelRoute extends PageRouteInfo<void> {
+  const SelectUpdateChannelRoute({List<PageRouteInfo>? children})
+    : super(SelectUpdateChannelRoute.name, initialChildren: children);
+
+  static const String name = 'SelectUpdateChannelRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SelectUpdateChannelPage();
     },
   );
 }
@@ -776,17 +840,17 @@ class ServicesCatalogRoute extends PageRouteInfo<void> {
 /// [ServicesMigrationPage]
 class ServicesMigrationRoute extends PageRouteInfo<ServicesMigrationRouteArgs> {
   ServicesMigrationRoute({
-    required List<Service> services,
-    required DiskStatus diskStatus,
     required bool isMigration,
+    List<Service>? services,
+    DiskStatus? diskStatus,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
          ServicesMigrationRoute.name,
          args: ServicesMigrationRouteArgs(
+           isMigration: isMigration,
            services: services,
            diskStatus: diskStatus,
-           isMigration: isMigration,
            key: key,
          ),
          initialChildren: children,
@@ -799,9 +863,9 @@ class ServicesMigrationRoute extends PageRouteInfo<ServicesMigrationRouteArgs> {
     builder: (data) {
       final args = data.argsAs<ServicesMigrationRouteArgs>();
       return ServicesMigrationPage(
+        isMigration: args.isMigration,
         services: args.services,
         diskStatus: args.diskStatus,
-        isMigration: args.isMigration,
         key: args.key,
       );
     },
@@ -810,40 +874,40 @@ class ServicesMigrationRoute extends PageRouteInfo<ServicesMigrationRouteArgs> {
 
 class ServicesMigrationRouteArgs {
   const ServicesMigrationRouteArgs({
-    required this.services,
-    required this.diskStatus,
     required this.isMigration,
+    this.services,
+    this.diskStatus,
     this.key,
   });
 
-  final List<Service> services;
-
-  final DiskStatus diskStatus;
-
   final bool isMigration;
+
+  final List<Service>? services;
+
+  final DiskStatus? diskStatus;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'ServicesMigrationRouteArgs{services: $services, diskStatus: $diskStatus, isMigration: $isMigration, key: $key}';
+    return 'ServicesMigrationRouteArgs{isMigration: $isMigration, services: $services, diskStatus: $diskStatus, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! ServicesMigrationRouteArgs) return false;
-    return const ListEquality().equals(services, other.services) &&
+    return isMigration == other.isMigration &&
+        const ListEquality<Service>().equals(services, other.services) &&
         diskStatus == other.diskStatus &&
-        isMigration == other.isMigration &&
         key == other.key;
   }
 
   @override
   int get hashCode =>
-      const ListEquality().hash(services) ^
-      diskStatus.hashCode ^
       isMigration.hashCode ^
+      const ListEquality<Service>().hash(services) ^
+      diskStatus.hashCode ^
       key.hashCode;
 }
 
@@ -859,6 +923,22 @@ class ServicesRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const ServicesPage();
+    },
+  );
+}
+
+/// generated route for
+/// [TelemetryPage]
+class TelemetryRoute extends PageRouteInfo<void> {
+  const TelemetryRoute({List<PageRouteInfo>? children})
+    : super(TelemetryRoute.name, initialChildren: children);
+
+  static const String name = 'TelemetryRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const TelemetryPage();
     },
   );
 }

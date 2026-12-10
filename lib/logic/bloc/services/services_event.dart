@@ -4,13 +4,13 @@ sealed class ServicesEvent extends Equatable {
   const ServicesEvent();
 }
 
-class ServicesListUpdate extends ServicesEvent {
-  const ServicesListUpdate(this.services);
+class _ServicesObserved extends ServicesEvent {
+  const _ServicesObserved(this.observation);
 
-  final List<Service> services;
+  final CachedValue<List<Service>>? observation;
 
   @override
-  List<Object?> get props => [services];
+  List<Object?> get props => [observation];
 }
 
 class ServicesReload extends ServicesEvent {
@@ -29,12 +29,12 @@ class ServiceRestart extends ServicesEvent {
   List<Object?> get props => [service];
 }
 
-class ServiceMove extends ServicesEvent {
-  const ServiceMove(this.service, this.destination);
+class ServicesMove extends ServicesEvent {
+  ServicesMove(final Map<String, String> destinations)
+    : destinations = Map.unmodifiable(destinations);
 
-  final Service service;
-  final String destination;
+  final Map<String, String> destinations;
 
   @override
-  List<Object?> get props => [service, destination];
+  List<Object?> get props => [destinations];
 }

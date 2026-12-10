@@ -8,6 +8,7 @@ import 'package:gap/gap.dart';
 import 'package:selfprivacy/config/brand_theme.dart';
 import 'package:selfprivacy/logic/bloc/outdated_server_checker/outdated_server_checker_bloc.dart';
 import 'package:selfprivacy/logic/bloc/services/services_bloc.dart';
+import 'package:selfprivacy/logic/cubit/app_readiness/app_readiness_cubit.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 import 'package:selfprivacy/ui/atoms/buttons/outlined_button.dart';
@@ -41,19 +42,21 @@ class _ServicesPageState extends State<ServicesPage> {
   @override
   Widget build(final BuildContext context) {
     final isReady =
-        context.watch<ServerInstallationCubit>().state
-            is ServerInstallationFinished;
+        context.watch<AppReadinessCubit>().state is ServerConfigured;
 
-    final OutdatedServerCheckerState outdatedServerCheckerState =
-        context.watch<OutdatedServerCheckerBloc>().state;
+    final outdatedServerCheckerState = isReady
+        ? context.watch<OutdatedServerCheckerBloc>().state
+        : null;
 
-    final services = context
-        .watch<ServicesBloc>()
-        .state
-        .installedServices
-        .sorted((final a, final b) => a.status.index.compareTo(b.status.index));
+    final services = !isReady
+        ? <Service>[]
+        : context.watch<ServicesBloc>().state.installedServices.sorted(
+            (final a, final b) => a.status.index.compareTo(b.status.index),
+          );
 
-    final systemServices = context.watch<ServicesBloc>().state.systemServices;
+    final systemServices = !isReady
+        ? <Service>[]
+        : context.watch<ServicesBloc>().state.systemServices;
 
     final isLoading = isReady && services.isEmpty && systemServices.isEmpty;
     final fakeServices = List.generate(7, (final int index) => Service.empty);
@@ -79,72 +82,59 @@ class _ServicesPageState extends State<ServicesPage> {
     }
 
     return Scaffold(
-      appBar:
-          Breakpoints.small.isActive(context)
-              ? BrandHeader(title: 'basis.services'.tr())
-              : null,
-      body:
-          !isReady
-              ? EmptyPagePlaceholder(
-                showReadyCard: true,
-                title: 'service_page.nothing_here'.tr(),
-                description: 'basis.please_connect'.tr(),
-                iconData: BrandIcons.box,
-              )
-              : RefreshIndicator(
-                onRefresh: context.read<ServicesBloc>().awaitReload,
-                child: ListView(
-                  padding: paddingH16V0,
-                  controller: _scrollController,
-                  children: [
-                    if (outdatedServerCheckerState
-                        is OutdatedServerCheckerOutdated) ...[
-                      ServerOutdatedCard(
-                        requiredVersion:
-                            outdatedServerCheckerState.requiredVersion
-                                .toString(),
-                        currentVersion:
-                            outdatedServerCheckerState.currentVersion
-                                .toString(),
-                      ),
-                      const Gap(16),
-                    ],
-                    Text(
-                      'basis.services_title'.tr(),
-                      style: Theme.of(context).textTheme.bodyLarge,
+      appBar: Breakpoints.small.isActive(context)
+          ? BrandHeader(title: context.tr('basis.services'))
+          : null,
+      body: !isReady
+          ? EmptyPagePlaceholder(
+              showReadyCard: true,
+              title: context.tr('service_page.nothing_here'),
+              description: context.tr('basis.please_connect'),
+              iconData: BrandIcons.box,
+            )
+          : RefreshIndicator(
+              onRefresh: context.read<ServicesBloc>().awaitReload,
+              child: ListView(
+                padding: paddingH16V0,
+                controller: _scrollController,
+                children: [
+                  if (outdatedServerCheckerState
+                      is OutdatedServerCheckerOutdated) ...[
+                    ServerOutdatedCard(
+                      requiredVersion: outdatedServerCheckerState
+                          .requiredVersion
+                          .toString(),
+                      currentVersion: outdatedServerCheckerState.currentVersion
+                          .toString(),
                     ),
                     const Gap(16),
-                    Skeletonizer(
-                      enabled: isLoading,
-                      enableSwitchAnimation: true,
-                      child: FilledButton.tonal(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(Icons.add_box_outlined, size: 18),
-                            const Gap(8),
-                            Text('services_catalog.title'.tr()),
-                          ],
-                        ),
-                        onPressed: () async {
-                          await context.pushRoute(const ServicesCatalogRoute());
-                        },
+                  ],
+                  Text(
+                    context.tr('basis.services_title'),
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                  const Gap(16),
+                  Skeletonizer(
+                    enabled: isLoading,
+                    enableSwitchAnimation: true,
+                    child: FilledButton.tonal(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.add_box_outlined, size: 18),
+                          const Gap(8),
+                          Text(context.tr('services_catalog.title')),
+                        ],
                       ),
+                      onPressed: () async {
+                        await context.pushRoute(const ServicesCatalogRoute());
+                      },
                     ),
-                    const Gap(16),
-                    if (isLoading)
-                      ...fakeServices.map(
-                        (final service) => Skeletonizer(
-                          enabled: isLoading,
-                          enableSwitchAnimation: true,
-                          child: Padding(
-                            padding: const EdgeInsets.only(bottom: 16),
-                            child: ServicesPageCard(service: service),
-                          ),
-                        ),
-                      ),
-                    ...services.map(
+                  ),
+                  const Gap(16),
+                  if (isLoading)
+                    ...fakeServices.map(
                       (final service) => Skeletonizer(
                         enabled: isLoading,
                         enableSwitchAnimation: true,
@@ -154,69 +144,76 @@ class _ServicesPageState extends State<ServicesPage> {
                         ),
                       ),
                     ),
-                    AnimatedSize(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeInOut,
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 400),
-                        reverseDuration: const Duration(milliseconds: 300),
-                        transitionBuilder:
-                            (
-                              final Widget child,
-                              final Animation<double> animation,
-                            ) => FadeTransition(
-                              opacity: animation,
-                              child: child,
-                            ),
-                        child:
-                            _showSystemServices
-                                ? Column(
-                                  key: const ValueKey('systemServicesVisible'),
-                                  children:
-                                      systemServices
-                                          .map(
-                                            (final service) => Padding(
-                                              padding: const EdgeInsets.only(
-                                                bottom: 16,
-                                              ),
-                                              child: ServicesPageCard(
-                                                service: service,
-                                              ),
-                                            ),
-                                          )
-                                          .toList(),
-                                )
-                                : const SizedBox.shrink(
-                                  key: ValueKey('systemServicesHidden'),
-                                ),
+                  ...services.map(
+                    (final service) => Skeletonizer(
+                      enabled: isLoading,
+                      enableSwitchAnimation: true,
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: ServicesPageCard(service: service),
                       ),
                     ),
-                    if (systemServices.isNotEmpty)
-                      BrandOutlinedButton(
-                        onPressed: toggleSystemServices,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              _showSystemServices
-                                  ? Icons.unfold_less_outlined
-                                  : Icons.unfold_more_outlined,
-                              size: 18,
+                  ),
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.easeInOut,
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 400),
+                      reverseDuration: const Duration(milliseconds: 300),
+                      transitionBuilder:
+                          (
+                            final Widget child,
+                            final Animation<double> animation,
+                          ) => FadeTransition(opacity: animation, child: child),
+                      child: _showSystemServices
+                          ? Column(
+                              key: const ValueKey('systemServicesVisible'),
+                              children: systemServices
+                                  .map(
+                                    (final service) => Padding(
+                                      padding: const EdgeInsets.only(
+                                        bottom: 16,
+                                      ),
+                                      child: ServicesPageCard(service: service),
+                                    ),
+                                  )
+                                  .toList(),
+                            )
+                          : const SizedBox.shrink(
+                              key: ValueKey('systemServicesHidden'),
                             ),
-                            const Gap(8),
-                            Text(
-                              _showSystemServices
-                                  ? 'service_page.hide_system_services'.tr()
-                                  : 'service_page.show_system_services'.tr(),
-                            ),
-                          ],
-                        ),
+                    ),
+                  ),
+                  if (systemServices.isNotEmpty)
+                    BrandOutlinedButton(
+                      onPressed: toggleSystemServices,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            _showSystemServices
+                                ? Icons.unfold_less_outlined
+                                : Icons.unfold_more_outlined,
+                            size: 18,
+                          ),
+                          const Gap(8),
+                          Text(
+                            _showSystemServices
+                                ? context.tr(
+                                    'service_page.hide_system_services',
+                                  )
+                                : context.tr(
+                                    'service_page.show_system_services',
+                                  ),
+                          ),
+                        ],
                       ),
-                    const Gap(16),
-                  ],
-                ),
+                    ),
+                  const Gap(16),
+                ],
               ),
+            ),
     );
   }
 }

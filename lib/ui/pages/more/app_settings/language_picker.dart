@@ -5,8 +5,8 @@ class _LanguagePicker extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) => ListTile(
-    title: Text('application_settings.language'.tr()),
-    subtitle: Text('application_settings.click_to_change_locale'.tr()),
+    title: Text(context.tr('application_settings.language')),
+    subtitle: Text(context.tr('application_settings.click_to_change_locale')),
     trailing: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Text(
@@ -40,7 +40,7 @@ class _LanguagePickerDialog extends StatelessWidget {
     final appController = InheritedAppController.of(context);
 
     return SimpleDialog(
-      title: Text('application_settings.language'.tr()),
+      title: Text(context.tr('application_settings.language')),
       children: [
         for (final locale in appController.supportedLocales)
           RadioMenuButton(
@@ -49,10 +49,9 @@ class _LanguagePickerDialog extends StatelessWidget {
             child: Text(
               Localization.getLanguageName(locale),
               style: TextStyle(
-                fontWeight:
-                    locale == appController.locale
-                        ? FontWeight.w800
-                        : FontWeight.w400,
+                fontWeight: locale == appController.locale
+                    ? FontWeight.w800
+                    : FontWeight.w400,
               ),
             ),
             onChanged: (final newValue) => Navigator.of(context).pop(newValue),

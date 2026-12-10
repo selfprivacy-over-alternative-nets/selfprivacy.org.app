@@ -31,18 +31,23 @@ class Fragment$userFields {
     return Fragment$userFields(
       username: (l$username as String),
       userType: fromJson$Enum$UserType((l$userType as String)),
-      sshKeys:
-          (l$sshKeys as List<dynamic>?)?.map((e) => (e as String)).toList(),
+      sshKeys: (l$sshKeys as List<dynamic>?)
+          ?.map((e) => (e as String))
+          .toList(),
       directmemberof: (l$directmemberof as List<dynamic>?)
           ?.map((e) => (e as String))
           .toList(),
       displayName: (l$displayName as String?),
-      memberof:
-          (l$memberof as List<dynamic>?)?.map((e) => (e as String)).toList(),
+      memberof: (l$memberof as List<dynamic>?)
+          ?.map((e) => (e as String))
+          .toList(),
       email: (l$email as String?),
       emailPasswordMetadata: (l$emailPasswordMetadata as List<dynamic>?)
-          ?.map((e) => Fragment$userFields$emailPasswordMetadata.fromJson(
-              (e as Map<String, dynamic>)))
+          ?.map(
+            (e) => Fragment$userFields$emailPasswordMetadata.fromJson(
+              (e as Map<String, dynamic>),
+            ),
+          )
           .toList(),
       $__typename: (l$$__typename as String),
     );
@@ -83,8 +88,9 @@ class Fragment$userFields {
     final l$email = email;
     _resultData['email'] = l$email;
     final l$emailPasswordMetadata = emailPasswordMetadata;
-    _resultData['emailPasswordMetadata'] =
-        l$emailPasswordMetadata?.map((e) => e.toJson()).toList();
+    _resultData['emailPasswordMetadata'] = l$emailPasswordMetadata
+        ?.map((e) => e.toJson())
+        .toList();
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     return _resultData;
@@ -225,10 +231,7 @@ class Fragment$userFields {
 
 extension UtilityExtension$Fragment$userFields on Fragment$userFields {
   CopyWith$Fragment$userFields<Fragment$userFields> get copyWith =>
-      CopyWith$Fragment$userFields(
-        this,
-        (i) => i,
-      );
+      CopyWith$Fragment$userFields(this, (i) => i);
 }
 
 abstract class CopyWith$Fragment$userFields<TRes> {
@@ -252,19 +255,20 @@ abstract class CopyWith$Fragment$userFields<TRes> {
     String? $__typename,
   });
   TRes emailPasswordMetadata(
-      Iterable<Fragment$userFields$emailPasswordMetadata>? Function(
-              Iterable<
-                  CopyWith$Fragment$userFields$emailPasswordMetadata<
-                      Fragment$userFields$emailPasswordMetadata>>?)
-          _fn);
+    Iterable<Fragment$userFields$emailPasswordMetadata>? Function(
+      Iterable<
+        CopyWith$Fragment$userFields$emailPasswordMetadata<
+          Fragment$userFields$emailPasswordMetadata
+        >
+      >?,
+    )
+    _fn,
+  );
 }
 
 class _CopyWithImpl$Fragment$userFields<TRes>
     implements CopyWith$Fragment$userFields<TRes> {
-  _CopyWithImpl$Fragment$userFields(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Fragment$userFields(this._instance, this._then);
 
   final Fragment$userFields _instance;
 
@@ -282,48 +286,53 @@ class _CopyWithImpl$Fragment$userFields<TRes>
     Object? email = _undefined,
     Object? emailPasswordMetadata = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Fragment$userFields(
-        username: username == _undefined || username == null
-            ? _instance.username
-            : (username as String),
-        userType: userType == _undefined || userType == null
-            ? _instance.userType
-            : (userType as Enum$UserType),
-        sshKeys: sshKeys == _undefined
-            ? _instance.sshKeys
-            : (sshKeys as List<String>?),
-        directmemberof: directmemberof == _undefined
-            ? _instance.directmemberof
-            : (directmemberof as List<String>?),
-        displayName: displayName == _undefined
-            ? _instance.displayName
-            : (displayName as String?),
-        memberof: memberof == _undefined
-            ? _instance.memberof
-            : (memberof as List<String>?),
-        email: email == _undefined ? _instance.email : (email as String?),
-        emailPasswordMetadata: emailPasswordMetadata == _undefined
-            ? _instance.emailPasswordMetadata
-            : (emailPasswordMetadata
+  }) => _then(
+    Fragment$userFields(
+      username: username == _undefined || username == null
+          ? _instance.username
+          : (username as String),
+      userType: userType == _undefined || userType == null
+          ? _instance.userType
+          : (userType as Enum$UserType),
+      sshKeys: sshKeys == _undefined
+          ? _instance.sshKeys
+          : (sshKeys as List<String>?),
+      directmemberof: directmemberof == _undefined
+          ? _instance.directmemberof
+          : (directmemberof as List<String>?),
+      displayName: displayName == _undefined
+          ? _instance.displayName
+          : (displayName as String?),
+      memberof: memberof == _undefined
+          ? _instance.memberof
+          : (memberof as List<String>?),
+      email: email == _undefined ? _instance.email : (email as String?),
+      emailPasswordMetadata: emailPasswordMetadata == _undefined
+          ? _instance.emailPasswordMetadata
+          : (emailPasswordMetadata
                 as List<Fragment$userFields$emailPasswordMetadata>?),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   TRes emailPasswordMetadata(
-          Iterable<Fragment$userFields$emailPasswordMetadata>? Function(
-                  Iterable<
-                      CopyWith$Fragment$userFields$emailPasswordMetadata<
-                          Fragment$userFields$emailPasswordMetadata>>?)
-              _fn) =>
-      call(
-          emailPasswordMetadata: _fn(_instance.emailPasswordMetadata
-              ?.map((e) => CopyWith$Fragment$userFields$emailPasswordMetadata(
-                    e,
-                    (i) => i,
-                  )))?.toList());
+    Iterable<Fragment$userFields$emailPasswordMetadata>? Function(
+      Iterable<
+        CopyWith$Fragment$userFields$emailPasswordMetadata<
+          Fragment$userFields$emailPasswordMetadata
+        >
+      >?,
+    )
+    _fn,
+  ) => call(
+    emailPasswordMetadata: _fn(
+      _instance.emailPasswordMetadata?.map(
+        (e) => CopyWith$Fragment$userFields$emailPasswordMetadata(e, (i) => i),
+      ),
+    )?.toList(),
+  );
 }
 
 class _CopyWithStubImpl$Fragment$userFields<TRes>
@@ -342,8 +351,7 @@ class _CopyWithStubImpl$Fragment$userFields<TRes>
     String? email,
     List<Fragment$userFields$emailPasswordMetadata>? emailPasswordMetadata,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   emailPasswordMetadata(_fn) => _res;
 }
@@ -351,141 +359,143 @@ class _CopyWithStubImpl$Fragment$userFields<TRes>
 const fragmentDefinitionuserFields = FragmentDefinitionNode(
   name: NameNode(value: 'userFields'),
   typeCondition: TypeConditionNode(
-      on: NamedTypeNode(
-    name: NameNode(value: 'User'),
-    isNonNull: false,
-  )),
+    on: NamedTypeNode(name: NameNode(value: 'User'), isNonNull: false),
+  ),
   directives: [],
-  selectionSet: SelectionSetNode(selections: [
-    FieldNode(
-      name: NameNode(value: 'username'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
-    FieldNode(
-      name: NameNode(value: 'userType'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
-    FieldNode(
-      name: NameNode(value: 'sshKeys'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
-    FieldNode(
-      name: NameNode(value: 'directmemberof'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
-    FieldNode(
-      name: NameNode(value: 'displayName'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
-    FieldNode(
-      name: NameNode(value: 'memberof'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
-    FieldNode(
-      name: NameNode(value: 'email'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
-    FieldNode(
-      name: NameNode(value: 'emailPasswordMetadata'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: SelectionSetNode(selections: [
-        FieldNode(
-          name: NameNode(value: 'createdAt'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: null,
+  selectionSet: SelectionSetNode(
+    selections: [
+      FieldNode(
+        name: NameNode(value: 'username'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'userType'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'sshKeys'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'directmemberof'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'displayName'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'memberof'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'email'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'emailPasswordMetadata'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: SelectionSetNode(
+          selections: [
+            FieldNode(
+              name: NameNode(value: 'createdAt'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: null,
+            ),
+            FieldNode(
+              name: NameNode(value: 'displayName'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: null,
+            ),
+            FieldNode(
+              name: NameNode(value: 'expiresAt'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: null,
+            ),
+            FieldNode(
+              name: NameNode(value: 'lastUsed'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: null,
+            ),
+            FieldNode(
+              name: NameNode(value: 'uuid'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: null,
+            ),
+            FieldNode(
+              name: NameNode(value: '__typename'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: null,
+            ),
+          ],
         ),
-        FieldNode(
-          name: NameNode(value: 'displayName'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: null,
-        ),
-        FieldNode(
-          name: NameNode(value: 'expiresAt'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: null,
-        ),
-        FieldNode(
-          name: NameNode(value: 'lastUsed'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: null,
-        ),
-        FieldNode(
-          name: NameNode(value: 'uuid'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: null,
-        ),
-        FieldNode(
-          name: NameNode(value: '__typename'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: null,
-        ),
-      ]),
-    ),
-    FieldNode(
-      name: NameNode(value: '__typename'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
-  ]),
+      ),
+      FieldNode(
+        name: NameNode(value: '__typename'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+    ],
+  ),
 );
-const documentNodeFragmentuserFields = DocumentNode(definitions: [
-  fragmentDefinitionuserFields,
-]);
+const documentNodeFragmentuserFields = DocumentNode(
+  definitions: [fragmentDefinitionuserFields],
+);
 
 extension ClientExtension$Fragment$userFields on graphql.GraphQLClient {
   void writeFragment$userFields({
     required Fragment$userFields data,
     required Map<String, dynamic> idFields,
     bool broadcast = true,
-  }) =>
-      this.writeFragment(
-        graphql.FragmentRequest(
-          idFields: idFields,
-          fragment: const graphql.Fragment(
-            fragmentName: 'userFields',
-            document: documentNodeFragmentuserFields,
-          ),
-        ),
-        data: data.toJson(),
-        broadcast: broadcast,
-      );
+  }) => this.writeFragment(
+    graphql.FragmentRequest(
+      idFields: idFields,
+      fragment: const graphql.Fragment(
+        fragmentName: 'userFields',
+        document: documentNodeFragmentuserFields,
+      ),
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
   Fragment$userFields? readFragment$userFields({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
@@ -515,7 +525,8 @@ class Fragment$userFields$emailPasswordMetadata {
   });
 
   factory Fragment$userFields$emailPasswordMetadata.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$createdAt = json['createdAt'];
     final l$displayName = json['displayName'];
     final l$expiresAt = json['expiresAt'];
@@ -547,16 +558,19 @@ class Fragment$userFields$emailPasswordMetadata {
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$createdAt = createdAt;
-    _resultData['createdAt'] =
-        l$createdAt == null ? null : dateTimeToJson(l$createdAt);
+    _resultData['createdAt'] = l$createdAt == null
+        ? null
+        : dateTimeToJson(l$createdAt);
     final l$displayName = displayName;
     _resultData['displayName'] = l$displayName;
     final l$expiresAt = expiresAt;
-    _resultData['expiresAt'] =
-        l$expiresAt == null ? null : dateTimeToJson(l$expiresAt);
+    _resultData['expiresAt'] = l$expiresAt == null
+        ? null
+        : dateTimeToJson(l$expiresAt);
     final l$lastUsed = lastUsed;
-    _resultData['lastUsed'] =
-        l$lastUsed == null ? null : dateTimeToJson(l$lastUsed);
+    _resultData['lastUsed'] = l$lastUsed == null
+        ? null
+        : dateTimeToJson(l$lastUsed);
     final l$uuid = uuid;
     _resultData['uuid'] = l$uuid;
     final l$$__typename = $__typename;
@@ -628,11 +642,10 @@ class Fragment$userFields$emailPasswordMetadata {
 extension UtilityExtension$Fragment$userFields$emailPasswordMetadata
     on Fragment$userFields$emailPasswordMetadata {
   CopyWith$Fragment$userFields$emailPasswordMetadata<
-          Fragment$userFields$emailPasswordMetadata>
-      get copyWith => CopyWith$Fragment$userFields$emailPasswordMetadata(
-            this,
-            (i) => i,
-          );
+    Fragment$userFields$emailPasswordMetadata
+  >
+  get copyWith =>
+      CopyWith$Fragment$userFields$emailPasswordMetadata(this, (i) => i);
 }
 
 abstract class CopyWith$Fragment$userFields$emailPasswordMetadata<TRes> {
@@ -674,27 +687,28 @@ class _CopyWithImpl$Fragment$userFields$emailPasswordMetadata<TRes>
     Object? lastUsed = _undefined,
     Object? uuid = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Fragment$userFields$emailPasswordMetadata(
-        createdAt: createdAt == _undefined
-            ? _instance.createdAt
-            : (createdAt as DateTime?),
-        displayName: displayName == _undefined || displayName == null
-            ? _instance.displayName
-            : (displayName as String),
-        expiresAt: expiresAt == _undefined
-            ? _instance.expiresAt
-            : (expiresAt as DateTime?),
-        lastUsed: lastUsed == _undefined
-            ? _instance.lastUsed
-            : (lastUsed as DateTime?),
-        uuid: uuid == _undefined || uuid == null
-            ? _instance.uuid
-            : (uuid as String),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Fragment$userFields$emailPasswordMetadata(
+      createdAt: createdAt == _undefined
+          ? _instance.createdAt
+          : (createdAt as DateTime?),
+      displayName: displayName == _undefined || displayName == null
+          ? _instance.displayName
+          : (displayName as String),
+      expiresAt: expiresAt == _undefined
+          ? _instance.expiresAt
+          : (expiresAt as DateTime?),
+      lastUsed: lastUsed == _undefined
+          ? _instance.lastUsed
+          : (lastUsed as DateTime?),
+      uuid: uuid == _undefined || uuid == null
+          ? _instance.uuid
+          : (uuid as String),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 }
 
 class _CopyWithStubImpl$Fragment$userFields$emailPasswordMetadata<TRes>
@@ -710,15 +724,11 @@ class _CopyWithStubImpl$Fragment$userFields$emailPasswordMetadata<TRes>
     DateTime? lastUsed,
     String? uuid,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 }
 
 class Query$AllUsers {
-  Query$AllUsers({
-    required this.users,
-    this.$__typename = 'Query',
-  });
+  Query$AllUsers({required this.users, this.$__typename = 'Query'});
 
   factory Query$AllUsers.fromJson(Map<String, dynamic> json) {
     final l$users = json['users'];
@@ -746,10 +756,7 @@ class Query$AllUsers {
   int get hashCode {
     final l$users = users;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$users,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$users, l$$__typename]);
   }
 
   @override
@@ -776,10 +783,7 @@ class Query$AllUsers {
 
 extension UtilityExtension$Query$AllUsers on Query$AllUsers {
   CopyWith$Query$AllUsers<Query$AllUsers> get copyWith =>
-      CopyWith$Query$AllUsers(
-        this,
-        (i) => i,
-      );
+      CopyWith$Query$AllUsers(this, (i) => i);
 }
 
 abstract class CopyWith$Query$AllUsers<TRes> {
@@ -791,19 +795,13 @@ abstract class CopyWith$Query$AllUsers<TRes> {
   factory CopyWith$Query$AllUsers.stub(TRes res) =
       _CopyWithStubImpl$Query$AllUsers;
 
-  TRes call({
-    Query$AllUsers$users? users,
-    String? $__typename,
-  });
+  TRes call({Query$AllUsers$users? users, String? $__typename});
   CopyWith$Query$AllUsers$users<TRes> get users;
 }
 
 class _CopyWithImpl$Query$AllUsers<TRes>
     implements CopyWith$Query$AllUsers<TRes> {
-  _CopyWithImpl$Query$AllUsers(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Query$AllUsers(this._instance, this._then);
 
   final Query$AllUsers _instance;
 
@@ -811,18 +809,17 @@ class _CopyWithImpl$Query$AllUsers<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? users = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Query$AllUsers(
-        users: users == _undefined || users == null
-            ? _instance.users
-            : (users as Query$AllUsers$users),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? users = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Query$AllUsers(
+          users: users == _undefined || users == null
+              ? _instance.users
+              : (users as Query$AllUsers$users),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Query$AllUsers$users<TRes> get users {
     final local$users = _instance.users;
@@ -836,74 +833,84 @@ class _CopyWithStubImpl$Query$AllUsers<TRes>
 
   TRes _res;
 
-  call({
-    Query$AllUsers$users? users,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Query$AllUsers$users? users, String? $__typename}) => _res;
 
   CopyWith$Query$AllUsers$users<TRes> get users =>
       CopyWith$Query$AllUsers$users.stub(_res);
 }
 
-const documentNodeQueryAllUsers = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.query,
-    name: NameNode(value: 'AllUsers'),
-    variableDefinitions: [],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'users'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+const documentNodeQueryAllUsers = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.query,
+      name: NameNode(value: 'AllUsers'),
+      variableDefinitions: [],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'allUsers'),
+            name: NameNode(value: 'users'),
             alias: null,
             arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'userFields'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
-          ),
-          FieldNode(
-            name: NameNode(value: 'getUser'),
-            alias: NameNode(value: 'rootUser'),
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'username'),
-                value: StringValueNode(
-                  value: 'root',
-                  isBlock: false,
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'allUsers'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'userFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
                 ),
-              )
-            ],
-            directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'userFields'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+                FieldNode(
+                  name: NameNode(value: 'getUser'),
+                  alias: NameNode(value: 'rootUser'),
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'username'),
+                      value: StringValueNode(value: 'root', isBlock: false),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'userFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -912,25 +919,16 @@ const documentNodeQueryAllUsers = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitionuserFields,
-]);
+    ),
+    fragmentDefinitionuserFields,
+  ],
+);
 Query$AllUsers _parserFn$Query$AllUsers(Map<String, dynamic> data) =>
     Query$AllUsers.fromJson(data);
-typedef OnQueryComplete$Query$AllUsers = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Query$AllUsers?,
-);
+typedef OnQueryComplete$Query$AllUsers =
+    FutureOr<void> Function(Map<String, dynamic>?, Query$AllUsers?);
 
 class Options$Query$AllUsers extends graphql.QueryOptions<Query$AllUsers> {
   Options$Query$AllUsers({
@@ -944,35 +942,35 @@ class Options$Query$AllUsers extends graphql.QueryOptions<Query$AllUsers> {
     graphql.Context? context,
     OnQueryComplete$Query$AllUsers? onComplete,
     graphql.OnQueryError? onError,
-  })  : onCompleteWithParsed = onComplete,
-        super(
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          pollInterval: pollInterval,
-          context: context,
-          onComplete: onComplete == null
-              ? null
-              : (data) => onComplete(
-                    data,
-                    data == null ? null : _parserFn$Query$AllUsers(data),
-                  ),
-          onError: onError,
-          document: documentNodeQueryAllUsers,
-          parserFn: _parserFn$Query$AllUsers,
-        );
+  }) : onCompleteWithParsed = onComplete,
+       super(
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         pollInterval: pollInterval,
+         context: context,
+         onComplete: onComplete == null
+             ? null
+             : (data) => onComplete(
+                 data,
+                 data == null ? null : _parserFn$Query$AllUsers(data),
+               ),
+         onError: onError,
+         document: documentNodeQueryAllUsers,
+         parserFn: _parserFn$Query$AllUsers,
+       );
 
   final OnQueryComplete$Query$AllUsers? onCompleteWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onComplete == null
-            ? super.properties
-            : super.properties.where((property) => property != onComplete),
-        onCompleteWithParsed,
-      ];
+    ...super.onComplete == null
+        ? super.properties
+        : super.properties.where((property) => property != onComplete),
+    onCompleteWithParsed,
+  ];
 }
 
 class WatchOptions$Query$AllUsers
@@ -990,50 +988,51 @@ class WatchOptions$Query$AllUsers
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeQueryAllUsers,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Query$AllUsers,
-        );
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeQueryAllUsers,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Query$AllUsers,
+       );
 }
 
 class FetchMoreOptions$Query$AllUsers extends graphql.FetchMoreOptions {
   FetchMoreOptions$Query$AllUsers({required graphql.UpdateQuery updateQuery})
-      : super(
-          updateQuery: updateQuery,
-          document: documentNodeQueryAllUsers,
-        );
+    : super(updateQuery: updateQuery, document: documentNodeQueryAllUsers);
 }
 
 extension ClientExtension$Query$AllUsers on graphql.GraphQLClient {
-  Future<graphql.QueryResult<Query$AllUsers>> query$AllUsers(
-          [Options$Query$AllUsers? options]) async =>
-      await this.query(options ?? Options$Query$AllUsers());
-  graphql.ObservableQuery<Query$AllUsers> watchQuery$AllUsers(
-          [WatchOptions$Query$AllUsers? options]) =>
-      this.watchQuery(options ?? WatchOptions$Query$AllUsers());
+  Future<graphql.QueryResult<Query$AllUsers>> query$AllUsers([
+    Options$Query$AllUsers? options,
+  ]) async => await this.query(options ?? Options$Query$AllUsers());
+
+  graphql.ObservableQuery<Query$AllUsers> watchQuery$AllUsers([
+    WatchOptions$Query$AllUsers? options,
+  ]) => this.watchQuery(options ?? WatchOptions$Query$AllUsers());
+
   void writeQuery$AllUsers({
     required Query$AllUsers data,
     bool broadcast = true,
-  }) =>
-      this.writeQuery(
-        graphql.Request(
-            operation: graphql.Operation(document: documentNodeQueryAllUsers)),
-        data: data.toJson(),
-        broadcast: broadcast,
-      );
+  }) => this.writeQuery(
+    graphql.Request(
+      operation: graphql.Operation(document: documentNodeQueryAllUsers),
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
   Query$AllUsers? readQuery$AllUsers({bool optimistic = true}) {
     final result = this.readQuery(
       graphql.Request(
-          operation: graphql.Operation(document: documentNodeQueryAllUsers)),
+        operation: graphql.Operation(document: documentNodeQueryAllUsers),
+      ),
       optimistic: optimistic,
     );
     return result == null ? null : Query$AllUsers.fromJson(result);
@@ -1127,10 +1126,7 @@ class Query$AllUsers$users {
 
 extension UtilityExtension$Query$AllUsers$users on Query$AllUsers$users {
   CopyWith$Query$AllUsers$users<Query$AllUsers$users> get copyWith =>
-      CopyWith$Query$AllUsers$users(
-        this,
-        (i) => i,
-      );
+      CopyWith$Query$AllUsers$users(this, (i) => i);
 }
 
 abstract class CopyWith$Query$AllUsers$users<TRes> {
@@ -1148,18 +1144,17 @@ abstract class CopyWith$Query$AllUsers$users<TRes> {
     String? $__typename,
   });
   TRes allUsers(
-      Iterable<Fragment$userFields> Function(
-              Iterable<CopyWith$Fragment$userFields<Fragment$userFields>>)
-          _fn);
+    Iterable<Fragment$userFields> Function(
+      Iterable<CopyWith$Fragment$userFields<Fragment$userFields>>,
+    )
+    _fn,
+  );
   CopyWith$Fragment$userFields<TRes> get rootUser;
 }
 
 class _CopyWithImpl$Query$AllUsers$users<TRes>
     implements CopyWith$Query$AllUsers$users<TRes> {
-  _CopyWithImpl$Query$AllUsers$users(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Query$AllUsers$users(this._instance, this._then);
 
   final Query$AllUsers$users _instance;
 
@@ -1171,36 +1166,39 @@ class _CopyWithImpl$Query$AllUsers$users<TRes>
     Object? allUsers = _undefined,
     Object? rootUser = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Query$AllUsers$users(
-        allUsers: allUsers == _undefined || allUsers == null
-            ? _instance.allUsers
-            : (allUsers as List<Fragment$userFields>),
-        rootUser: rootUser == _undefined
-            ? _instance.rootUser
-            : (rootUser as Fragment$userFields?),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Query$AllUsers$users(
+      allUsers: allUsers == _undefined || allUsers == null
+          ? _instance.allUsers
+          : (allUsers as List<Fragment$userFields>),
+      rootUser: rootUser == _undefined
+          ? _instance.rootUser
+          : (rootUser as Fragment$userFields?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   TRes allUsers(
-          Iterable<Fragment$userFields> Function(
-                  Iterable<CopyWith$Fragment$userFields<Fragment$userFields>>)
-              _fn) =>
-      call(
-          allUsers:
-              _fn(_instance.allUsers.map((e) => CopyWith$Fragment$userFields(
-                    e,
-                    (i) => i,
-                  ))).toList());
+    Iterable<Fragment$userFields> Function(
+      Iterable<CopyWith$Fragment$userFields<Fragment$userFields>>,
+    )
+    _fn,
+  ) => call(
+    allUsers: _fn(
+      _instance.allUsers.map((e) => CopyWith$Fragment$userFields(e, (i) => i)),
+    ).toList(),
+  );
 
   CopyWith$Fragment$userFields<TRes> get rootUser {
     final local$rootUser = _instance.rootUser;
     return local$rootUser == null
         ? CopyWith$Fragment$userFields.stub(_then(_instance))
         : CopyWith$Fragment$userFields(
-            local$rootUser, (e) => call(rootUser: e));
+            local$rootUser,
+            (e) => call(rootUser: e),
+          );
   }
 }
 
@@ -1214,8 +1212,7 @@ class _CopyWithStubImpl$Query$AllUsers$users<TRes>
     List<Fragment$userFields>? allUsers,
     Fragment$userFields? rootUser,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   allUsers(_fn) => _res;
 
@@ -1224,17 +1221,15 @@ class _CopyWithStubImpl$Query$AllUsers$users<TRes>
 }
 
 class Query$AllGroups {
-  Query$AllGroups({
-    required this.groups,
-    this.$__typename = 'Query',
-  });
+  Query$AllGroups({required this.groups, this.$__typename = 'Query'});
 
   factory Query$AllGroups.fromJson(Map<String, dynamic> json) {
     final l$groups = json['groups'];
     final l$$__typename = json['__typename'];
     return Query$AllGroups(
-      groups:
-          Query$AllGroups$groups.fromJson((l$groups as Map<String, dynamic>)),
+      groups: Query$AllGroups$groups.fromJson(
+        (l$groups as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -1256,10 +1251,7 @@ class Query$AllGroups {
   int get hashCode {
     final l$groups = groups;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$groups,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$groups, l$$__typename]);
   }
 
   @override
@@ -1286,10 +1278,7 @@ class Query$AllGroups {
 
 extension UtilityExtension$Query$AllGroups on Query$AllGroups {
   CopyWith$Query$AllGroups<Query$AllGroups> get copyWith =>
-      CopyWith$Query$AllGroups(
-        this,
-        (i) => i,
-      );
+      CopyWith$Query$AllGroups(this, (i) => i);
 }
 
 abstract class CopyWith$Query$AllGroups<TRes> {
@@ -1301,19 +1290,13 @@ abstract class CopyWith$Query$AllGroups<TRes> {
   factory CopyWith$Query$AllGroups.stub(TRes res) =
       _CopyWithStubImpl$Query$AllGroups;
 
-  TRes call({
-    Query$AllGroups$groups? groups,
-    String? $__typename,
-  });
+  TRes call({Query$AllGroups$groups? groups, String? $__typename});
   CopyWith$Query$AllGroups$groups<TRes> get groups;
 }
 
 class _CopyWithImpl$Query$AllGroups<TRes>
     implements CopyWith$Query$AllGroups<TRes> {
-  _CopyWithImpl$Query$AllGroups(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Query$AllGroups(this._instance, this._then);
 
   final Query$AllGroups _instance;
 
@@ -1321,23 +1304,24 @@ class _CopyWithImpl$Query$AllGroups<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? groups = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Query$AllGroups(
-        groups: groups == _undefined || groups == null
-            ? _instance.groups
-            : (groups as Query$AllGroups$groups),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? groups = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Query$AllGroups(
+          groups: groups == _undefined || groups == null
+              ? _instance.groups
+              : (groups as Query$AllGroups$groups),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Query$AllGroups$groups<TRes> get groups {
     final local$groups = _instance.groups;
     return CopyWith$Query$AllGroups$groups(
-        local$groups, (e) => call(groups: e));
+      local$groups,
+      (e) => call(groups: e),
+    );
   }
 }
 
@@ -1347,50 +1331,61 @@ class _CopyWithStubImpl$Query$AllGroups<TRes>
 
   TRes _res;
 
-  call({
-    Query$AllGroups$groups? groups,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Query$AllGroups$groups? groups, String? $__typename}) => _res;
 
   CopyWith$Query$AllGroups$groups<TRes> get groups =>
       CopyWith$Query$AllGroups$groups.stub(_res);
 }
 
-const documentNodeQueryAllGroups = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.query,
-    name: NameNode(value: 'AllGroups'),
-    variableDefinitions: [],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'groups'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+const documentNodeQueryAllGroups = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.query,
+      name: NameNode(value: 'AllGroups'),
+      variableDefinitions: [],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'allGroups'),
+            name: NameNode(value: 'groups'),
             alias: null,
             arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FieldNode(
-                name: NameNode(value: 'name'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'allGroups'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FieldNode(
+                        name: NameNode(value: 'name'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -1399,24 +1394,15 @@ const documentNodeQueryAllGroups = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-]);
+    ),
+  ],
+);
 Query$AllGroups _parserFn$Query$AllGroups(Map<String, dynamic> data) =>
     Query$AllGroups.fromJson(data);
-typedef OnQueryComplete$Query$AllGroups = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Query$AllGroups?,
-);
+typedef OnQueryComplete$Query$AllGroups =
+    FutureOr<void> Function(Map<String, dynamic>?, Query$AllGroups?);
 
 class Options$Query$AllGroups extends graphql.QueryOptions<Query$AllGroups> {
   Options$Query$AllGroups({
@@ -1430,35 +1416,35 @@ class Options$Query$AllGroups extends graphql.QueryOptions<Query$AllGroups> {
     graphql.Context? context,
     OnQueryComplete$Query$AllGroups? onComplete,
     graphql.OnQueryError? onError,
-  })  : onCompleteWithParsed = onComplete,
-        super(
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          pollInterval: pollInterval,
-          context: context,
-          onComplete: onComplete == null
-              ? null
-              : (data) => onComplete(
-                    data,
-                    data == null ? null : _parserFn$Query$AllGroups(data),
-                  ),
-          onError: onError,
-          document: documentNodeQueryAllGroups,
-          parserFn: _parserFn$Query$AllGroups,
-        );
+  }) : onCompleteWithParsed = onComplete,
+       super(
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         pollInterval: pollInterval,
+         context: context,
+         onComplete: onComplete == null
+             ? null
+             : (data) => onComplete(
+                 data,
+                 data == null ? null : _parserFn$Query$AllGroups(data),
+               ),
+         onError: onError,
+         document: documentNodeQueryAllGroups,
+         parserFn: _parserFn$Query$AllGroups,
+       );
 
   final OnQueryComplete$Query$AllGroups? onCompleteWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onComplete == null
-            ? super.properties
-            : super.properties.where((property) => property != onComplete),
-        onCompleteWithParsed,
-      ];
+    ...super.onComplete == null
+        ? super.properties
+        : super.properties.where((property) => property != onComplete),
+    onCompleteWithParsed,
+  ];
 }
 
 class WatchOptions$Query$AllGroups
@@ -1476,50 +1462,51 @@ class WatchOptions$Query$AllGroups
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeQueryAllGroups,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Query$AllGroups,
-        );
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeQueryAllGroups,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Query$AllGroups,
+       );
 }
 
 class FetchMoreOptions$Query$AllGroups extends graphql.FetchMoreOptions {
   FetchMoreOptions$Query$AllGroups({required graphql.UpdateQuery updateQuery})
-      : super(
-          updateQuery: updateQuery,
-          document: documentNodeQueryAllGroups,
-        );
+    : super(updateQuery: updateQuery, document: documentNodeQueryAllGroups);
 }
 
 extension ClientExtension$Query$AllGroups on graphql.GraphQLClient {
-  Future<graphql.QueryResult<Query$AllGroups>> query$AllGroups(
-          [Options$Query$AllGroups? options]) async =>
-      await this.query(options ?? Options$Query$AllGroups());
-  graphql.ObservableQuery<Query$AllGroups> watchQuery$AllGroups(
-          [WatchOptions$Query$AllGroups? options]) =>
-      this.watchQuery(options ?? WatchOptions$Query$AllGroups());
+  Future<graphql.QueryResult<Query$AllGroups>> query$AllGroups([
+    Options$Query$AllGroups? options,
+  ]) async => await this.query(options ?? Options$Query$AllGroups());
+
+  graphql.ObservableQuery<Query$AllGroups> watchQuery$AllGroups([
+    WatchOptions$Query$AllGroups? options,
+  ]) => this.watchQuery(options ?? WatchOptions$Query$AllGroups());
+
   void writeQuery$AllGroups({
     required Query$AllGroups data,
     bool broadcast = true,
-  }) =>
-      this.writeQuery(
-        graphql.Request(
-            operation: graphql.Operation(document: documentNodeQueryAllGroups)),
-        data: data.toJson(),
-        broadcast: broadcast,
-      );
+  }) => this.writeQuery(
+    graphql.Request(
+      operation: graphql.Operation(document: documentNodeQueryAllGroups),
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
   Query$AllGroups? readQuery$AllGroups({bool optimistic = true}) {
     final result = this.readQuery(
       graphql.Request(
-          operation: graphql.Operation(document: documentNodeQueryAllGroups)),
+        operation: graphql.Operation(document: documentNodeQueryAllGroups),
+      ),
       optimistic: optimistic,
     );
     return result == null ? null : Query$AllGroups.fromJson(result);
@@ -1537,8 +1524,11 @@ class Query$AllGroups$groups {
     final l$$__typename = json['__typename'];
     return Query$AllGroups$groups(
       allGroups: (l$allGroups as List<dynamic>)
-          .map((e) => Query$AllGroups$groups$allGroups.fromJson(
-              (e as Map<String, dynamic>)))
+          .map(
+            (e) => Query$AllGroups$groups$allGroups.fromJson(
+              (e as Map<String, dynamic>),
+            ),
+          )
           .toList(),
       $__typename: (l$$__typename as String),
     );
@@ -1598,10 +1588,7 @@ class Query$AllGroups$groups {
 
 extension UtilityExtension$Query$AllGroups$groups on Query$AllGroups$groups {
   CopyWith$Query$AllGroups$groups<Query$AllGroups$groups> get copyWith =>
-      CopyWith$Query$AllGroups$groups(
-        this,
-        (i) => i,
-      );
+      CopyWith$Query$AllGroups$groups(this, (i) => i);
 }
 
 abstract class CopyWith$Query$AllGroups$groups<TRes> {
@@ -1618,19 +1605,20 @@ abstract class CopyWith$Query$AllGroups$groups<TRes> {
     String? $__typename,
   });
   TRes allGroups(
-      Iterable<Query$AllGroups$groups$allGroups> Function(
-              Iterable<
-                  CopyWith$Query$AllGroups$groups$allGroups<
-                      Query$AllGroups$groups$allGroups>>)
-          _fn);
+    Iterable<Query$AllGroups$groups$allGroups> Function(
+      Iterable<
+        CopyWith$Query$AllGroups$groups$allGroups<
+          Query$AllGroups$groups$allGroups
+        >
+      >,
+    )
+    _fn,
+  );
 }
 
 class _CopyWithImpl$Query$AllGroups$groups<TRes>
     implements CopyWith$Query$AllGroups$groups<TRes> {
-  _CopyWithImpl$Query$AllGroups$groups(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Query$AllGroups$groups(this._instance, this._then);
 
   final Query$AllGroups$groups _instance;
 
@@ -1641,28 +1629,33 @@ class _CopyWithImpl$Query$AllGroups$groups<TRes>
   TRes call({
     Object? allGroups = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Query$AllGroups$groups(
-        allGroups: allGroups == _undefined || allGroups == null
-            ? _instance.allGroups
-            : (allGroups as List<Query$AllGroups$groups$allGroups>),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Query$AllGroups$groups(
+      allGroups: allGroups == _undefined || allGroups == null
+          ? _instance.allGroups
+          : (allGroups as List<Query$AllGroups$groups$allGroups>),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   TRes allGroups(
-          Iterable<Query$AllGroups$groups$allGroups> Function(
-                  Iterable<
-                      CopyWith$Query$AllGroups$groups$allGroups<
-                          Query$AllGroups$groups$allGroups>>)
-              _fn) =>
-      call(
-          allGroups: _fn(_instance.allGroups
-              .map((e) => CopyWith$Query$AllGroups$groups$allGroups(
-                    e,
-                    (i) => i,
-                  ))).toList());
+    Iterable<Query$AllGroups$groups$allGroups> Function(
+      Iterable<
+        CopyWith$Query$AllGroups$groups$allGroups<
+          Query$AllGroups$groups$allGroups
+        >
+      >,
+    )
+    _fn,
+  ) => call(
+    allGroups: _fn(
+      _instance.allGroups.map(
+        (e) => CopyWith$Query$AllGroups$groups$allGroups(e, (i) => i),
+      ),
+    ).toList(),
+  );
 }
 
 class _CopyWithStubImpl$Query$AllGroups$groups<TRes>
@@ -1674,8 +1667,7 @@ class _CopyWithStubImpl$Query$AllGroups$groups<TRes>
   call({
     List<Query$AllGroups$groups$allGroups>? allGroups,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   allGroups(_fn) => _res;
 }
@@ -1712,10 +1704,7 @@ class Query$AllGroups$groups$allGroups {
   int get hashCode {
     final l$name = name;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$name,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$name, l$$__typename]);
   }
 
   @override
@@ -1744,10 +1733,7 @@ class Query$AllGroups$groups$allGroups {
 extension UtilityExtension$Query$AllGroups$groups$allGroups
     on Query$AllGroups$groups$allGroups {
   CopyWith$Query$AllGroups$groups$allGroups<Query$AllGroups$groups$allGroups>
-      get copyWith => CopyWith$Query$AllGroups$groups$allGroups(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Query$AllGroups$groups$allGroups(this, (i) => i);
 }
 
 abstract class CopyWith$Query$AllGroups$groups$allGroups<TRes> {
@@ -1759,18 +1745,12 @@ abstract class CopyWith$Query$AllGroups$groups$allGroups<TRes> {
   factory CopyWith$Query$AllGroups$groups$allGroups.stub(TRes res) =
       _CopyWithStubImpl$Query$AllGroups$groups$allGroups;
 
-  TRes call({
-    String? name,
-    String? $__typename,
-  });
+  TRes call({String? name, String? $__typename});
 }
 
 class _CopyWithImpl$Query$AllGroups$groups$allGroups<TRes>
     implements CopyWith$Query$AllGroups$groups$allGroups<TRes> {
-  _CopyWithImpl$Query$AllGroups$groups$allGroups(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Query$AllGroups$groups$allGroups(this._instance, this._then);
 
   final Query$AllGroups$groups$allGroups _instance;
 
@@ -1778,18 +1758,17 @@ class _CopyWithImpl$Query$AllGroups$groups$allGroups<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? name = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Query$AllGroups$groups$allGroups(
-        name: name == _undefined || name == null
-            ? _instance.name
-            : (name as String),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? name = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Query$AllGroups$groups$allGroups(
+          name: name == _undefined || name == null
+              ? _instance.name
+              : (name as String),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 }
 
 class _CopyWithStubImpl$Query$AllGroups$groups$allGroups<TRes>
@@ -1798,18 +1777,12 @@ class _CopyWithStubImpl$Query$AllGroups$groups$allGroups<TRes>
 
   TRes _res;
 
-  call({
-    String? name,
-    String? $__typename,
-  }) =>
-      _res;
+  call({String? name, String? $__typename}) => _res;
 }
 
 class Variables$Query$GetUser {
   factory Variables$Query$GetUser({required String username}) =>
-      Variables$Query$GetUser._({
-        r'username': username,
-      });
+      Variables$Query$GetUser._({r'username': username});
 
   Variables$Query$GetUser._(this._$data);
 
@@ -1832,10 +1805,7 @@ class Variables$Query$GetUser {
   }
 
   CopyWith$Variables$Query$GetUser<Variables$Query$GetUser> get copyWith =>
-      CopyWith$Variables$Query$GetUser(
-        this,
-        (i) => i,
-      );
+      CopyWith$Variables$Query$GetUser(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -1874,10 +1844,7 @@ abstract class CopyWith$Variables$Query$GetUser<TRes> {
 
 class _CopyWithImpl$Variables$Query$GetUser<TRes>
     implements CopyWith$Variables$Query$GetUser<TRes> {
-  _CopyWithImpl$Variables$Query$GetUser(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Variables$Query$GetUser(this._instance, this._then);
 
   final Variables$Query$GetUser _instance;
 
@@ -1885,12 +1852,13 @@ class _CopyWithImpl$Variables$Query$GetUser<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({Object? username = _undefined}) =>
-      _then(Variables$Query$GetUser._({
-        ..._instance._$data,
-        if (username != _undefined && username != null)
-          'username': (username as String),
-      }));
+  TRes call({Object? username = _undefined}) => _then(
+    Variables$Query$GetUser._({
+      ..._instance._$data,
+      if (username != _undefined && username != null)
+        'username': (username as String),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Variables$Query$GetUser<TRes>
@@ -1903,10 +1871,7 @@ class _CopyWithStubImpl$Variables$Query$GetUser<TRes>
 }
 
 class Query$GetUser {
-  Query$GetUser({
-    required this.users,
-    this.$__typename = 'Query',
-  });
+  Query$GetUser({required this.users, this.$__typename = 'Query'});
 
   factory Query$GetUser.fromJson(Map<String, dynamic> json) {
     final l$users = json['users'];
@@ -1934,10 +1899,7 @@ class Query$GetUser {
   int get hashCode {
     final l$users = users;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$users,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$users, l$$__typename]);
   }
 
   @override
@@ -1963,10 +1925,8 @@ class Query$GetUser {
 }
 
 extension UtilityExtension$Query$GetUser on Query$GetUser {
-  CopyWith$Query$GetUser<Query$GetUser> get copyWith => CopyWith$Query$GetUser(
-        this,
-        (i) => i,
-      );
+  CopyWith$Query$GetUser<Query$GetUser> get copyWith =>
+      CopyWith$Query$GetUser(this, (i) => i);
 }
 
 abstract class CopyWith$Query$GetUser<TRes> {
@@ -1978,19 +1938,13 @@ abstract class CopyWith$Query$GetUser<TRes> {
   factory CopyWith$Query$GetUser.stub(TRes res) =
       _CopyWithStubImpl$Query$GetUser;
 
-  TRes call({
-    Query$GetUser$users? users,
-    String? $__typename,
-  });
+  TRes call({Query$GetUser$users? users, String? $__typename});
   CopyWith$Query$GetUser$users<TRes> get users;
 }
 
 class _CopyWithImpl$Query$GetUser<TRes>
     implements CopyWith$Query$GetUser<TRes> {
-  _CopyWithImpl$Query$GetUser(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Query$GetUser(this._instance, this._then);
 
   final Query$GetUser _instance;
 
@@ -1998,18 +1952,17 @@ class _CopyWithImpl$Query$GetUser<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? users = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Query$GetUser(
-        users: users == _undefined || users == null
-            ? _instance.users
-            : (users as Query$GetUser$users),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? users = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Query$GetUser(
+          users: users == _undefined || users == null
+              ? _instance.users
+              : (users as Query$GetUser$users),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Query$GetUser$users<TRes> get users {
     final local$users = _instance.users;
@@ -2023,62 +1976,70 @@ class _CopyWithStubImpl$Query$GetUser<TRes>
 
   TRes _res;
 
-  call({
-    Query$GetUser$users? users,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Query$GetUser$users? users, String? $__typename}) => _res;
 
   CopyWith$Query$GetUser$users<TRes> get users =>
       CopyWith$Query$GetUser$users.stub(_res);
 }
 
-const documentNodeQueryGetUser = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.query,
-    name: NameNode(value: 'GetUser'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'username')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'String'),
-          isNonNull: true,
+const documentNodeQueryGetUser = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.query,
+      name: NameNode(value: 'GetUser'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'username')),
+          type: NamedTypeNode(name: NameNode(value: 'String'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      )
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'users'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'getUser'),
+            name: NameNode(value: 'users'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'username'),
-                value: VariableNode(name: NameNode(value: 'username')),
-              )
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'userFields'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'getUser'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'username'),
+                      value: VariableNode(name: NameNode(value: 'username')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'userFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -2087,25 +2048,16 @@ const documentNodeQueryGetUser = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitionuserFields,
-]);
+    ),
+    fragmentDefinitionuserFields,
+  ],
+);
 Query$GetUser _parserFn$Query$GetUser(Map<String, dynamic> data) =>
     Query$GetUser.fromJson(data);
-typedef OnQueryComplete$Query$GetUser = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Query$GetUser?,
-);
+typedef OnQueryComplete$Query$GetUser =
+    FutureOr<void> Function(Map<String, dynamic>?, Query$GetUser?);
 
 class Options$Query$GetUser extends graphql.QueryOptions<Query$GetUser> {
   Options$Query$GetUser({
@@ -2120,36 +2072,36 @@ class Options$Query$GetUser extends graphql.QueryOptions<Query$GetUser> {
     graphql.Context? context,
     OnQueryComplete$Query$GetUser? onComplete,
     graphql.OnQueryError? onError,
-  })  : onCompleteWithParsed = onComplete,
-        super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          pollInterval: pollInterval,
-          context: context,
-          onComplete: onComplete == null
-              ? null
-              : (data) => onComplete(
-                    data,
-                    data == null ? null : _parserFn$Query$GetUser(data),
-                  ),
-          onError: onError,
-          document: documentNodeQueryGetUser,
-          parserFn: _parserFn$Query$GetUser,
-        );
+  }) : onCompleteWithParsed = onComplete,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         pollInterval: pollInterval,
+         context: context,
+         onComplete: onComplete == null
+             ? null
+             : (data) => onComplete(
+                 data,
+                 data == null ? null : _parserFn$Query$GetUser(data),
+               ),
+         onError: onError,
+         document: documentNodeQueryGetUser,
+         parserFn: _parserFn$Query$GetUser,
+       );
 
   final OnQueryComplete$Query$GetUser? onCompleteWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onComplete == null
-            ? super.properties
-            : super.properties.where((property) => property != onComplete),
-        onCompleteWithParsed,
-      ];
+    ...super.onComplete == null
+        ? super.properties
+        : super.properties.where((property) => property != onComplete),
+    onCompleteWithParsed,
+  ];
 }
 
 class WatchOptions$Query$GetUser
@@ -2168,20 +2120,20 @@ class WatchOptions$Query$GetUser
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeQueryGetUser,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Query$GetUser,
-        );
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeQueryGetUser,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Query$GetUser,
+       );
 }
 
 class FetchMoreOptions$Query$GetUser extends graphql.FetchMoreOptions {
@@ -2189,32 +2141,34 @@ class FetchMoreOptions$Query$GetUser extends graphql.FetchMoreOptions {
     required graphql.UpdateQuery updateQuery,
     required Variables$Query$GetUser variables,
   }) : super(
-          updateQuery: updateQuery,
-          variables: variables.toJson(),
-          document: documentNodeQueryGetUser,
-        );
+         updateQuery: updateQuery,
+         variables: variables.toJson(),
+         document: documentNodeQueryGetUser,
+       );
 }
 
 extension ClientExtension$Query$GetUser on graphql.GraphQLClient {
   Future<graphql.QueryResult<Query$GetUser>> query$GetUser(
-          Options$Query$GetUser options) async =>
-      await this.query(options);
+    Options$Query$GetUser options,
+  ) async => await this.query(options);
+
   graphql.ObservableQuery<Query$GetUser> watchQuery$GetUser(
-          WatchOptions$Query$GetUser options) =>
-      this.watchQuery(options);
+    WatchOptions$Query$GetUser options,
+  ) => this.watchQuery(options);
+
   void writeQuery$GetUser({
     required Query$GetUser data,
     required Variables$Query$GetUser variables,
     bool broadcast = true,
-  }) =>
-      this.writeQuery(
-        graphql.Request(
-          operation: graphql.Operation(document: documentNodeQueryGetUser),
-          variables: variables.toJson(),
-        ),
-        data: data.toJson(),
-        broadcast: broadcast,
-      );
+  }) => this.writeQuery(
+    graphql.Request(
+      operation: graphql.Operation(document: documentNodeQueryGetUser),
+      variables: variables.toJson(),
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
   Query$GetUser? readQuery$GetUser({
     required Variables$Query$GetUser variables,
     bool optimistic = true,
@@ -2231,10 +2185,7 @@ extension ClientExtension$Query$GetUser on graphql.GraphQLClient {
 }
 
 class Query$GetUser$users {
-  Query$GetUser$users({
-    this.getUser,
-    this.$__typename = 'Users',
-  });
+  Query$GetUser$users({this.getUser, this.$__typename = 'Users'});
 
   factory Query$GetUser$users.fromJson(Map<String, dynamic> json) {
     final l$getUser = json['getUser'];
@@ -2264,10 +2215,7 @@ class Query$GetUser$users {
   int get hashCode {
     final l$getUser = getUser;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$getUser,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$getUser, l$$__typename]);
   }
 
   @override
@@ -2294,10 +2242,7 @@ class Query$GetUser$users {
 
 extension UtilityExtension$Query$GetUser$users on Query$GetUser$users {
   CopyWith$Query$GetUser$users<Query$GetUser$users> get copyWith =>
-      CopyWith$Query$GetUser$users(
-        this,
-        (i) => i,
-      );
+      CopyWith$Query$GetUser$users(this, (i) => i);
 }
 
 abstract class CopyWith$Query$GetUser$users<TRes> {
@@ -2309,19 +2254,13 @@ abstract class CopyWith$Query$GetUser$users<TRes> {
   factory CopyWith$Query$GetUser$users.stub(TRes res) =
       _CopyWithStubImpl$Query$GetUser$users;
 
-  TRes call({
-    Fragment$userFields? getUser,
-    String? $__typename,
-  });
+  TRes call({Fragment$userFields? getUser, String? $__typename});
   CopyWith$Fragment$userFields<TRes> get getUser;
 }
 
 class _CopyWithImpl$Query$GetUser$users<TRes>
     implements CopyWith$Query$GetUser$users<TRes> {
-  _CopyWithImpl$Query$GetUser$users(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Query$GetUser$users(this._instance, this._then);
 
   final Query$GetUser$users _instance;
 
@@ -2329,18 +2268,17 @@ class _CopyWithImpl$Query$GetUser$users<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? getUser = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Query$GetUser$users(
-        getUser: getUser == _undefined
-            ? _instance.getUser
-            : (getUser as Fragment$userFields?),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? getUser = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Query$GetUser$users(
+          getUser: getUser == _undefined
+              ? _instance.getUser
+              : (getUser as Fragment$userFields?),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Fragment$userFields<TRes> get getUser {
     final local$getUser = _instance.getUser;
@@ -2356,30 +2294,25 @@ class _CopyWithStubImpl$Query$GetUser$users<TRes>
 
   TRes _res;
 
-  call({
-    Fragment$userFields? getUser,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Fragment$userFields? getUser, String? $__typename}) => _res;
 
   CopyWith$Fragment$userFields<TRes> get getUser =>
       CopyWith$Fragment$userFields.stub(_res);
 }
 
 class Variables$Mutation$CreateUser {
-  factory Variables$Mutation$CreateUser(
-          {required Input$UserMutationInput user}) =>
-      Variables$Mutation$CreateUser._({
-        r'user': user,
-      });
+  factory Variables$Mutation$CreateUser({
+    required Input$UserMutationInput user,
+  }) => Variables$Mutation$CreateUser._({r'user': user});
 
   Variables$Mutation$CreateUser._(this._$data);
 
   factory Variables$Mutation$CreateUser.fromJson(Map<String, dynamic> data) {
     final result$data = <String, dynamic>{};
     final l$user = data['user'];
-    result$data['user'] =
-        Input$UserMutationInput.fromJson((l$user as Map<String, dynamic>));
+    result$data['user'] = Input$UserMutationInput.fromJson(
+      (l$user as Map<String, dynamic>),
+    );
     return Variables$Mutation$CreateUser._(result$data);
   }
 
@@ -2396,10 +2329,7 @@ class Variables$Mutation$CreateUser {
   }
 
   CopyWith$Variables$Mutation$CreateUser<Variables$Mutation$CreateUser>
-      get copyWith => CopyWith$Variables$Mutation$CreateUser(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Variables$Mutation$CreateUser(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -2439,10 +2369,7 @@ abstract class CopyWith$Variables$Mutation$CreateUser<TRes> {
 
 class _CopyWithImpl$Variables$Mutation$CreateUser<TRes>
     implements CopyWith$Variables$Mutation$CreateUser<TRes> {
-  _CopyWithImpl$Variables$Mutation$CreateUser(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Variables$Mutation$CreateUser(this._instance, this._then);
 
   final Variables$Mutation$CreateUser _instance;
 
@@ -2450,12 +2377,13 @@ class _CopyWithImpl$Variables$Mutation$CreateUser<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({Object? user = _undefined}) =>
-      _then(Variables$Mutation$CreateUser._({
-        ..._instance._$data,
-        if (user != _undefined && user != null)
-          'user': (user as Input$UserMutationInput),
-      }));
+  TRes call({Object? user = _undefined}) => _then(
+    Variables$Mutation$CreateUser._({
+      ..._instance._$data,
+      if (user != _undefined && user != null)
+        'user': (user as Input$UserMutationInput),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Variables$Mutation$CreateUser<TRes>
@@ -2468,17 +2396,15 @@ class _CopyWithStubImpl$Variables$Mutation$CreateUser<TRes>
 }
 
 class Mutation$CreateUser {
-  Mutation$CreateUser({
-    required this.users,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$CreateUser({required this.users, this.$__typename = 'Mutation'});
 
   factory Mutation$CreateUser.fromJson(Map<String, dynamic> json) {
     final l$users = json['users'];
     final l$$__typename = json['__typename'];
     return Mutation$CreateUser(
-      users:
-          Mutation$CreateUser$users.fromJson((l$users as Map<String, dynamic>)),
+      users: Mutation$CreateUser$users.fromJson(
+        (l$users as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -2500,10 +2426,7 @@ class Mutation$CreateUser {
   int get hashCode {
     final l$users = users;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$users,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$users, l$$__typename]);
   }
 
   @override
@@ -2530,10 +2453,7 @@ class Mutation$CreateUser {
 
 extension UtilityExtension$Mutation$CreateUser on Mutation$CreateUser {
   CopyWith$Mutation$CreateUser<Mutation$CreateUser> get copyWith =>
-      CopyWith$Mutation$CreateUser(
-        this,
-        (i) => i,
-      );
+      CopyWith$Mutation$CreateUser(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$CreateUser<TRes> {
@@ -2545,19 +2465,13 @@ abstract class CopyWith$Mutation$CreateUser<TRes> {
   factory CopyWith$Mutation$CreateUser.stub(TRes res) =
       _CopyWithStubImpl$Mutation$CreateUser;
 
-  TRes call({
-    Mutation$CreateUser$users? users,
-    String? $__typename,
-  });
+  TRes call({Mutation$CreateUser$users? users, String? $__typename});
   CopyWith$Mutation$CreateUser$users<TRes> get users;
 }
 
 class _CopyWithImpl$Mutation$CreateUser<TRes>
     implements CopyWith$Mutation$CreateUser<TRes> {
-  _CopyWithImpl$Mutation$CreateUser(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$CreateUser(this._instance, this._then);
 
   final Mutation$CreateUser _instance;
 
@@ -2565,23 +2479,24 @@ class _CopyWithImpl$Mutation$CreateUser<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? users = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$CreateUser(
-        users: users == _undefined || users == null
-            ? _instance.users
-            : (users as Mutation$CreateUser$users),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? users = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$CreateUser(
+          users: users == _undefined || users == null
+              ? _instance.users
+              : (users as Mutation$CreateUser$users),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$CreateUser$users<TRes> get users {
     final local$users = _instance.users;
     return CopyWith$Mutation$CreateUser$users(
-        local$users, (e) => call(users: e));
+      local$users,
+      (e) => call(users: e),
+    );
   }
 }
 
@@ -2591,81 +2506,94 @@ class _CopyWithStubImpl$Mutation$CreateUser<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$CreateUser$users? users,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Mutation$CreateUser$users? users, String? $__typename}) => _res;
 
   CopyWith$Mutation$CreateUser$users<TRes> get users =>
       CopyWith$Mutation$CreateUser$users.stub(_res);
 }
 
-const documentNodeMutationCreateUser = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'CreateUser'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'user')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'UserMutationInput'),
-          isNonNull: true,
+const documentNodeMutationCreateUser = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'CreateUser'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'user')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'UserMutationInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      )
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'users'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'createUser'),
+            name: NameNode(value: 'users'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'user'),
-                value: VariableNode(name: NameNode(value: 'user')),
-              )
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'basicMutationReturnFields'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: 'user'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: SelectionSetNode(selections: [
-                  FragmentSpreadNode(
-                    name: NameNode(value: 'userFields'),
-                    directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'createUser'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'user'),
+                      value: VariableNode(name: NameNode(value: 'user')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'basicMutationReturnFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'user'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: SelectionSetNode(
+                          selections: [
+                            FragmentSpreadNode(
+                              name: NameNode(value: 'userFields'),
+                              directives: [],
+                            ),
+                            FieldNode(
+                              name: NameNode(value: '__typename'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                          ],
+                        ),
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
                   ),
-                  FieldNode(
-                    name: NameNode(value: '__typename'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
-                ]),
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -2674,26 +2602,17 @@ const documentNodeMutationCreateUser = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitionbasicMutationReturnFields,
-  fragmentDefinitionuserFields,
-]);
+    ),
+    fragmentDefinitionbasicMutationReturnFields,
+    fragmentDefinitionuserFields,
+  ],
+);
 Mutation$CreateUser _parserFn$Mutation$CreateUser(Map<String, dynamic> data) =>
     Mutation$CreateUser.fromJson(data);
-typedef OnMutationCompleted$Mutation$CreateUser = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Mutation$CreateUser?,
-);
+typedef OnMutationCompleted$Mutation$CreateUser =
+    FutureOr<void> Function(Map<String, dynamic>?, Mutation$CreateUser?);
 
 class Options$Mutation$CreateUser
     extends graphql.MutationOptions<Mutation$CreateUser> {
@@ -2709,36 +2628,36 @@ class Options$Mutation$CreateUser
     OnMutationCompleted$Mutation$CreateUser? onCompleted,
     graphql.OnMutationUpdate<Mutation$CreateUser>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null ? null : _parserFn$Mutation$CreateUser(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationCreateUser,
-          parserFn: _parserFn$Mutation$CreateUser,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$CreateUser(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationCreateUser,
+         parserFn: _parserFn$Mutation$CreateUser,
+       );
 
   final OnMutationCompleted$Mutation$CreateUser? onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$CreateUser
@@ -2757,29 +2676,30 @@ class WatchOptions$Mutation$CreateUser
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationCreateUser,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$CreateUser,
-        );
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationCreateUser,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$CreateUser,
+       );
 }
 
 extension ClientExtension$Mutation$CreateUser on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$CreateUser>> mutate$CreateUser(
-          Options$Mutation$CreateUser options) async =>
-      await this.mutate(options);
+    Options$Mutation$CreateUser options,
+  ) async => await this.mutate(options);
+
   graphql.ObservableQuery<Mutation$CreateUser> watchMutation$CreateUser(
-          WatchOptions$Mutation$CreateUser options) =>
-      this.watchMutation(options);
+    WatchOptions$Mutation$CreateUser options,
+  ) => this.watchMutation(options);
 }
 
 class Mutation$CreateUser$users {
@@ -2793,7 +2713,8 @@ class Mutation$CreateUser$users {
     final l$$__typename = json['__typename'];
     return Mutation$CreateUser$users(
       createUser: Mutation$CreateUser$users$createUser.fromJson(
-          (l$createUser as Map<String, dynamic>)),
+        (l$createUser as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -2815,10 +2736,7 @@ class Mutation$CreateUser$users {
   int get hashCode {
     final l$createUser = createUser;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$createUser,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$createUser, l$$__typename]);
   }
 
   @override
@@ -2847,10 +2765,7 @@ class Mutation$CreateUser$users {
 extension UtilityExtension$Mutation$CreateUser$users
     on Mutation$CreateUser$users {
   CopyWith$Mutation$CreateUser$users<Mutation$CreateUser$users> get copyWith =>
-      CopyWith$Mutation$CreateUser$users(
-        this,
-        (i) => i,
-      );
+      CopyWith$Mutation$CreateUser$users(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$CreateUser$users<TRes> {
@@ -2871,10 +2786,7 @@ abstract class CopyWith$Mutation$CreateUser$users<TRes> {
 
 class _CopyWithImpl$Mutation$CreateUser$users<TRes>
     implements CopyWith$Mutation$CreateUser$users<TRes> {
-  _CopyWithImpl$Mutation$CreateUser$users(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$CreateUser$users(this._instance, this._then);
 
   final Mutation$CreateUser$users _instance;
 
@@ -2885,20 +2797,23 @@ class _CopyWithImpl$Mutation$CreateUser$users<TRes>
   TRes call({
     Object? createUser = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$CreateUser$users(
-        createUser: createUser == _undefined || createUser == null
-            ? _instance.createUser
-            : (createUser as Mutation$CreateUser$users$createUser),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$CreateUser$users(
+      createUser: createUser == _undefined || createUser == null
+          ? _instance.createUser
+          : (createUser as Mutation$CreateUser$users$createUser),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Mutation$CreateUser$users$createUser<TRes> get createUser {
     final local$createUser = _instance.createUser;
     return CopyWith$Mutation$CreateUser$users$createUser(
-        local$createUser, (e) => call(createUser: e));
+      local$createUser,
+      (e) => call(createUser: e),
+    );
   }
 }
 
@@ -2911,8 +2826,7 @@ class _CopyWithStubImpl$Mutation$CreateUser$users<TRes>
   call({
     Mutation$CreateUser$users$createUser? createUser,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Mutation$CreateUser$users$createUser<TRes> get createUser =>
       CopyWith$Mutation$CreateUser$users$createUser.stub(_res);
@@ -2929,7 +2843,8 @@ class Mutation$CreateUser$users$createUser
   });
 
   factory Mutation$CreateUser$users$createUser.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$code = json['code'];
     final l$message = json['message'];
     final l$success = json['success'];
@@ -3028,11 +2943,9 @@ class Mutation$CreateUser$users$createUser
 extension UtilityExtension$Mutation$CreateUser$users$createUser
     on Mutation$CreateUser$users$createUser {
   CopyWith$Mutation$CreateUser$users$createUser<
-          Mutation$CreateUser$users$createUser>
-      get copyWith => CopyWith$Mutation$CreateUser$users$createUser(
-            this,
-            (i) => i,
-          );
+    Mutation$CreateUser$users$createUser
+  >
+  get copyWith => CopyWith$Mutation$CreateUser$users$createUser(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$CreateUser$users$createUser<TRes> {
@@ -3073,23 +2986,23 @@ class _CopyWithImpl$Mutation$CreateUser$users$createUser<TRes>
     Object? success = _undefined,
     Object? $__typename = _undefined,
     Object? user = _undefined,
-  }) =>
-      _then(Mutation$CreateUser$users$createUser(
-        code:
-            code == _undefined || code == null ? _instance.code : (code as int),
-        message: message == _undefined || message == null
-            ? _instance.message
-            : (message as String),
-        success: success == _undefined || success == null
-            ? _instance.success
-            : (success as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-        user: user == _undefined
-            ? _instance.user
-            : (user as Fragment$userFields?),
-      ));
+  }) => _then(
+    Mutation$CreateUser$users$createUser(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      user: user == _undefined
+          ? _instance.user
+          : (user as Fragment$userFields?),
+    ),
+  );
 
   CopyWith$Fragment$userFields<TRes> get user {
     final local$user = _instance.user;
@@ -3111,8 +3024,7 @@ class _CopyWithStubImpl$Mutation$CreateUser$users$createUser<TRes>
     bool? success,
     String? $__typename,
     Fragment$userFields? user,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Fragment$userFields<TRes> get user =>
       CopyWith$Fragment$userFields.stub(_res);
@@ -3120,9 +3032,7 @@ class _CopyWithStubImpl$Mutation$CreateUser$users$createUser<TRes>
 
 class Variables$Mutation$DeleteUser {
   factory Variables$Mutation$DeleteUser({required String username}) =>
-      Variables$Mutation$DeleteUser._({
-        r'username': username,
-      });
+      Variables$Mutation$DeleteUser._({r'username': username});
 
   Variables$Mutation$DeleteUser._(this._$data);
 
@@ -3145,10 +3055,7 @@ class Variables$Mutation$DeleteUser {
   }
 
   CopyWith$Variables$Mutation$DeleteUser<Variables$Mutation$DeleteUser>
-      get copyWith => CopyWith$Variables$Mutation$DeleteUser(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Variables$Mutation$DeleteUser(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -3188,10 +3095,7 @@ abstract class CopyWith$Variables$Mutation$DeleteUser<TRes> {
 
 class _CopyWithImpl$Variables$Mutation$DeleteUser<TRes>
     implements CopyWith$Variables$Mutation$DeleteUser<TRes> {
-  _CopyWithImpl$Variables$Mutation$DeleteUser(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Variables$Mutation$DeleteUser(this._instance, this._then);
 
   final Variables$Mutation$DeleteUser _instance;
 
@@ -3199,12 +3103,13 @@ class _CopyWithImpl$Variables$Mutation$DeleteUser<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({Object? username = _undefined}) =>
-      _then(Variables$Mutation$DeleteUser._({
-        ..._instance._$data,
-        if (username != _undefined && username != null)
-          'username': (username as String),
-      }));
+  TRes call({Object? username = _undefined}) => _then(
+    Variables$Mutation$DeleteUser._({
+      ..._instance._$data,
+      if (username != _undefined && username != null)
+        'username': (username as String),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Variables$Mutation$DeleteUser<TRes>
@@ -3217,17 +3122,15 @@ class _CopyWithStubImpl$Variables$Mutation$DeleteUser<TRes>
 }
 
 class Mutation$DeleteUser {
-  Mutation$DeleteUser({
-    required this.users,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$DeleteUser({required this.users, this.$__typename = 'Mutation'});
 
   factory Mutation$DeleteUser.fromJson(Map<String, dynamic> json) {
     final l$users = json['users'];
     final l$$__typename = json['__typename'];
     return Mutation$DeleteUser(
-      users:
-          Mutation$DeleteUser$users.fromJson((l$users as Map<String, dynamic>)),
+      users: Mutation$DeleteUser$users.fromJson(
+        (l$users as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -3249,10 +3152,7 @@ class Mutation$DeleteUser {
   int get hashCode {
     final l$users = users;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$users,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$users, l$$__typename]);
   }
 
   @override
@@ -3279,10 +3179,7 @@ class Mutation$DeleteUser {
 
 extension UtilityExtension$Mutation$DeleteUser on Mutation$DeleteUser {
   CopyWith$Mutation$DeleteUser<Mutation$DeleteUser> get copyWith =>
-      CopyWith$Mutation$DeleteUser(
-        this,
-        (i) => i,
-      );
+      CopyWith$Mutation$DeleteUser(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$DeleteUser<TRes> {
@@ -3294,19 +3191,13 @@ abstract class CopyWith$Mutation$DeleteUser<TRes> {
   factory CopyWith$Mutation$DeleteUser.stub(TRes res) =
       _CopyWithStubImpl$Mutation$DeleteUser;
 
-  TRes call({
-    Mutation$DeleteUser$users? users,
-    String? $__typename,
-  });
+  TRes call({Mutation$DeleteUser$users? users, String? $__typename});
   CopyWith$Mutation$DeleteUser$users<TRes> get users;
 }
 
 class _CopyWithImpl$Mutation$DeleteUser<TRes>
     implements CopyWith$Mutation$DeleteUser<TRes> {
-  _CopyWithImpl$Mutation$DeleteUser(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$DeleteUser(this._instance, this._then);
 
   final Mutation$DeleteUser _instance;
 
@@ -3314,23 +3205,24 @@ class _CopyWithImpl$Mutation$DeleteUser<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? users = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$DeleteUser(
-        users: users == _undefined || users == null
-            ? _instance.users
-            : (users as Mutation$DeleteUser$users),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? users = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$DeleteUser(
+          users: users == _undefined || users == null
+              ? _instance.users
+              : (users as Mutation$DeleteUser$users),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$DeleteUser$users<TRes> get users {
     final local$users = _instance.users;
     return CopyWith$Mutation$DeleteUser$users(
-        local$users, (e) => call(users: e));
+      local$users,
+      (e) => call(users: e),
+    );
   }
 }
 
@@ -3340,62 +3232,70 @@ class _CopyWithStubImpl$Mutation$DeleteUser<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$DeleteUser$users? users,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Mutation$DeleteUser$users? users, String? $__typename}) => _res;
 
   CopyWith$Mutation$DeleteUser$users<TRes> get users =>
       CopyWith$Mutation$DeleteUser$users.stub(_res);
 }
 
-const documentNodeMutationDeleteUser = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'DeleteUser'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'username')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'String'),
-          isNonNull: true,
+const documentNodeMutationDeleteUser = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'DeleteUser'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'username')),
+          type: NamedTypeNode(name: NameNode(value: 'String'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      )
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'users'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'deleteUser'),
+            name: NameNode(value: 'users'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'username'),
-                value: VariableNode(name: NameNode(value: 'username')),
-              )
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'basicMutationReturnFields'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'deleteUser'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'username'),
+                      value: VariableNode(name: NameNode(value: 'username')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'basicMutationReturnFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -3404,25 +3304,16 @@ const documentNodeMutationDeleteUser = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitionbasicMutationReturnFields,
-]);
+    ),
+    fragmentDefinitionbasicMutationReturnFields,
+  ],
+);
 Mutation$DeleteUser _parserFn$Mutation$DeleteUser(Map<String, dynamic> data) =>
     Mutation$DeleteUser.fromJson(data);
-typedef OnMutationCompleted$Mutation$DeleteUser = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Mutation$DeleteUser?,
-);
+typedef OnMutationCompleted$Mutation$DeleteUser =
+    FutureOr<void> Function(Map<String, dynamic>?, Mutation$DeleteUser?);
 
 class Options$Mutation$DeleteUser
     extends graphql.MutationOptions<Mutation$DeleteUser> {
@@ -3438,36 +3329,36 @@ class Options$Mutation$DeleteUser
     OnMutationCompleted$Mutation$DeleteUser? onCompleted,
     graphql.OnMutationUpdate<Mutation$DeleteUser>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null ? null : _parserFn$Mutation$DeleteUser(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationDeleteUser,
-          parserFn: _parserFn$Mutation$DeleteUser,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$DeleteUser(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationDeleteUser,
+         parserFn: _parserFn$Mutation$DeleteUser,
+       );
 
   final OnMutationCompleted$Mutation$DeleteUser? onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$DeleteUser
@@ -3486,29 +3377,30 @@ class WatchOptions$Mutation$DeleteUser
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationDeleteUser,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$DeleteUser,
-        );
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationDeleteUser,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$DeleteUser,
+       );
 }
 
 extension ClientExtension$Mutation$DeleteUser on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$DeleteUser>> mutate$DeleteUser(
-          Options$Mutation$DeleteUser options) async =>
-      await this.mutate(options);
+    Options$Mutation$DeleteUser options,
+  ) async => await this.mutate(options);
+
   graphql.ObservableQuery<Mutation$DeleteUser> watchMutation$DeleteUser(
-          WatchOptions$Mutation$DeleteUser options) =>
-      this.watchMutation(options);
+    WatchOptions$Mutation$DeleteUser options,
+  ) => this.watchMutation(options);
 }
 
 class Mutation$DeleteUser$users {
@@ -3522,7 +3414,8 @@ class Mutation$DeleteUser$users {
     final l$$__typename = json['__typename'];
     return Mutation$DeleteUser$users(
       deleteUser: Mutation$DeleteUser$users$deleteUser.fromJson(
-          (l$deleteUser as Map<String, dynamic>)),
+        (l$deleteUser as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -3544,10 +3437,7 @@ class Mutation$DeleteUser$users {
   int get hashCode {
     final l$deleteUser = deleteUser;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$deleteUser,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$deleteUser, l$$__typename]);
   }
 
   @override
@@ -3576,10 +3466,7 @@ class Mutation$DeleteUser$users {
 extension UtilityExtension$Mutation$DeleteUser$users
     on Mutation$DeleteUser$users {
   CopyWith$Mutation$DeleteUser$users<Mutation$DeleteUser$users> get copyWith =>
-      CopyWith$Mutation$DeleteUser$users(
-        this,
-        (i) => i,
-      );
+      CopyWith$Mutation$DeleteUser$users(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$DeleteUser$users<TRes> {
@@ -3600,10 +3487,7 @@ abstract class CopyWith$Mutation$DeleteUser$users<TRes> {
 
 class _CopyWithImpl$Mutation$DeleteUser$users<TRes>
     implements CopyWith$Mutation$DeleteUser$users<TRes> {
-  _CopyWithImpl$Mutation$DeleteUser$users(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$DeleteUser$users(this._instance, this._then);
 
   final Mutation$DeleteUser$users _instance;
 
@@ -3614,20 +3498,23 @@ class _CopyWithImpl$Mutation$DeleteUser$users<TRes>
   TRes call({
     Object? deleteUser = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$DeleteUser$users(
-        deleteUser: deleteUser == _undefined || deleteUser == null
-            ? _instance.deleteUser
-            : (deleteUser as Mutation$DeleteUser$users$deleteUser),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$DeleteUser$users(
+      deleteUser: deleteUser == _undefined || deleteUser == null
+          ? _instance.deleteUser
+          : (deleteUser as Mutation$DeleteUser$users$deleteUser),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Mutation$DeleteUser$users$deleteUser<TRes> get deleteUser {
     final local$deleteUser = _instance.deleteUser;
     return CopyWith$Mutation$DeleteUser$users$deleteUser(
-        local$deleteUser, (e) => call(deleteUser: e));
+      local$deleteUser,
+      (e) => call(deleteUser: e),
+    );
   }
 }
 
@@ -3640,8 +3527,7 @@ class _CopyWithStubImpl$Mutation$DeleteUser$users<TRes>
   call({
     Mutation$DeleteUser$users$deleteUser? deleteUser,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Mutation$DeleteUser$users$deleteUser<TRes> get deleteUser =>
       CopyWith$Mutation$DeleteUser$users$deleteUser.stub(_res);
@@ -3657,7 +3543,8 @@ class Mutation$DeleteUser$users$deleteUser
   });
 
   factory Mutation$DeleteUser$users$deleteUser.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$code = json['code'];
     final l$message = json['message'];
     final l$success = json['success'];
@@ -3697,12 +3584,7 @@ class Mutation$DeleteUser$users$deleteUser
     final l$message = message;
     final l$success = success;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$code,
-      l$message,
-      l$success,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$code, l$message, l$success, l$$__typename]);
   }
 
   @override
@@ -3741,11 +3623,9 @@ class Mutation$DeleteUser$users$deleteUser
 extension UtilityExtension$Mutation$DeleteUser$users$deleteUser
     on Mutation$DeleteUser$users$deleteUser {
   CopyWith$Mutation$DeleteUser$users$deleteUser<
-          Mutation$DeleteUser$users$deleteUser>
-      get copyWith => CopyWith$Mutation$DeleteUser$users$deleteUser(
-            this,
-            (i) => i,
-          );
+    Mutation$DeleteUser$users$deleteUser
+  >
+  get copyWith => CopyWith$Mutation$DeleteUser$users$deleteUser(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$DeleteUser$users$deleteUser<TRes> {
@@ -3757,12 +3637,7 @@ abstract class CopyWith$Mutation$DeleteUser$users$deleteUser<TRes> {
   factory CopyWith$Mutation$DeleteUser$users$deleteUser.stub(TRes res) =
       _CopyWithStubImpl$Mutation$DeleteUser$users$deleteUser;
 
-  TRes call({
-    int? code,
-    String? message,
-    bool? success,
-    String? $__typename,
-  });
+  TRes call({int? code, String? message, bool? success, String? $__typename});
 }
 
 class _CopyWithImpl$Mutation$DeleteUser$users$deleteUser<TRes>
@@ -3783,20 +3658,20 @@ class _CopyWithImpl$Mutation$DeleteUser$users$deleteUser<TRes>
     Object? message = _undefined,
     Object? success = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$DeleteUser$users$deleteUser(
-        code:
-            code == _undefined || code == null ? _instance.code : (code as int),
-        message: message == _undefined || message == null
-            ? _instance.message
-            : (message as String),
-        success: success == _undefined || success == null
-            ? _instance.success
-            : (success as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$DeleteUser$users$deleteUser(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 }
 
 class _CopyWithStubImpl$Mutation$DeleteUser$users$deleteUser<TRes>
@@ -3805,29 +3680,23 @@ class _CopyWithStubImpl$Mutation$DeleteUser$users$deleteUser<TRes>
 
   TRes _res;
 
-  call({
-    int? code,
-    String? message,
-    bool? success,
-    String? $__typename,
-  }) =>
+  call({int? code, String? message, bool? success, String? $__typename}) =>
       _res;
 }
 
 class Variables$Mutation$UpdateUser {
-  factory Variables$Mutation$UpdateUser(
-          {required Input$UserMutationInput user}) =>
-      Variables$Mutation$UpdateUser._({
-        r'user': user,
-      });
+  factory Variables$Mutation$UpdateUser({
+    required Input$UserMutationInput user,
+  }) => Variables$Mutation$UpdateUser._({r'user': user});
 
   Variables$Mutation$UpdateUser._(this._$data);
 
   factory Variables$Mutation$UpdateUser.fromJson(Map<String, dynamic> data) {
     final result$data = <String, dynamic>{};
     final l$user = data['user'];
-    result$data['user'] =
-        Input$UserMutationInput.fromJson((l$user as Map<String, dynamic>));
+    result$data['user'] = Input$UserMutationInput.fromJson(
+      (l$user as Map<String, dynamic>),
+    );
     return Variables$Mutation$UpdateUser._(result$data);
   }
 
@@ -3844,10 +3713,7 @@ class Variables$Mutation$UpdateUser {
   }
 
   CopyWith$Variables$Mutation$UpdateUser<Variables$Mutation$UpdateUser>
-      get copyWith => CopyWith$Variables$Mutation$UpdateUser(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Variables$Mutation$UpdateUser(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -3887,10 +3753,7 @@ abstract class CopyWith$Variables$Mutation$UpdateUser<TRes> {
 
 class _CopyWithImpl$Variables$Mutation$UpdateUser<TRes>
     implements CopyWith$Variables$Mutation$UpdateUser<TRes> {
-  _CopyWithImpl$Variables$Mutation$UpdateUser(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Variables$Mutation$UpdateUser(this._instance, this._then);
 
   final Variables$Mutation$UpdateUser _instance;
 
@@ -3898,12 +3761,13 @@ class _CopyWithImpl$Variables$Mutation$UpdateUser<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({Object? user = _undefined}) =>
-      _then(Variables$Mutation$UpdateUser._({
-        ..._instance._$data,
-        if (user != _undefined && user != null)
-          'user': (user as Input$UserMutationInput),
-      }));
+  TRes call({Object? user = _undefined}) => _then(
+    Variables$Mutation$UpdateUser._({
+      ..._instance._$data,
+      if (user != _undefined && user != null)
+        'user': (user as Input$UserMutationInput),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Variables$Mutation$UpdateUser<TRes>
@@ -3916,17 +3780,15 @@ class _CopyWithStubImpl$Variables$Mutation$UpdateUser<TRes>
 }
 
 class Mutation$UpdateUser {
-  Mutation$UpdateUser({
-    required this.users,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$UpdateUser({required this.users, this.$__typename = 'Mutation'});
 
   factory Mutation$UpdateUser.fromJson(Map<String, dynamic> json) {
     final l$users = json['users'];
     final l$$__typename = json['__typename'];
     return Mutation$UpdateUser(
-      users:
-          Mutation$UpdateUser$users.fromJson((l$users as Map<String, dynamic>)),
+      users: Mutation$UpdateUser$users.fromJson(
+        (l$users as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -3948,10 +3810,7 @@ class Mutation$UpdateUser {
   int get hashCode {
     final l$users = users;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$users,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$users, l$$__typename]);
   }
 
   @override
@@ -3978,10 +3837,7 @@ class Mutation$UpdateUser {
 
 extension UtilityExtension$Mutation$UpdateUser on Mutation$UpdateUser {
   CopyWith$Mutation$UpdateUser<Mutation$UpdateUser> get copyWith =>
-      CopyWith$Mutation$UpdateUser(
-        this,
-        (i) => i,
-      );
+      CopyWith$Mutation$UpdateUser(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$UpdateUser<TRes> {
@@ -3993,19 +3849,13 @@ abstract class CopyWith$Mutation$UpdateUser<TRes> {
   factory CopyWith$Mutation$UpdateUser.stub(TRes res) =
       _CopyWithStubImpl$Mutation$UpdateUser;
 
-  TRes call({
-    Mutation$UpdateUser$users? users,
-    String? $__typename,
-  });
+  TRes call({Mutation$UpdateUser$users? users, String? $__typename});
   CopyWith$Mutation$UpdateUser$users<TRes> get users;
 }
 
 class _CopyWithImpl$Mutation$UpdateUser<TRes>
     implements CopyWith$Mutation$UpdateUser<TRes> {
-  _CopyWithImpl$Mutation$UpdateUser(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$UpdateUser(this._instance, this._then);
 
   final Mutation$UpdateUser _instance;
 
@@ -4013,23 +3863,24 @@ class _CopyWithImpl$Mutation$UpdateUser<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? users = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$UpdateUser(
-        users: users == _undefined || users == null
-            ? _instance.users
-            : (users as Mutation$UpdateUser$users),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? users = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$UpdateUser(
+          users: users == _undefined || users == null
+              ? _instance.users
+              : (users as Mutation$UpdateUser$users),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$UpdateUser$users<TRes> get users {
     final local$users = _instance.users;
     return CopyWith$Mutation$UpdateUser$users(
-        local$users, (e) => call(users: e));
+      local$users,
+      (e) => call(users: e),
+    );
   }
 }
 
@@ -4039,81 +3890,94 @@ class _CopyWithStubImpl$Mutation$UpdateUser<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$UpdateUser$users? users,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Mutation$UpdateUser$users? users, String? $__typename}) => _res;
 
   CopyWith$Mutation$UpdateUser$users<TRes> get users =>
       CopyWith$Mutation$UpdateUser$users.stub(_res);
 }
 
-const documentNodeMutationUpdateUser = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'UpdateUser'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'user')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'UserMutationInput'),
-          isNonNull: true,
+const documentNodeMutationUpdateUser = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'UpdateUser'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'user')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'UserMutationInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      )
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'users'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'updateUser'),
+            name: NameNode(value: 'users'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'user'),
-                value: VariableNode(name: NameNode(value: 'user')),
-              )
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'basicMutationReturnFields'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: 'user'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: SelectionSetNode(selections: [
-                  FragmentSpreadNode(
-                    name: NameNode(value: 'userFields'),
-                    directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'updateUser'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'user'),
+                      value: VariableNode(name: NameNode(value: 'user')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'basicMutationReturnFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'user'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: SelectionSetNode(
+                          selections: [
+                            FragmentSpreadNode(
+                              name: NameNode(value: 'userFields'),
+                              directives: [],
+                            ),
+                            FieldNode(
+                              name: NameNode(value: '__typename'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                          ],
+                        ),
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
                   ),
-                  FieldNode(
-                    name: NameNode(value: '__typename'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
-                ]),
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -4122,26 +3986,17 @@ const documentNodeMutationUpdateUser = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitionbasicMutationReturnFields,
-  fragmentDefinitionuserFields,
-]);
+    ),
+    fragmentDefinitionbasicMutationReturnFields,
+    fragmentDefinitionuserFields,
+  ],
+);
 Mutation$UpdateUser _parserFn$Mutation$UpdateUser(Map<String, dynamic> data) =>
     Mutation$UpdateUser.fromJson(data);
-typedef OnMutationCompleted$Mutation$UpdateUser = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Mutation$UpdateUser?,
-);
+typedef OnMutationCompleted$Mutation$UpdateUser =
+    FutureOr<void> Function(Map<String, dynamic>?, Mutation$UpdateUser?);
 
 class Options$Mutation$UpdateUser
     extends graphql.MutationOptions<Mutation$UpdateUser> {
@@ -4157,36 +4012,36 @@ class Options$Mutation$UpdateUser
     OnMutationCompleted$Mutation$UpdateUser? onCompleted,
     graphql.OnMutationUpdate<Mutation$UpdateUser>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null ? null : _parserFn$Mutation$UpdateUser(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationUpdateUser,
-          parserFn: _parserFn$Mutation$UpdateUser,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$UpdateUser(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationUpdateUser,
+         parserFn: _parserFn$Mutation$UpdateUser,
+       );
 
   final OnMutationCompleted$Mutation$UpdateUser? onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$UpdateUser
@@ -4205,29 +4060,30 @@ class WatchOptions$Mutation$UpdateUser
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationUpdateUser,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$UpdateUser,
-        );
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationUpdateUser,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$UpdateUser,
+       );
 }
 
 extension ClientExtension$Mutation$UpdateUser on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$UpdateUser>> mutate$UpdateUser(
-          Options$Mutation$UpdateUser options) async =>
-      await this.mutate(options);
+    Options$Mutation$UpdateUser options,
+  ) async => await this.mutate(options);
+
   graphql.ObservableQuery<Mutation$UpdateUser> watchMutation$UpdateUser(
-          WatchOptions$Mutation$UpdateUser options) =>
-      this.watchMutation(options);
+    WatchOptions$Mutation$UpdateUser options,
+  ) => this.watchMutation(options);
 }
 
 class Mutation$UpdateUser$users {
@@ -4241,7 +4097,8 @@ class Mutation$UpdateUser$users {
     final l$$__typename = json['__typename'];
     return Mutation$UpdateUser$users(
       updateUser: Mutation$UpdateUser$users$updateUser.fromJson(
-          (l$updateUser as Map<String, dynamic>)),
+        (l$updateUser as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -4263,10 +4120,7 @@ class Mutation$UpdateUser$users {
   int get hashCode {
     final l$updateUser = updateUser;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$updateUser,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$updateUser, l$$__typename]);
   }
 
   @override
@@ -4295,10 +4149,7 @@ class Mutation$UpdateUser$users {
 extension UtilityExtension$Mutation$UpdateUser$users
     on Mutation$UpdateUser$users {
   CopyWith$Mutation$UpdateUser$users<Mutation$UpdateUser$users> get copyWith =>
-      CopyWith$Mutation$UpdateUser$users(
-        this,
-        (i) => i,
-      );
+      CopyWith$Mutation$UpdateUser$users(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$UpdateUser$users<TRes> {
@@ -4319,10 +4170,7 @@ abstract class CopyWith$Mutation$UpdateUser$users<TRes> {
 
 class _CopyWithImpl$Mutation$UpdateUser$users<TRes>
     implements CopyWith$Mutation$UpdateUser$users<TRes> {
-  _CopyWithImpl$Mutation$UpdateUser$users(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$UpdateUser$users(this._instance, this._then);
 
   final Mutation$UpdateUser$users _instance;
 
@@ -4333,20 +4181,23 @@ class _CopyWithImpl$Mutation$UpdateUser$users<TRes>
   TRes call({
     Object? updateUser = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$UpdateUser$users(
-        updateUser: updateUser == _undefined || updateUser == null
-            ? _instance.updateUser
-            : (updateUser as Mutation$UpdateUser$users$updateUser),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$UpdateUser$users(
+      updateUser: updateUser == _undefined || updateUser == null
+          ? _instance.updateUser
+          : (updateUser as Mutation$UpdateUser$users$updateUser),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Mutation$UpdateUser$users$updateUser<TRes> get updateUser {
     final local$updateUser = _instance.updateUser;
     return CopyWith$Mutation$UpdateUser$users$updateUser(
-        local$updateUser, (e) => call(updateUser: e));
+      local$updateUser,
+      (e) => call(updateUser: e),
+    );
   }
 }
 
@@ -4359,8 +4210,7 @@ class _CopyWithStubImpl$Mutation$UpdateUser$users<TRes>
   call({
     Mutation$UpdateUser$users$updateUser? updateUser,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Mutation$UpdateUser$users$updateUser<TRes> get updateUser =>
       CopyWith$Mutation$UpdateUser$users$updateUser.stub(_res);
@@ -4377,7 +4227,8 @@ class Mutation$UpdateUser$users$updateUser
   });
 
   factory Mutation$UpdateUser$users$updateUser.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$code = json['code'];
     final l$message = json['message'];
     final l$success = json['success'];
@@ -4476,11 +4327,9 @@ class Mutation$UpdateUser$users$updateUser
 extension UtilityExtension$Mutation$UpdateUser$users$updateUser
     on Mutation$UpdateUser$users$updateUser {
   CopyWith$Mutation$UpdateUser$users$updateUser<
-          Mutation$UpdateUser$users$updateUser>
-      get copyWith => CopyWith$Mutation$UpdateUser$users$updateUser(
-            this,
-            (i) => i,
-          );
+    Mutation$UpdateUser$users$updateUser
+  >
+  get copyWith => CopyWith$Mutation$UpdateUser$users$updateUser(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$UpdateUser$users$updateUser<TRes> {
@@ -4521,23 +4370,23 @@ class _CopyWithImpl$Mutation$UpdateUser$users$updateUser<TRes>
     Object? success = _undefined,
     Object? $__typename = _undefined,
     Object? user = _undefined,
-  }) =>
-      _then(Mutation$UpdateUser$users$updateUser(
-        code:
-            code == _undefined || code == null ? _instance.code : (code as int),
-        message: message == _undefined || message == null
-            ? _instance.message
-            : (message as String),
-        success: success == _undefined || success == null
-            ? _instance.success
-            : (success as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-        user: user == _undefined
-            ? _instance.user
-            : (user as Fragment$userFields?),
-      ));
+  }) => _then(
+    Mutation$UpdateUser$users$updateUser(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      user: user == _undefined
+          ? _instance.user
+          : (user as Fragment$userFields?),
+    ),
+  );
 
   CopyWith$Fragment$userFields<TRes> get user {
     final local$user = _instance.user;
@@ -4559,27 +4408,25 @@ class _CopyWithStubImpl$Mutation$UpdateUser$users$updateUser<TRes>
     bool? success,
     String? $__typename,
     Fragment$userFields? user,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Fragment$userFields<TRes> get user =>
       CopyWith$Fragment$userFields.stub(_res);
 }
 
 class Variables$Mutation$AddSshKey {
-  factory Variables$Mutation$AddSshKey(
-          {required Input$SshMutationInput sshInput}) =>
-      Variables$Mutation$AddSshKey._({
-        r'sshInput': sshInput,
-      });
+  factory Variables$Mutation$AddSshKey({
+    required Input$SshMutationInput sshInput,
+  }) => Variables$Mutation$AddSshKey._({r'sshInput': sshInput});
 
   Variables$Mutation$AddSshKey._(this._$data);
 
   factory Variables$Mutation$AddSshKey.fromJson(Map<String, dynamic> data) {
     final result$data = <String, dynamic>{};
     final l$sshInput = data['sshInput'];
-    result$data['sshInput'] =
-        Input$SshMutationInput.fromJson((l$sshInput as Map<String, dynamic>));
+    result$data['sshInput'] = Input$SshMutationInput.fromJson(
+      (l$sshInput as Map<String, dynamic>),
+    );
     return Variables$Mutation$AddSshKey._(result$data);
   }
 
@@ -4596,10 +4443,7 @@ class Variables$Mutation$AddSshKey {
   }
 
   CopyWith$Variables$Mutation$AddSshKey<Variables$Mutation$AddSshKey>
-      get copyWith => CopyWith$Variables$Mutation$AddSshKey(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Variables$Mutation$AddSshKey(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -4639,10 +4483,7 @@ abstract class CopyWith$Variables$Mutation$AddSshKey<TRes> {
 
 class _CopyWithImpl$Variables$Mutation$AddSshKey<TRes>
     implements CopyWith$Variables$Mutation$AddSshKey<TRes> {
-  _CopyWithImpl$Variables$Mutation$AddSshKey(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Variables$Mutation$AddSshKey(this._instance, this._then);
 
   final Variables$Mutation$AddSshKey _instance;
 
@@ -4650,12 +4491,13 @@ class _CopyWithImpl$Variables$Mutation$AddSshKey<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({Object? sshInput = _undefined}) =>
-      _then(Variables$Mutation$AddSshKey._({
-        ..._instance._$data,
-        if (sshInput != _undefined && sshInput != null)
-          'sshInput': (sshInput as Input$SshMutationInput),
-      }));
+  TRes call({Object? sshInput = _undefined}) => _then(
+    Variables$Mutation$AddSshKey._({
+      ..._instance._$data,
+      if (sshInput != _undefined && sshInput != null)
+        'sshInput': (sshInput as Input$SshMutationInput),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Variables$Mutation$AddSshKey<TRes>
@@ -4668,17 +4510,15 @@ class _CopyWithStubImpl$Variables$Mutation$AddSshKey<TRes>
 }
 
 class Mutation$AddSshKey {
-  Mutation$AddSshKey({
-    required this.users,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$AddSshKey({required this.users, this.$__typename = 'Mutation'});
 
   factory Mutation$AddSshKey.fromJson(Map<String, dynamic> json) {
     final l$users = json['users'];
     final l$$__typename = json['__typename'];
     return Mutation$AddSshKey(
-      users:
-          Mutation$AddSshKey$users.fromJson((l$users as Map<String, dynamic>)),
+      users: Mutation$AddSshKey$users.fromJson(
+        (l$users as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -4700,10 +4540,7 @@ class Mutation$AddSshKey {
   int get hashCode {
     final l$users = users;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$users,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$users, l$$__typename]);
   }
 
   @override
@@ -4730,10 +4567,7 @@ class Mutation$AddSshKey {
 
 extension UtilityExtension$Mutation$AddSshKey on Mutation$AddSshKey {
   CopyWith$Mutation$AddSshKey<Mutation$AddSshKey> get copyWith =>
-      CopyWith$Mutation$AddSshKey(
-        this,
-        (i) => i,
-      );
+      CopyWith$Mutation$AddSshKey(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$AddSshKey<TRes> {
@@ -4745,19 +4579,13 @@ abstract class CopyWith$Mutation$AddSshKey<TRes> {
   factory CopyWith$Mutation$AddSshKey.stub(TRes res) =
       _CopyWithStubImpl$Mutation$AddSshKey;
 
-  TRes call({
-    Mutation$AddSshKey$users? users,
-    String? $__typename,
-  });
+  TRes call({Mutation$AddSshKey$users? users, String? $__typename});
   CopyWith$Mutation$AddSshKey$users<TRes> get users;
 }
 
 class _CopyWithImpl$Mutation$AddSshKey<TRes>
     implements CopyWith$Mutation$AddSshKey<TRes> {
-  _CopyWithImpl$Mutation$AddSshKey(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$AddSshKey(this._instance, this._then);
 
   final Mutation$AddSshKey _instance;
 
@@ -4765,23 +4593,24 @@ class _CopyWithImpl$Mutation$AddSshKey<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? users = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$AddSshKey(
-        users: users == _undefined || users == null
-            ? _instance.users
-            : (users as Mutation$AddSshKey$users),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? users = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$AddSshKey(
+          users: users == _undefined || users == null
+              ? _instance.users
+              : (users as Mutation$AddSshKey$users),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$AddSshKey$users<TRes> get users {
     final local$users = _instance.users;
     return CopyWith$Mutation$AddSshKey$users(
-        local$users, (e) => call(users: e));
+      local$users,
+      (e) => call(users: e),
+    );
   }
 }
 
@@ -4791,81 +4620,94 @@ class _CopyWithStubImpl$Mutation$AddSshKey<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$AddSshKey$users? users,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Mutation$AddSshKey$users? users, String? $__typename}) => _res;
 
   CopyWith$Mutation$AddSshKey$users<TRes> get users =>
       CopyWith$Mutation$AddSshKey$users.stub(_res);
 }
 
-const documentNodeMutationAddSshKey = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'AddSshKey'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'sshInput')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'SshMutationInput'),
-          isNonNull: true,
+const documentNodeMutationAddSshKey = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'AddSshKey'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'sshInput')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'SshMutationInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      )
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'users'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'addSshKey'),
+            name: NameNode(value: 'users'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'sshInput'),
-                value: VariableNode(name: NameNode(value: 'sshInput')),
-              )
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'basicMutationReturnFields'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: 'user'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: SelectionSetNode(selections: [
-                  FragmentSpreadNode(
-                    name: NameNode(value: 'userFields'),
-                    directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'addSshKey'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'sshInput'),
+                      value: VariableNode(name: NameNode(value: 'sshInput')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'basicMutationReturnFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'user'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: SelectionSetNode(
+                          selections: [
+                            FragmentSpreadNode(
+                              name: NameNode(value: 'userFields'),
+                              directives: [],
+                            ),
+                            FieldNode(
+                              name: NameNode(value: '__typename'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                          ],
+                        ),
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
                   ),
-                  FieldNode(
-                    name: NameNode(value: '__typename'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
-                ]),
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -4874,26 +4716,17 @@ const documentNodeMutationAddSshKey = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitionbasicMutationReturnFields,
-  fragmentDefinitionuserFields,
-]);
+    ),
+    fragmentDefinitionbasicMutationReturnFields,
+    fragmentDefinitionuserFields,
+  ],
+);
 Mutation$AddSshKey _parserFn$Mutation$AddSshKey(Map<String, dynamic> data) =>
     Mutation$AddSshKey.fromJson(data);
-typedef OnMutationCompleted$Mutation$AddSshKey = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Mutation$AddSshKey?,
-);
+typedef OnMutationCompleted$Mutation$AddSshKey =
+    FutureOr<void> Function(Map<String, dynamic>?, Mutation$AddSshKey?);
 
 class Options$Mutation$AddSshKey
     extends graphql.MutationOptions<Mutation$AddSshKey> {
@@ -4909,36 +4742,36 @@ class Options$Mutation$AddSshKey
     OnMutationCompleted$Mutation$AddSshKey? onCompleted,
     graphql.OnMutationUpdate<Mutation$AddSshKey>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null ? null : _parserFn$Mutation$AddSshKey(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationAddSshKey,
-          parserFn: _parserFn$Mutation$AddSshKey,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$AddSshKey(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationAddSshKey,
+         parserFn: _parserFn$Mutation$AddSshKey,
+       );
 
   final OnMutationCompleted$Mutation$AddSshKey? onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$AddSshKey
@@ -4957,29 +4790,30 @@ class WatchOptions$Mutation$AddSshKey
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationAddSshKey,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$AddSshKey,
-        );
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationAddSshKey,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$AddSshKey,
+       );
 }
 
 extension ClientExtension$Mutation$AddSshKey on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$AddSshKey>> mutate$AddSshKey(
-          Options$Mutation$AddSshKey options) async =>
-      await this.mutate(options);
+    Options$Mutation$AddSshKey options,
+  ) async => await this.mutate(options);
+
   graphql.ObservableQuery<Mutation$AddSshKey> watchMutation$AddSshKey(
-          WatchOptions$Mutation$AddSshKey options) =>
-      this.watchMutation(options);
+    WatchOptions$Mutation$AddSshKey options,
+  ) => this.watchMutation(options);
 }
 
 class Mutation$AddSshKey$users {
@@ -4993,7 +4827,8 @@ class Mutation$AddSshKey$users {
     final l$$__typename = json['__typename'];
     return Mutation$AddSshKey$users(
       addSshKey: Mutation$AddSshKey$users$addSshKey.fromJson(
-          (l$addSshKey as Map<String, dynamic>)),
+        (l$addSshKey as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -5015,10 +4850,7 @@ class Mutation$AddSshKey$users {
   int get hashCode {
     final l$addSshKey = addSshKey;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$addSshKey,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$addSshKey, l$$__typename]);
   }
 
   @override
@@ -5047,10 +4879,7 @@ class Mutation$AddSshKey$users {
 extension UtilityExtension$Mutation$AddSshKey$users
     on Mutation$AddSshKey$users {
   CopyWith$Mutation$AddSshKey$users<Mutation$AddSshKey$users> get copyWith =>
-      CopyWith$Mutation$AddSshKey$users(
-        this,
-        (i) => i,
-      );
+      CopyWith$Mutation$AddSshKey$users(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$AddSshKey$users<TRes> {
@@ -5071,10 +4900,7 @@ abstract class CopyWith$Mutation$AddSshKey$users<TRes> {
 
 class _CopyWithImpl$Mutation$AddSshKey$users<TRes>
     implements CopyWith$Mutation$AddSshKey$users<TRes> {
-  _CopyWithImpl$Mutation$AddSshKey$users(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$AddSshKey$users(this._instance, this._then);
 
   final Mutation$AddSshKey$users _instance;
 
@@ -5085,20 +4911,23 @@ class _CopyWithImpl$Mutation$AddSshKey$users<TRes>
   TRes call({
     Object? addSshKey = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$AddSshKey$users(
-        addSshKey: addSshKey == _undefined || addSshKey == null
-            ? _instance.addSshKey
-            : (addSshKey as Mutation$AddSshKey$users$addSshKey),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$AddSshKey$users(
+      addSshKey: addSshKey == _undefined || addSshKey == null
+          ? _instance.addSshKey
+          : (addSshKey as Mutation$AddSshKey$users$addSshKey),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Mutation$AddSshKey$users$addSshKey<TRes> get addSshKey {
     final local$addSshKey = _instance.addSshKey;
     return CopyWith$Mutation$AddSshKey$users$addSshKey(
-        local$addSshKey, (e) => call(addSshKey: e));
+      local$addSshKey,
+      (e) => call(addSshKey: e),
+    );
   }
 }
 
@@ -5108,10 +4937,7 @@ class _CopyWithStubImpl$Mutation$AddSshKey$users<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$AddSshKey$users$addSshKey? addSshKey,
-    String? $__typename,
-  }) =>
+  call({Mutation$AddSshKey$users$addSshKey? addSshKey, String? $__typename}) =>
       _res;
 
   CopyWith$Mutation$AddSshKey$users$addSshKey<TRes> get addSshKey =>
@@ -5129,7 +4955,8 @@ class Mutation$AddSshKey$users$addSshKey
   });
 
   factory Mutation$AddSshKey$users$addSshKey.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$code = json['code'];
     final l$message = json['message'];
     final l$success = json['success'];
@@ -5228,11 +5055,9 @@ class Mutation$AddSshKey$users$addSshKey
 extension UtilityExtension$Mutation$AddSshKey$users$addSshKey
     on Mutation$AddSshKey$users$addSshKey {
   CopyWith$Mutation$AddSshKey$users$addSshKey<
-          Mutation$AddSshKey$users$addSshKey>
-      get copyWith => CopyWith$Mutation$AddSshKey$users$addSshKey(
-            this,
-            (i) => i,
-          );
+    Mutation$AddSshKey$users$addSshKey
+  >
+  get copyWith => CopyWith$Mutation$AddSshKey$users$addSshKey(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$AddSshKey$users$addSshKey<TRes> {
@@ -5256,10 +5081,7 @@ abstract class CopyWith$Mutation$AddSshKey$users$addSshKey<TRes> {
 
 class _CopyWithImpl$Mutation$AddSshKey$users$addSshKey<TRes>
     implements CopyWith$Mutation$AddSshKey$users$addSshKey<TRes> {
-  _CopyWithImpl$Mutation$AddSshKey$users$addSshKey(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$AddSshKey$users$addSshKey(this._instance, this._then);
 
   final Mutation$AddSshKey$users$addSshKey _instance;
 
@@ -5273,23 +5095,23 @@ class _CopyWithImpl$Mutation$AddSshKey$users$addSshKey<TRes>
     Object? success = _undefined,
     Object? $__typename = _undefined,
     Object? user = _undefined,
-  }) =>
-      _then(Mutation$AddSshKey$users$addSshKey(
-        code:
-            code == _undefined || code == null ? _instance.code : (code as int),
-        message: message == _undefined || message == null
-            ? _instance.message
-            : (message as String),
-        success: success == _undefined || success == null
-            ? _instance.success
-            : (success as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-        user: user == _undefined
-            ? _instance.user
-            : (user as Fragment$userFields?),
-      ));
+  }) => _then(
+    Mutation$AddSshKey$users$addSshKey(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      user: user == _undefined
+          ? _instance.user
+          : (user as Fragment$userFields?),
+    ),
+  );
 
   CopyWith$Fragment$userFields<TRes> get user {
     final local$user = _instance.user;
@@ -5311,27 +5133,25 @@ class _CopyWithStubImpl$Mutation$AddSshKey$users$addSshKey<TRes>
     bool? success,
     String? $__typename,
     Fragment$userFields? user,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Fragment$userFields<TRes> get user =>
       CopyWith$Fragment$userFields.stub(_res);
 }
 
 class Variables$Mutation$RemoveSshKey {
-  factory Variables$Mutation$RemoveSshKey(
-          {required Input$SshMutationInput sshInput}) =>
-      Variables$Mutation$RemoveSshKey._({
-        r'sshInput': sshInput,
-      });
+  factory Variables$Mutation$RemoveSshKey({
+    required Input$SshMutationInput sshInput,
+  }) => Variables$Mutation$RemoveSshKey._({r'sshInput': sshInput});
 
   Variables$Mutation$RemoveSshKey._(this._$data);
 
   factory Variables$Mutation$RemoveSshKey.fromJson(Map<String, dynamic> data) {
     final result$data = <String, dynamic>{};
     final l$sshInput = data['sshInput'];
-    result$data['sshInput'] =
-        Input$SshMutationInput.fromJson((l$sshInput as Map<String, dynamic>));
+    result$data['sshInput'] = Input$SshMutationInput.fromJson(
+      (l$sshInput as Map<String, dynamic>),
+    );
     return Variables$Mutation$RemoveSshKey._(result$data);
   }
 
@@ -5348,10 +5168,7 @@ class Variables$Mutation$RemoveSshKey {
   }
 
   CopyWith$Variables$Mutation$RemoveSshKey<Variables$Mutation$RemoveSshKey>
-      get copyWith => CopyWith$Variables$Mutation$RemoveSshKey(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Variables$Mutation$RemoveSshKey(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -5391,10 +5208,7 @@ abstract class CopyWith$Variables$Mutation$RemoveSshKey<TRes> {
 
 class _CopyWithImpl$Variables$Mutation$RemoveSshKey<TRes>
     implements CopyWith$Variables$Mutation$RemoveSshKey<TRes> {
-  _CopyWithImpl$Variables$Mutation$RemoveSshKey(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Variables$Mutation$RemoveSshKey(this._instance, this._then);
 
   final Variables$Mutation$RemoveSshKey _instance;
 
@@ -5402,12 +5216,13 @@ class _CopyWithImpl$Variables$Mutation$RemoveSshKey<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({Object? sshInput = _undefined}) =>
-      _then(Variables$Mutation$RemoveSshKey._({
-        ..._instance._$data,
-        if (sshInput != _undefined && sshInput != null)
-          'sshInput': (sshInput as Input$SshMutationInput),
-      }));
+  TRes call({Object? sshInput = _undefined}) => _then(
+    Variables$Mutation$RemoveSshKey._({
+      ..._instance._$data,
+      if (sshInput != _undefined && sshInput != null)
+        'sshInput': (sshInput as Input$SshMutationInput),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Variables$Mutation$RemoveSshKey<TRes>
@@ -5420,17 +5235,15 @@ class _CopyWithStubImpl$Variables$Mutation$RemoveSshKey<TRes>
 }
 
 class Mutation$RemoveSshKey {
-  Mutation$RemoveSshKey({
-    required this.users,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$RemoveSshKey({required this.users, this.$__typename = 'Mutation'});
 
   factory Mutation$RemoveSshKey.fromJson(Map<String, dynamic> json) {
     final l$users = json['users'];
     final l$$__typename = json['__typename'];
     return Mutation$RemoveSshKey(
       users: Mutation$RemoveSshKey$users.fromJson(
-          (l$users as Map<String, dynamic>)),
+        (l$users as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -5452,10 +5265,7 @@ class Mutation$RemoveSshKey {
   int get hashCode {
     final l$users = users;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$users,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$users, l$$__typename]);
   }
 
   @override
@@ -5482,10 +5292,7 @@ class Mutation$RemoveSshKey {
 
 extension UtilityExtension$Mutation$RemoveSshKey on Mutation$RemoveSshKey {
   CopyWith$Mutation$RemoveSshKey<Mutation$RemoveSshKey> get copyWith =>
-      CopyWith$Mutation$RemoveSshKey(
-        this,
-        (i) => i,
-      );
+      CopyWith$Mutation$RemoveSshKey(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$RemoveSshKey<TRes> {
@@ -5497,19 +5304,13 @@ abstract class CopyWith$Mutation$RemoveSshKey<TRes> {
   factory CopyWith$Mutation$RemoveSshKey.stub(TRes res) =
       _CopyWithStubImpl$Mutation$RemoveSshKey;
 
-  TRes call({
-    Mutation$RemoveSshKey$users? users,
-    String? $__typename,
-  });
+  TRes call({Mutation$RemoveSshKey$users? users, String? $__typename});
   CopyWith$Mutation$RemoveSshKey$users<TRes> get users;
 }
 
 class _CopyWithImpl$Mutation$RemoveSshKey<TRes>
     implements CopyWith$Mutation$RemoveSshKey<TRes> {
-  _CopyWithImpl$Mutation$RemoveSshKey(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$RemoveSshKey(this._instance, this._then);
 
   final Mutation$RemoveSshKey _instance;
 
@@ -5517,23 +5318,24 @@ class _CopyWithImpl$Mutation$RemoveSshKey<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? users = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$RemoveSshKey(
-        users: users == _undefined || users == null
-            ? _instance.users
-            : (users as Mutation$RemoveSshKey$users),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? users = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$RemoveSshKey(
+          users: users == _undefined || users == null
+              ? _instance.users
+              : (users as Mutation$RemoveSshKey$users),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$RemoveSshKey$users<TRes> get users {
     final local$users = _instance.users;
     return CopyWith$Mutation$RemoveSshKey$users(
-        local$users, (e) => call(users: e));
+      local$users,
+      (e) => call(users: e),
+    );
   }
 }
 
@@ -5543,81 +5345,94 @@ class _CopyWithStubImpl$Mutation$RemoveSshKey<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$RemoveSshKey$users? users,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Mutation$RemoveSshKey$users? users, String? $__typename}) => _res;
 
   CopyWith$Mutation$RemoveSshKey$users<TRes> get users =>
       CopyWith$Mutation$RemoveSshKey$users.stub(_res);
 }
 
-const documentNodeMutationRemoveSshKey = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'RemoveSshKey'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'sshInput')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'SshMutationInput'),
-          isNonNull: true,
+const documentNodeMutationRemoveSshKey = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'RemoveSshKey'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'sshInput')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'SshMutationInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      )
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'users'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'removeSshKey'),
+            name: NameNode(value: 'users'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'sshInput'),
-                value: VariableNode(name: NameNode(value: 'sshInput')),
-              )
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'basicMutationReturnFields'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: 'user'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: SelectionSetNode(selections: [
-                  FragmentSpreadNode(
-                    name: NameNode(value: 'userFields'),
-                    directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'removeSshKey'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'sshInput'),
+                      value: VariableNode(name: NameNode(value: 'sshInput')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'basicMutationReturnFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'user'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: SelectionSetNode(
+                          selections: [
+                            FragmentSpreadNode(
+                              name: NameNode(value: 'userFields'),
+                              directives: [],
+                            ),
+                            FieldNode(
+                              name: NameNode(value: '__typename'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                          ],
+                        ),
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
                   ),
-                  FieldNode(
-                    name: NameNode(value: '__typename'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
-                ]),
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -5626,27 +5441,18 @@ const documentNodeMutationRemoveSshKey = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitionbasicMutationReturnFields,
-  fragmentDefinitionuserFields,
-]);
-Mutation$RemoveSshKey _parserFn$Mutation$RemoveSshKey(
-        Map<String, dynamic> data) =>
-    Mutation$RemoveSshKey.fromJson(data);
-typedef OnMutationCompleted$Mutation$RemoveSshKey = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Mutation$RemoveSshKey?,
+    ),
+    fragmentDefinitionbasicMutationReturnFields,
+    fragmentDefinitionuserFields,
+  ],
 );
+Mutation$RemoveSshKey _parserFn$Mutation$RemoveSshKey(
+  Map<String, dynamic> data,
+) => Mutation$RemoveSshKey.fromJson(data);
+typedef OnMutationCompleted$Mutation$RemoveSshKey =
+    FutureOr<void> Function(Map<String, dynamic>?, Mutation$RemoveSshKey?);
 
 class Options$Mutation$RemoveSshKey
     extends graphql.MutationOptions<Mutation$RemoveSshKey> {
@@ -5662,36 +5468,36 @@ class Options$Mutation$RemoveSshKey
     OnMutationCompleted$Mutation$RemoveSshKey? onCompleted,
     graphql.OnMutationUpdate<Mutation$RemoveSshKey>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null ? null : _parserFn$Mutation$RemoveSshKey(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationRemoveSshKey,
-          parserFn: _parserFn$Mutation$RemoveSshKey,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$RemoveSshKey(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationRemoveSshKey,
+         parserFn: _parserFn$Mutation$RemoveSshKey,
+       );
 
   final OnMutationCompleted$Mutation$RemoveSshKey? onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$RemoveSshKey
@@ -5710,29 +5516,30 @@ class WatchOptions$Mutation$RemoveSshKey
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationRemoveSshKey,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$RemoveSshKey,
-        );
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationRemoveSshKey,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$RemoveSshKey,
+       );
 }
 
 extension ClientExtension$Mutation$RemoveSshKey on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$RemoveSshKey>> mutate$RemoveSshKey(
-          Options$Mutation$RemoveSshKey options) async =>
-      await this.mutate(options);
+    Options$Mutation$RemoveSshKey options,
+  ) async => await this.mutate(options);
+
   graphql.ObservableQuery<Mutation$RemoveSshKey> watchMutation$RemoveSshKey(
-          WatchOptions$Mutation$RemoveSshKey options) =>
-      this.watchMutation(options);
+    WatchOptions$Mutation$RemoveSshKey options,
+  ) => this.watchMutation(options);
 }
 
 class Mutation$RemoveSshKey$users {
@@ -5746,7 +5553,8 @@ class Mutation$RemoveSshKey$users {
     final l$$__typename = json['__typename'];
     return Mutation$RemoveSshKey$users(
       removeSshKey: Mutation$RemoveSshKey$users$removeSshKey.fromJson(
-          (l$removeSshKey as Map<String, dynamic>)),
+        (l$removeSshKey as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -5768,10 +5576,7 @@ class Mutation$RemoveSshKey$users {
   int get hashCode {
     final l$removeSshKey = removeSshKey;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$removeSshKey,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$removeSshKey, l$$__typename]);
   }
 
   @override
@@ -5800,10 +5605,7 @@ class Mutation$RemoveSshKey$users {
 extension UtilityExtension$Mutation$RemoveSshKey$users
     on Mutation$RemoveSshKey$users {
   CopyWith$Mutation$RemoveSshKey$users<Mutation$RemoveSshKey$users>
-      get copyWith => CopyWith$Mutation$RemoveSshKey$users(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Mutation$RemoveSshKey$users(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$RemoveSshKey$users<TRes> {
@@ -5824,10 +5626,7 @@ abstract class CopyWith$Mutation$RemoveSshKey$users<TRes> {
 
 class _CopyWithImpl$Mutation$RemoveSshKey$users<TRes>
     implements CopyWith$Mutation$RemoveSshKey$users<TRes> {
-  _CopyWithImpl$Mutation$RemoveSshKey$users(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$RemoveSshKey$users(this._instance, this._then);
 
   final Mutation$RemoveSshKey$users _instance;
 
@@ -5838,20 +5637,23 @@ class _CopyWithImpl$Mutation$RemoveSshKey$users<TRes>
   TRes call({
     Object? removeSshKey = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$RemoveSshKey$users(
-        removeSshKey: removeSshKey == _undefined || removeSshKey == null
-            ? _instance.removeSshKey
-            : (removeSshKey as Mutation$RemoveSshKey$users$removeSshKey),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$RemoveSshKey$users(
+      removeSshKey: removeSshKey == _undefined || removeSshKey == null
+          ? _instance.removeSshKey
+          : (removeSshKey as Mutation$RemoveSshKey$users$removeSshKey),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Mutation$RemoveSshKey$users$removeSshKey<TRes> get removeSshKey {
     final local$removeSshKey = _instance.removeSshKey;
     return CopyWith$Mutation$RemoveSshKey$users$removeSshKey(
-        local$removeSshKey, (e) => call(removeSshKey: e));
+      local$removeSshKey,
+      (e) => call(removeSshKey: e),
+    );
   }
 }
 
@@ -5864,8 +5666,7 @@ class _CopyWithStubImpl$Mutation$RemoveSshKey$users<TRes>
   call({
     Mutation$RemoveSshKey$users$removeSshKey? removeSshKey,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Mutation$RemoveSshKey$users$removeSshKey<TRes> get removeSshKey =>
       CopyWith$Mutation$RemoveSshKey$users$removeSshKey.stub(_res);
@@ -5882,7 +5683,8 @@ class Mutation$RemoveSshKey$users$removeSshKey
   });
 
   factory Mutation$RemoveSshKey$users$removeSshKey.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$code = json['code'];
     final l$message = json['message'];
     final l$success = json['success'];
@@ -5981,11 +5783,10 @@ class Mutation$RemoveSshKey$users$removeSshKey
 extension UtilityExtension$Mutation$RemoveSshKey$users$removeSshKey
     on Mutation$RemoveSshKey$users$removeSshKey {
   CopyWith$Mutation$RemoveSshKey$users$removeSshKey<
-          Mutation$RemoveSshKey$users$removeSshKey>
-      get copyWith => CopyWith$Mutation$RemoveSshKey$users$removeSshKey(
-            this,
-            (i) => i,
-          );
+    Mutation$RemoveSshKey$users$removeSshKey
+  >
+  get copyWith =>
+      CopyWith$Mutation$RemoveSshKey$users$removeSshKey(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$RemoveSshKey$users$removeSshKey<TRes> {
@@ -6026,23 +5827,23 @@ class _CopyWithImpl$Mutation$RemoveSshKey$users$removeSshKey<TRes>
     Object? success = _undefined,
     Object? $__typename = _undefined,
     Object? user = _undefined,
-  }) =>
-      _then(Mutation$RemoveSshKey$users$removeSshKey(
-        code:
-            code == _undefined || code == null ? _instance.code : (code as int),
-        message: message == _undefined || message == null
-            ? _instance.message
-            : (message as String),
-        success: success == _undefined || success == null
-            ? _instance.success
-            : (success as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-        user: user == _undefined
-            ? _instance.user
-            : (user as Fragment$userFields?),
-      ));
+  }) => _then(
+    Mutation$RemoveSshKey$users$removeSshKey(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      user: user == _undefined
+          ? _instance.user
+          : (user as Fragment$userFields?),
+    ),
+  );
 
   CopyWith$Fragment$userFields<TRes> get user {
     final local$user = _instance.user;
@@ -6064,24 +5865,22 @@ class _CopyWithStubImpl$Mutation$RemoveSshKey$users$removeSshKey<TRes>
     bool? success,
     String? $__typename,
     Fragment$userFields? user,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Fragment$userFields<TRes> get user =>
       CopyWith$Fragment$userFields.stub(_res);
 }
 
 class Variables$Mutation$GeneratePasswordResetLink {
-  factory Variables$Mutation$GeneratePasswordResetLink(
-          {required String username}) =>
-      Variables$Mutation$GeneratePasswordResetLink._({
-        r'username': username,
-      });
+  factory Variables$Mutation$GeneratePasswordResetLink({
+    required String username,
+  }) => Variables$Mutation$GeneratePasswordResetLink._({r'username': username});
 
   Variables$Mutation$GeneratePasswordResetLink._(this._$data);
 
   factory Variables$Mutation$GeneratePasswordResetLink.fromJson(
-      Map<String, dynamic> data) {
+    Map<String, dynamic> data,
+  ) {
     final result$data = <String, dynamic>{};
     final l$username = data['username'];
     result$data['username'] = (l$username as String);
@@ -6100,11 +5899,10 @@ class Variables$Mutation$GeneratePasswordResetLink {
   }
 
   CopyWith$Variables$Mutation$GeneratePasswordResetLink<
-          Variables$Mutation$GeneratePasswordResetLink>
-      get copyWith => CopyWith$Variables$Mutation$GeneratePasswordResetLink(
-            this,
-            (i) => i,
-          );
+    Variables$Mutation$GeneratePasswordResetLink
+  >
+  get copyWith =>
+      CopyWith$Variables$Mutation$GeneratePasswordResetLink(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -6155,12 +5953,13 @@ class _CopyWithImpl$Variables$Mutation$GeneratePasswordResetLink<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({Object? username = _undefined}) =>
-      _then(Variables$Mutation$GeneratePasswordResetLink._({
-        ..._instance._$data,
-        if (username != _undefined && username != null)
-          'username': (username as String),
-      }));
+  TRes call({Object? username = _undefined}) => _then(
+    Variables$Mutation$GeneratePasswordResetLink._({
+      ..._instance._$data,
+      if (username != _undefined && username != null)
+        'username': (username as String),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Variables$Mutation$GeneratePasswordResetLink<TRes>
@@ -6179,12 +5978,14 @@ class Mutation$GeneratePasswordResetLink {
   });
 
   factory Mutation$GeneratePasswordResetLink.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$users = json['users'];
     final l$$__typename = json['__typename'];
     return Mutation$GeneratePasswordResetLink(
       users: Mutation$GeneratePasswordResetLink$users.fromJson(
-          (l$users as Map<String, dynamic>)),
+        (l$users as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -6206,10 +6007,7 @@ class Mutation$GeneratePasswordResetLink {
   int get hashCode {
     final l$users = users;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$users,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$users, l$$__typename]);
   }
 
   @override
@@ -6238,11 +6036,9 @@ class Mutation$GeneratePasswordResetLink {
 extension UtilityExtension$Mutation$GeneratePasswordResetLink
     on Mutation$GeneratePasswordResetLink {
   CopyWith$Mutation$GeneratePasswordResetLink<
-          Mutation$GeneratePasswordResetLink>
-      get copyWith => CopyWith$Mutation$GeneratePasswordResetLink(
-            this,
-            (i) => i,
-          );
+    Mutation$GeneratePasswordResetLink
+  >
+  get copyWith => CopyWith$Mutation$GeneratePasswordResetLink(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$GeneratePasswordResetLink<TRes> {
@@ -6263,10 +6059,7 @@ abstract class CopyWith$Mutation$GeneratePasswordResetLink<TRes> {
 
 class _CopyWithImpl$Mutation$GeneratePasswordResetLink<TRes>
     implements CopyWith$Mutation$GeneratePasswordResetLink<TRes> {
-  _CopyWithImpl$Mutation$GeneratePasswordResetLink(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$GeneratePasswordResetLink(this._instance, this._then);
 
   final Mutation$GeneratePasswordResetLink _instance;
 
@@ -6274,23 +6067,24 @@ class _CopyWithImpl$Mutation$GeneratePasswordResetLink<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? users = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$GeneratePasswordResetLink(
-        users: users == _undefined || users == null
-            ? _instance.users
-            : (users as Mutation$GeneratePasswordResetLink$users),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? users = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$GeneratePasswordResetLink(
+          users: users == _undefined || users == null
+              ? _instance.users
+              : (users as Mutation$GeneratePasswordResetLink$users),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$GeneratePasswordResetLink$users<TRes> get users {
     final local$users = _instance.users;
     return CopyWith$Mutation$GeneratePasswordResetLink$users(
-        local$users, (e) => call(users: e));
+      local$users,
+      (e) => call(users: e),
+    );
   }
 }
 
@@ -6303,67 +6097,77 @@ class _CopyWithStubImpl$Mutation$GeneratePasswordResetLink<TRes>
   call({
     Mutation$GeneratePasswordResetLink$users? users,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Mutation$GeneratePasswordResetLink$users<TRes> get users =>
       CopyWith$Mutation$GeneratePasswordResetLink$users.stub(_res);
 }
 
-const documentNodeMutationGeneratePasswordResetLink =
-    DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'GeneratePasswordResetLink'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'username')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'String'),
-          isNonNull: true,
+const documentNodeMutationGeneratePasswordResetLink = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'GeneratePasswordResetLink'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'username')),
+          type: NamedTypeNode(name: NameNode(value: 'String'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      )
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'users'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'generatePasswordResetLink'),
+            name: NameNode(value: 'users'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'username'),
-                value: VariableNode(name: NameNode(value: 'username')),
-              )
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'basicMutationReturnFields'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: 'passwordResetLink'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'generatePasswordResetLink'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'username'),
+                      value: VariableNode(name: NameNode(value: 'username')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'basicMutationReturnFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'passwordResetLink'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -6372,27 +6176,20 @@ const documentNodeMutationGeneratePasswordResetLink =
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitionbasicMutationReturnFields,
-]);
-Mutation$GeneratePasswordResetLink _parserFn$Mutation$GeneratePasswordResetLink(
-        Map<String, dynamic> data) =>
-    Mutation$GeneratePasswordResetLink.fromJson(data);
-typedef OnMutationCompleted$Mutation$GeneratePasswordResetLink = FutureOr<void>
-    Function(
-  Map<String, dynamic>?,
-  Mutation$GeneratePasswordResetLink?,
+    ),
+    fragmentDefinitionbasicMutationReturnFields,
+  ],
 );
+Mutation$GeneratePasswordResetLink _parserFn$Mutation$GeneratePasswordResetLink(
+  Map<String, dynamic> data,
+) => Mutation$GeneratePasswordResetLink.fromJson(data);
+typedef OnMutationCompleted$Mutation$GeneratePasswordResetLink =
+    FutureOr<void> Function(
+      Map<String, dynamic>?,
+      Mutation$GeneratePasswordResetLink?,
+    );
 
 class Options$Mutation$GeneratePasswordResetLink
     extends graphql.MutationOptions<Mutation$GeneratePasswordResetLink> {
@@ -6408,39 +6205,39 @@ class Options$Mutation$GeneratePasswordResetLink
     OnMutationCompleted$Mutation$GeneratePasswordResetLink? onCompleted,
     graphql.OnMutationUpdate<Mutation$GeneratePasswordResetLink>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null
-                        ? null
-                        : _parserFn$Mutation$GeneratePasswordResetLink(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationGeneratePasswordResetLink,
-          parserFn: _parserFn$Mutation$GeneratePasswordResetLink,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$GeneratePasswordResetLink(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationGeneratePasswordResetLink,
+         parserFn: _parserFn$Mutation$GeneratePasswordResetLink,
+       );
 
   final OnMutationCompleted$Mutation$GeneratePasswordResetLink?
-      onCompletedWithParsed;
+  onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$GeneratePasswordResetLink
@@ -6459,32 +6256,33 @@ class WatchOptions$Mutation$GeneratePasswordResetLink
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationGeneratePasswordResetLink,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$GeneratePasswordResetLink,
-        );
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationGeneratePasswordResetLink,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$GeneratePasswordResetLink,
+       );
 }
 
 extension ClientExtension$Mutation$GeneratePasswordResetLink
     on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$GeneratePasswordResetLink>>
-      mutate$GeneratePasswordResetLink(
-              Options$Mutation$GeneratePasswordResetLink options) async =>
-          await this.mutate(options);
+  mutate$GeneratePasswordResetLink(
+    Options$Mutation$GeneratePasswordResetLink options,
+  ) async => await this.mutate(options);
+
   graphql.ObservableQuery<Mutation$GeneratePasswordResetLink>
-      watchMutation$GeneratePasswordResetLink(
-              WatchOptions$Mutation$GeneratePasswordResetLink options) =>
-          this.watchMutation(options);
+  watchMutation$GeneratePasswordResetLink(
+    WatchOptions$Mutation$GeneratePasswordResetLink options,
+  ) => this.watchMutation(options);
 }
 
 class Mutation$GeneratePasswordResetLink$users {
@@ -6494,27 +6292,29 @@ class Mutation$GeneratePasswordResetLink$users {
   });
 
   factory Mutation$GeneratePasswordResetLink$users.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$generatePasswordResetLink = json['generatePasswordResetLink'];
     final l$$__typename = json['__typename'];
     return Mutation$GeneratePasswordResetLink$users(
       generatePasswordResetLink:
-          Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink
-              .fromJson((l$generatePasswordResetLink as Map<String, dynamic>)),
+          Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink.fromJson(
+            (l$generatePasswordResetLink as Map<String, dynamic>),
+          ),
       $__typename: (l$$__typename as String),
     );
   }
 
   final Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink
-      generatePasswordResetLink;
+  generatePasswordResetLink;
 
   final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$generatePasswordResetLink = generatePasswordResetLink;
-    _resultData['generatePasswordResetLink'] =
-        l$generatePasswordResetLink.toJson();
+    _resultData['generatePasswordResetLink'] = l$generatePasswordResetLink
+        .toJson();
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     return _resultData;
@@ -6524,10 +6324,7 @@ class Mutation$GeneratePasswordResetLink$users {
   int get hashCode {
     final l$generatePasswordResetLink = generatePasswordResetLink;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$generatePasswordResetLink,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$generatePasswordResetLink, l$$__typename]);
   }
 
   @override
@@ -6556,11 +6353,10 @@ class Mutation$GeneratePasswordResetLink$users {
 extension UtilityExtension$Mutation$GeneratePasswordResetLink$users
     on Mutation$GeneratePasswordResetLink$users {
   CopyWith$Mutation$GeneratePasswordResetLink$users<
-          Mutation$GeneratePasswordResetLink$users>
-      get copyWith => CopyWith$Mutation$GeneratePasswordResetLink$users(
-            this,
-            (i) => i,
-          );
+    Mutation$GeneratePasswordResetLink$users
+  >
+  get copyWith =>
+      CopyWith$Mutation$GeneratePasswordResetLink$users(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$GeneratePasswordResetLink$users<TRes> {
@@ -6574,11 +6370,13 @@ abstract class CopyWith$Mutation$GeneratePasswordResetLink$users<TRes> {
 
   TRes call({
     Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink?
-        generatePasswordResetLink,
+    generatePasswordResetLink,
     String? $__typename,
   });
   CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink<
-      TRes> get generatePasswordResetLink;
+    TRes
+  >
+  get generatePasswordResetLink;
 }
 
 class _CopyWithImpl$Mutation$GeneratePasswordResetLink$users<TRes>
@@ -6597,24 +6395,29 @@ class _CopyWithImpl$Mutation$GeneratePasswordResetLink$users<TRes>
   TRes call({
     Object? generatePasswordResetLink = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$GeneratePasswordResetLink$users(
-        generatePasswordResetLink: generatePasswordResetLink == _undefined ||
-                generatePasswordResetLink == null
-            ? _instance.generatePasswordResetLink
-            : (generatePasswordResetLink
+  }) => _then(
+    Mutation$GeneratePasswordResetLink$users(
+      generatePasswordResetLink:
+          generatePasswordResetLink == _undefined ||
+              generatePasswordResetLink == null
+          ? _instance.generatePasswordResetLink
+          : (generatePasswordResetLink
                 as Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink<
-      TRes> get generatePasswordResetLink {
+    TRes
+  >
+  get generatePasswordResetLink {
     final local$generatePasswordResetLink = _instance.generatePasswordResetLink;
     return CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink(
-        local$generatePasswordResetLink,
-        (e) => call(generatePasswordResetLink: e));
+      local$generatePasswordResetLink,
+      (e) => call(generatePasswordResetLink: e),
+    );
   }
 }
 
@@ -6626,16 +6429,17 @@ class _CopyWithStubImpl$Mutation$GeneratePasswordResetLink$users<TRes>
 
   call({
     Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink?
-        generatePasswordResetLink,
+    generatePasswordResetLink,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink<
-          TRes>
-      get generatePasswordResetLink =>
-          CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink
-              .stub(_res);
+    TRes
+  >
+  get generatePasswordResetLink =>
+      CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink.stub(
+        _res,
+      );
 }
 
 class Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink
@@ -6649,7 +6453,8 @@ class Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink
   });
 
   factory Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$code = json['code'];
     final l$message = json['message'];
     final l$success = json['success'];
@@ -6747,26 +6552,29 @@ class Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink
 extension UtilityExtension$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink
     on Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink {
   CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink<
-          Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink>
-      get copyWith =>
-          CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink(
-            this,
-            (i) => i,
-          );
+    Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink
+  >
+  get copyWith =>
+      CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink(
+        this,
+        (i) => i,
+      );
 }
 
 abstract class CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink<
-    TRes> {
+  TRes
+> {
   factory CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink(
     Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink instance,
     TRes Function(
-            Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink)
-        then,
+      Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink,
+    )
+    then,
   ) = _CopyWithImpl$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink;
 
   factory CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink.stub(
-          TRes res) =
-      _CopyWithStubImpl$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink;
+    TRes res,
+  ) = _CopyWithStubImpl$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink;
 
   TRes call({
     int? code,
@@ -6778,20 +6586,24 @@ abstract class CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswor
 }
 
 class _CopyWithImpl$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink<
-        TRes>
+  TRes
+>
     implements
         CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink<
-            TRes> {
+          TRes
+        > {
   _CopyWithImpl$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink(
     this._instance,
     this._then,
   );
 
   final Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink
-      _instance;
+  _instance;
 
   final TRes Function(
-      Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink) _then;
+    Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink,
+  )
+  _then;
 
   static const _undefined = <dynamic, dynamic>{};
 
@@ -6801,32 +6613,35 @@ class _CopyWithImpl$Mutation$GeneratePasswordResetLink$users$generatePasswordRes
     Object? success = _undefined,
     Object? $__typename = _undefined,
     Object? passwordResetLink = _undefined,
-  }) =>
-      _then(Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink(
-        code:
-            code == _undefined || code == null ? _instance.code : (code as int),
-        message: message == _undefined || message == null
-            ? _instance.message
-            : (message as String),
-        success: success == _undefined || success == null
-            ? _instance.success
-            : (success as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-        passwordResetLink: passwordResetLink == _undefined
-            ? _instance.passwordResetLink
-            : (passwordResetLink as String?),
-      ));
+  }) => _then(
+    Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      passwordResetLink: passwordResetLink == _undefined
+          ? _instance.passwordResetLink
+          : (passwordResetLink as String?),
+    ),
+  );
 }
 
 class _CopyWithStubImpl$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink<
-        TRes>
+  TRes
+>
     implements
         CopyWith$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink<
-            TRes> {
+          TRes
+        > {
   _CopyWithStubImpl$Mutation$GeneratePasswordResetLink$users$generatePasswordResetLink(
-      this._res);
+    this._res,
+  );
 
   TRes _res;
 
@@ -6836,24 +6651,23 @@ class _CopyWithStubImpl$Mutation$GeneratePasswordResetLink$users$generatePasswor
     bool? success,
     String? $__typename,
     String? passwordResetLink,
-  }) =>
-      _res;
+  }) => _res;
 }
 
 class Variables$Mutation$DeleteEmailPassword {
   factory Variables$Mutation$DeleteEmailPassword({
     required String username,
     required String uuid,
-  }) =>
-      Variables$Mutation$DeleteEmailPassword._({
-        r'username': username,
-        r'uuid': uuid,
-      });
+  }) => Variables$Mutation$DeleteEmailPassword._({
+    r'username': username,
+    r'uuid': uuid,
+  });
 
   Variables$Mutation$DeleteEmailPassword._(this._$data);
 
   factory Variables$Mutation$DeleteEmailPassword.fromJson(
-      Map<String, dynamic> data) {
+    Map<String, dynamic> data,
+  ) {
     final result$data = <String, dynamic>{};
     final l$username = data['username'];
     result$data['username'] = (l$username as String);
@@ -6878,11 +6692,10 @@ class Variables$Mutation$DeleteEmailPassword {
   }
 
   CopyWith$Variables$Mutation$DeleteEmailPassword<
-          Variables$Mutation$DeleteEmailPassword>
-      get copyWith => CopyWith$Variables$Mutation$DeleteEmailPassword(
-            this,
-            (i) => i,
-          );
+    Variables$Mutation$DeleteEmailPassword
+  >
+  get copyWith =>
+      CopyWith$Variables$Mutation$DeleteEmailPassword(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -6910,10 +6723,7 @@ class Variables$Mutation$DeleteEmailPassword {
   int get hashCode {
     final l$username = username;
     final l$uuid = uuid;
-    return Object.hashAll([
-      l$username,
-      l$uuid,
-    ]);
+    return Object.hashAll([l$username, l$uuid]);
   }
 }
 
@@ -6926,10 +6736,7 @@ abstract class CopyWith$Variables$Mutation$DeleteEmailPassword<TRes> {
   factory CopyWith$Variables$Mutation$DeleteEmailPassword.stub(TRes res) =
       _CopyWithStubImpl$Variables$Mutation$DeleteEmailPassword;
 
-  TRes call({
-    String? username,
-    String? uuid,
-  });
+  TRes call({String? username, String? uuid});
 }
 
 class _CopyWithImpl$Variables$Mutation$DeleteEmailPassword<TRes>
@@ -6945,16 +6752,15 @@ class _CopyWithImpl$Variables$Mutation$DeleteEmailPassword<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? username = _undefined,
-    Object? uuid = _undefined,
-  }) =>
-      _then(Variables$Mutation$DeleteEmailPassword._({
-        ..._instance._$data,
-        if (username != _undefined && username != null)
-          'username': (username as String),
-        if (uuid != _undefined && uuid != null) 'uuid': (uuid as String),
-      }));
+  TRes call({Object? username = _undefined, Object? uuid = _undefined}) =>
+      _then(
+        Variables$Mutation$DeleteEmailPassword._({
+          ..._instance._$data,
+          if (username != _undefined && username != null)
+            'username': (username as String),
+          if (uuid != _undefined && uuid != null) 'uuid': (uuid as String),
+        }),
+      );
 }
 
 class _CopyWithStubImpl$Variables$Mutation$DeleteEmailPassword<TRes>
@@ -6963,11 +6769,7 @@ class _CopyWithStubImpl$Variables$Mutation$DeleteEmailPassword<TRes>
 
   TRes _res;
 
-  call({
-    String? username,
-    String? uuid,
-  }) =>
-      _res;
+  call({String? username, String? uuid}) => _res;
 }
 
 class Mutation$DeleteEmailPassword {
@@ -6983,13 +6785,14 @@ class Mutation$DeleteEmailPassword {
     return Mutation$DeleteEmailPassword(
       emailPasswordMetadataMutations:
           Mutation$DeleteEmailPassword$emailPasswordMetadataMutations.fromJson(
-              (l$emailPasswordMetadataMutations as Map<String, dynamic>)),
+            (l$emailPasswordMetadataMutations as Map<String, dynamic>),
+          ),
       $__typename: (l$$__typename as String),
     );
   }
 
   final Mutation$DeleteEmailPassword$emailPasswordMetadataMutations
-      emailPasswordMetadataMutations;
+  emailPasswordMetadataMutations;
 
   final String $__typename;
 
@@ -7007,10 +6810,7 @@ class Mutation$DeleteEmailPassword {
   int get hashCode {
     final l$emailPasswordMetadataMutations = emailPasswordMetadataMutations;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$emailPasswordMetadataMutations,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$emailPasswordMetadataMutations, l$$__typename]);
   }
 
   @override
@@ -7041,10 +6841,7 @@ class Mutation$DeleteEmailPassword {
 extension UtilityExtension$Mutation$DeleteEmailPassword
     on Mutation$DeleteEmailPassword {
   CopyWith$Mutation$DeleteEmailPassword<Mutation$DeleteEmailPassword>
-      get copyWith => CopyWith$Mutation$DeleteEmailPassword(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Mutation$DeleteEmailPassword(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$DeleteEmailPassword<TRes> {
@@ -7058,19 +6855,16 @@ abstract class CopyWith$Mutation$DeleteEmailPassword<TRes> {
 
   TRes call({
     Mutation$DeleteEmailPassword$emailPasswordMetadataMutations?
-        emailPasswordMetadataMutations,
+    emailPasswordMetadataMutations,
     String? $__typename,
   });
   CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations<TRes>
-      get emailPasswordMetadataMutations;
+  get emailPasswordMetadataMutations;
 }
 
 class _CopyWithImpl$Mutation$DeleteEmailPassword<TRes>
     implements CopyWith$Mutation$DeleteEmailPassword<TRes> {
-  _CopyWithImpl$Mutation$DeleteEmailPassword(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$DeleteEmailPassword(this._instance, this._then);
 
   final Mutation$DeleteEmailPassword _instance;
 
@@ -7081,26 +6875,28 @@ class _CopyWithImpl$Mutation$DeleteEmailPassword<TRes>
   TRes call({
     Object? emailPasswordMetadataMutations = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$DeleteEmailPassword(
-        emailPasswordMetadataMutations: emailPasswordMetadataMutations ==
-                    _undefined ||
-                emailPasswordMetadataMutations == null
-            ? _instance.emailPasswordMetadataMutations
-            : (emailPasswordMetadataMutations
+  }) => _then(
+    Mutation$DeleteEmailPassword(
+      emailPasswordMetadataMutations:
+          emailPasswordMetadataMutations == _undefined ||
+              emailPasswordMetadataMutations == null
+          ? _instance.emailPasswordMetadataMutations
+          : (emailPasswordMetadataMutations
                 as Mutation$DeleteEmailPassword$emailPasswordMetadataMutations),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations<TRes>
-      get emailPasswordMetadataMutations {
+  get emailPasswordMetadataMutations {
     final local$emailPasswordMetadataMutations =
         _instance.emailPasswordMetadataMutations;
     return CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations(
-        local$emailPasswordMetadataMutations,
-        (e) => call(emailPasswordMetadataMutations: e));
+      local$emailPasswordMetadataMutations,
+      (e) => call(emailPasswordMetadataMutations: e),
+    );
   }
 }
 
@@ -7112,93 +6908,85 @@ class _CopyWithStubImpl$Mutation$DeleteEmailPassword<TRes>
 
   call({
     Mutation$DeleteEmailPassword$emailPasswordMetadataMutations?
-        emailPasswordMetadataMutations,
+    emailPasswordMetadataMutations,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations<TRes>
-      get emailPasswordMetadataMutations =>
-          CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations
-              .stub(_res);
+  get emailPasswordMetadataMutations =>
+      CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations.stub(
+        _res,
+      );
 }
 
-const documentNodeMutationDeleteEmailPassword = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'DeleteEmailPassword'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'username')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'String'),
-          isNonNull: true,
+const documentNodeMutationDeleteEmailPassword = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'DeleteEmailPassword'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'username')),
+          type: NamedTypeNode(name: NameNode(value: 'String'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      ),
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'uuid')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'String'),
-          isNonNull: true,
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'uuid')),
+          type: NamedTypeNode(name: NameNode(value: 'String'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      ),
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'emailPasswordMetadataMutations'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'deleteEmailPassword'),
+            name: NameNode(value: 'emailPasswordMetadataMutations'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'username'),
-                value: VariableNode(name: NameNode(value: 'username')),
-              ),
-              ArgumentNode(
-                name: NameNode(value: 'uuid'),
-                value: VariableNode(name: NameNode(value: 'uuid')),
-              ),
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FieldNode(
-                name: NameNode(value: 'code'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: 'message'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: 'success'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'deleteEmailPassword'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'username'),
+                      value: VariableNode(name: NameNode(value: 'username')),
+                    ),
+                    ArgumentNode(
+                      name: NameNode(value: 'uuid'),
+                      value: VariableNode(name: NameNode(value: 'uuid')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'basicMutationReturnFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -7207,26 +6995,20 @@ const documentNodeMutationDeleteEmailPassword = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-]);
-Mutation$DeleteEmailPassword _parserFn$Mutation$DeleteEmailPassword(
-        Map<String, dynamic> data) =>
-    Mutation$DeleteEmailPassword.fromJson(data);
-typedef OnMutationCompleted$Mutation$DeleteEmailPassword = FutureOr<void>
-    Function(
-  Map<String, dynamic>?,
-  Mutation$DeleteEmailPassword?,
+    ),
+    fragmentDefinitionbasicMutationReturnFields,
+  ],
 );
+Mutation$DeleteEmailPassword _parserFn$Mutation$DeleteEmailPassword(
+  Map<String, dynamic> data,
+) => Mutation$DeleteEmailPassword.fromJson(data);
+typedef OnMutationCompleted$Mutation$DeleteEmailPassword =
+    FutureOr<void> Function(
+      Map<String, dynamic>?,
+      Mutation$DeleteEmailPassword?,
+    );
 
 class Options$Mutation$DeleteEmailPassword
     extends graphql.MutationOptions<Mutation$DeleteEmailPassword> {
@@ -7242,38 +7024,38 @@ class Options$Mutation$DeleteEmailPassword
     OnMutationCompleted$Mutation$DeleteEmailPassword? onCompleted,
     graphql.OnMutationUpdate<Mutation$DeleteEmailPassword>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null
-                        ? null
-                        : _parserFn$Mutation$DeleteEmailPassword(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationDeleteEmailPassword,
-          parserFn: _parserFn$Mutation$DeleteEmailPassword,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$DeleteEmailPassword(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationDeleteEmailPassword,
+         parserFn: _parserFn$Mutation$DeleteEmailPassword,
+       );
 
   final OnMutationCompleted$Mutation$DeleteEmailPassword? onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$DeleteEmailPassword
@@ -7292,32 +7074,33 @@ class WatchOptions$Mutation$DeleteEmailPassword
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationDeleteEmailPassword,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$DeleteEmailPassword,
-        );
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationDeleteEmailPassword,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$DeleteEmailPassword,
+       );
 }
 
 extension ClientExtension$Mutation$DeleteEmailPassword
     on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$DeleteEmailPassword>>
-      mutate$DeleteEmailPassword(
-              Options$Mutation$DeleteEmailPassword options) async =>
-          await this.mutate(options);
+  mutate$DeleteEmailPassword(
+    Options$Mutation$DeleteEmailPassword options,
+  ) async => await this.mutate(options);
+
   graphql.ObservableQuery<Mutation$DeleteEmailPassword>
-      watchMutation$DeleteEmailPassword(
-              WatchOptions$Mutation$DeleteEmailPassword options) =>
-          this.watchMutation(options);
+  watchMutation$DeleteEmailPassword(
+    WatchOptions$Mutation$DeleteEmailPassword options,
+  ) => this.watchMutation(options);
 }
 
 class Mutation$DeleteEmailPassword$emailPasswordMetadataMutations {
@@ -7327,19 +7110,21 @@ class Mutation$DeleteEmailPassword$emailPasswordMetadataMutations {
   });
 
   factory Mutation$DeleteEmailPassword$emailPasswordMetadataMutations.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$deleteEmailPassword = json['deleteEmailPassword'];
     final l$$__typename = json['__typename'];
     return Mutation$DeleteEmailPassword$emailPasswordMetadataMutations(
       deleteEmailPassword:
-          Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword
-              .fromJson((l$deleteEmailPassword as Map<String, dynamic>)),
+          Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword.fromJson(
+            (l$deleteEmailPassword as Map<String, dynamic>),
+          ),
       $__typename: (l$$__typename as String),
     );
   }
 
   final Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword
-      deleteEmailPassword;
+  deleteEmailPassword;
 
   final String $__typename;
 
@@ -7356,10 +7141,7 @@ class Mutation$DeleteEmailPassword$emailPasswordMetadataMutations {
   int get hashCode {
     final l$deleteEmailPassword = deleteEmailPassword;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$deleteEmailPassword,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$deleteEmailPassword, l$$__typename]);
   }
 
   @override
@@ -7388,40 +7170,46 @@ class Mutation$DeleteEmailPassword$emailPasswordMetadataMutations {
 extension UtilityExtension$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations
     on Mutation$DeleteEmailPassword$emailPasswordMetadataMutations {
   CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations<
-          Mutation$DeleteEmailPassword$emailPasswordMetadataMutations>
-      get copyWith =>
-          CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations(
-            this,
-            (i) => i,
-          );
+    Mutation$DeleteEmailPassword$emailPasswordMetadataMutations
+  >
+  get copyWith =>
+      CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations(
+        this,
+        (i) => i,
+      );
 }
 
 abstract class CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations<
-    TRes> {
+  TRes
+> {
   factory CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations(
     Mutation$DeleteEmailPassword$emailPasswordMetadataMutations instance,
     TRes Function(Mutation$DeleteEmailPassword$emailPasswordMetadataMutations)
-        then,
+    then,
   ) = _CopyWithImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations;
 
   factory CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations.stub(
-          TRes res) =
-      _CopyWithStubImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations;
+    TRes res,
+  ) = _CopyWithStubImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations;
 
   TRes call({
     Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword?
-        deleteEmailPassword,
+    deleteEmailPassword,
     String? $__typename,
   });
   CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword<
-      TRes> get deleteEmailPassword;
+    TRes
+  >
+  get deleteEmailPassword;
 }
 
 class _CopyWithImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations<
-        TRes>
+  TRes
+>
     implements
         CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations<
-            TRes> {
+          TRes
+        > {
   _CopyWithImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations(
     this._instance,
     this._then,
@@ -7430,58 +7218,70 @@ class _CopyWithImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations<
   final Mutation$DeleteEmailPassword$emailPasswordMetadataMutations _instance;
 
   final TRes Function(
-      Mutation$DeleteEmailPassword$emailPasswordMetadataMutations) _then;
+    Mutation$DeleteEmailPassword$emailPasswordMetadataMutations,
+  )
+  _then;
 
   static const _undefined = <dynamic, dynamic>{};
 
   TRes call({
     Object? deleteEmailPassword = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$DeleteEmailPassword$emailPasswordMetadataMutations(
-        deleteEmailPassword: deleteEmailPassword == _undefined ||
-                deleteEmailPassword == null
-            ? _instance.deleteEmailPassword
-            : (deleteEmailPassword
+  }) => _then(
+    Mutation$DeleteEmailPassword$emailPasswordMetadataMutations(
+      deleteEmailPassword:
+          deleteEmailPassword == _undefined || deleteEmailPassword == null
+          ? _instance.deleteEmailPassword
+          : (deleteEmailPassword
                 as Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword<
-      TRes> get deleteEmailPassword {
+    TRes
+  >
+  get deleteEmailPassword {
     final local$deleteEmailPassword = _instance.deleteEmailPassword;
     return CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword(
-        local$deleteEmailPassword, (e) => call(deleteEmailPassword: e));
+      local$deleteEmailPassword,
+      (e) => call(deleteEmailPassword: e),
+    );
   }
 }
 
 class _CopyWithStubImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations<
-        TRes>
+  TRes
+>
     implements
         CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations<
-            TRes> {
+          TRes
+        > {
   _CopyWithStubImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations(
-      this._res);
+    this._res,
+  );
 
   TRes _res;
 
   call({
     Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword?
-        deleteEmailPassword,
+    deleteEmailPassword,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword<
-          TRes>
-      get deleteEmailPassword =>
-          CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword
-              .stub(_res);
+    TRes
+  >
+  get deleteEmailPassword =>
+      CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword.stub(
+        _res,
+      );
 }
 
-class Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword {
+class Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword
+    implements Fragment$basicMutationReturnFields$$GenericMutationReturn {
   Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword({
     required this.code,
     required this.message,
@@ -7490,7 +7290,8 @@ class Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPas
   });
 
   factory Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$code = json['code'];
     final l$message = json['message'];
     final l$success = json['success'];
@@ -7530,12 +7331,7 @@ class Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPas
     final l$message = message;
     final l$success = success;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$code,
-      l$message,
-      l$success,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$code, l$message, l$success, l$$__typename]);
   }
 
   @override
@@ -7573,54 +7369,56 @@ class Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPas
 }
 
 extension UtilityExtension$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword
-    on Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword {
+    on
+        Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword {
   CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword<
-          Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword>
-      get copyWith =>
-          CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword(
-            this,
-            (i) => i,
-          );
+    Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword
+  >
+  get copyWith =>
+      CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword(
+        this,
+        (i) => i,
+      );
 }
 
 abstract class CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword<
-    TRes> {
+  TRes
+> {
   factory CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword(
     Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword
-        instance,
+    instance,
     TRes Function(
-            Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword)
-        then,
+      Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword,
+    )
+    then,
   ) = _CopyWithImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword;
 
   factory CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword.stub(
-          TRes res) =
-      _CopyWithStubImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword;
+    TRes res,
+  ) = _CopyWithStubImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword;
 
-  TRes call({
-    int? code,
-    String? message,
-    bool? success,
-    String? $__typename,
-  });
+  TRes call({int? code, String? message, bool? success, String? $__typename});
 }
 
 class _CopyWithImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword<
-        TRes>
+  TRes
+>
     implements
         CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword<
-            TRes> {
+          TRes
+        > {
   _CopyWithImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword(
     this._instance,
     this._then,
   );
 
   final Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword
-      _instance;
+  _instance;
 
   final TRes Function(
-          Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword)
-      _then;
+    Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword,
+  )
+  _then;
 
   static const _undefined = <dynamic, dynamic>{};
 
@@ -7629,38 +7427,35 @@ class _CopyWithImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$
     Object? message = _undefined,
     Object? success = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(
-          Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword(
-        code:
-            code == _undefined || code == null ? _instance.code : (code as int),
-        message: message == _undefined || message == null
-            ? _instance.message
-            : (message as String),
-        success: success == _undefined || success == null
-            ? _instance.success
-            : (success as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 }
 
 class _CopyWithStubImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword<
-        TRes>
+  TRes
+>
     implements
         CopyWith$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword<
-            TRes> {
+          TRes
+        > {
   _CopyWithStubImpl$Mutation$DeleteEmailPassword$emailPasswordMetadataMutations$deleteEmailPassword(
-      this._res);
+    this._res,
+  );
 
   TRes _res;
 
-  call({
-    int? code,
-    String? message,
-    bool? success,
-    String? $__typename,
-  }) =>
+  call({int? code, String? message, bool? success, String? $__typename}) =>
       _res;
 }

@@ -15,11 +15,15 @@ holds SelfPrivacy's `master`. A [daily workflow](.github/workflows/upstream-mast
 [SelfPrivacy/selfprivacy](https://github.com/SelfPrivacy/selfprivacy).
 
 - [Our commits and file changes](https://github.com/selfprivacy-over-alternative-nets/selfprivacy.org.app/compare/upstream-master...main):
-  everything on `main` since upstream commit `8b0aa795` (0.13.3), where this fork starts.
+  this fork starts at upstream commit `8b0aa795` (0.13.3); upstream's 0.14.0 (`6bfd3a1c`) was merged in on 2026-12-10.
 - [Upstream commits not in this fork yet](https://github.com/selfprivacy-over-alternative-nets/selfprivacy.org.app/compare/main...upstream-master).
 
-Most of the changed lines are generated GraphQL code (`lib/logic/api_maps/graphql_maps/schema/*.graphql.dart`) and the
-vendored `packages/ionicons`. GitHub folds those large diffs.
+Most of the changed lines are two vendored packages: `packages/ionicons` (patched for Dart 3) and `packages/sp_vcr`
+(SelfPrivacy's test recorder, copied so that no build or test run fetches from their server; see its `VENDORED.md`).
+GitHub folds those large diffs. Our own changes are small and marked `This fork:` in the code; most live in
+`lib/logic/api_maps/fork_transport.dart` (Tor and development HTTPS), `lib/config/fork_dev_setup.dart` (a debug build
+connects to a test server by itself) and `flake-parts/fork.nix` (Flutter 3.44 and the development shells). The app
+builds with Flutter 3.44, upstream with 3.35.
 
 The same on your own computer:
 

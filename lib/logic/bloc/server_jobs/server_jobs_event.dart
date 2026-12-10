@@ -7,22 +7,23 @@ sealed class ServerJobsEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class ServerJobsListChanged extends ServerJobsEvent {
-  const ServerJobsListChanged(this.serverJobList);
+class _JobsObserved extends ServerJobsEvent {
+  const _JobsObserved(this.observation);
 
-  final List<ServerJob> serverJobList;
+  final JobsSnapshot? observation;
 
   @override
-  List<Object?> get props => [serverJobList];
+  List<Object?> get props => [observation];
 }
 
 class RemoveServerJob extends ServerJobsEvent {
-  const RemoveServerJob(this.uid);
+  const RemoveServerJob(this.uid, {this.result});
 
   final String uid;
+  final Completer<bool>? result;
 
   @override
-  List<Object?> get props => [uid];
+  List<Object?> get props => [uid, result];
 }
 
 class RemoveAllFinishedJobs extends ServerJobsEvent {}

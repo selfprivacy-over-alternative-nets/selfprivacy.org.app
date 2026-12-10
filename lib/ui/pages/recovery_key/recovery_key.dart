@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/logic/bloc/recovery_key/recovery_key_bloc.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
+import 'package:selfprivacy/logic/operations/secret_recipient.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/atoms/buttons/outlined_button.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
@@ -26,18 +27,19 @@ class _RecoveryKeyPageState extends State<RecoveryKeyPage> {
     final RecoveryKeyState keyStatus = context.watch<RecoveryKeyBloc>().state;
 
     final List<Widget> widgets;
-    String? subtitle =
-        keyStatus.exists ? null : 'recovery_key.key_main_description'.tr();
+    String? subtitle = keyStatus.exists
+        ? null
+        : context.tr('recovery_key.key_main_description');
 
     switch (keyStatus) {
       case RecoveryKeyRefreshing():
-        subtitle = 'recovery_key.key_synchronizing'.tr();
+        subtitle = context.tr('recovery_key.key_synchronizing');
         widgets = [const Center(child: CircularProgressIndicator.adaptive())];
       case RecoveryKeyLoaded():
         widgets = [const RecoveryKeyContent()];
       case RecoveryKeyInitial():
       case RecoveryKeyError():
-        subtitle = 'recovery_key.key_connection_error'.tr();
+        subtitle = context.tr('recovery_key.key_connection_error');
         widgets = [const Icon(Icons.sentiment_dissatisfied_outlined)];
     }
 
@@ -46,7 +48,7 @@ class _RecoveryKeyPageState extends State<RecoveryKeyPage> {
         context.read<RecoveryKeyBloc>().add(const RecoveryKeyStatusRefresh());
       },
       child: BrandHeroScreen(
-        heroTitle: 'recovery_key.key_main_header'.tr(),
+        heroTitle: context.tr('recovery_key.key_main_header'),
         heroSubtitle: subtitle,
         hasBackButton: true,
         hasFlashButton: false,
@@ -79,15 +81,14 @@ class _RecoveryKeyContentState extends State<RecoveryKeyContent> {
           duration: const Duration(milliseconds: 300),
           firstChild: RecoveryKeyInformation(state: keyStatus),
           secondChild: const RecoveryKeyConfiguration(),
-          crossFadeState:
-              _isConfigurationVisible || !keyStatus.exists
-                  ? CrossFadeState.showSecond
-                  : CrossFadeState.showFirst,
+          crossFadeState: _isConfigurationVisible || !keyStatus.exists
+              ? CrossFadeState.showSecond
+              : CrossFadeState.showFirst,
         ),
         const SizedBox(height: 16),
         if (!_isConfigurationVisible && keyStatus.isValid && keyStatus.exists)
           BrandOutlinedButton(
-            title: 'recovery_key.key_replace_button'.tr(),
+            title: context.tr('recovery_key.key_replace_button'),
             onPressed: () {
               setState(() {
                 _isConfigurationVisible = true;
@@ -96,7 +97,7 @@ class _RecoveryKeyContentState extends State<RecoveryKeyContent> {
           ),
         if (!_isConfigurationVisible && !keyStatus.isValid && keyStatus.exists)
           BrandButton.filled(
-            child: Text('recovery_key.key_replace_button'.tr()),
+            child: Text(context.tr('recovery_key.key_replace_button')),
             onPressed: () {
               setState(() {
                 _isConfigurationVisible = true;
@@ -116,34 +117,31 @@ class RecoveryKeyStatusCard extends StatelessWidget {
   @override
   Widget build(final BuildContext context) => FilledCard(
     child: ListTile(
-      title:
-          isValid
-              ? Text(
-                'recovery_key.key_valid'.tr(),
-                style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-              )
-              : Text(
-                'recovery_key.key_invalid'.tr(),
-                style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                  color: Theme.of(context).colorScheme.onErrorContainer,
-                ),
-              ),
-      leading:
-          isValid
-              ? Icon(
-                Icons.check_circle_outlined,
+      title: isValid
+          ? Text(
+              context.tr('recovery_key.key_valid'),
+              style: Theme.of(context).textTheme.titleMedium!.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
-              )
-              : Icon(
-                Icons.cancel_outlined,
+              ),
+            )
+          : Text(
+              context.tr('recovery_key.key_invalid'),
+              style: Theme.of(context).textTheme.titleMedium!.copyWith(
                 color: Theme.of(context).colorScheme.onErrorContainer,
               ),
-      tileColor:
-          isValid
-              ? Theme.of(context).colorScheme.surfaceContainerHighest
-              : Theme.of(context).colorScheme.errorContainer,
+            ),
+      leading: isValid
+          ? Icon(
+              Icons.check_circle_outlined,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            )
+          : Icon(
+              Icons.cancel_outlined,
+              color: Theme.of(context).colorScheme.onErrorContainer,
+            ),
+      tileColor: isValid
+          ? Theme.of(context).colorScheme.surfaceContainerHighest
+          : Theme.of(context).colorScheme.errorContainer,
     ),
   );
 }
@@ -162,31 +160,32 @@ class RecoveryKeyInformation extends StatelessWidget {
         if (state.expiresAt != null)
           ListTile(
             title: Text(
-              'recovery_key.key_valid_until'.tr(
+              context.tr(
+                'recovery_key.key_valid_until',
                 args: [DateFormat.yMMMMd().format(state.expiresAt!)],
               ),
             ),
-            textColor:
-                state.isInvalidBecauseExpired
-                    ? Theme.of(context).colorScheme.error
-                    : Theme.of(context).colorScheme.onSurface,
+            textColor: state.isInvalidBecauseExpired
+                ? Theme.of(context).colorScheme.error
+                : Theme.of(context).colorScheme.onSurface,
           ),
         if (state.usesLeft != null)
           ListTile(
             title: Text(
-              'recovery_key.key_valid_for'.tr(
+              context.tr(
+                'recovery_key.key_valid_for',
                 args: [state.usesLeft!.toString()],
               ),
             ),
-            textColor:
-                state.isInvalidBecauseUsed
-                    ? Theme.of(context).colorScheme.error
-                    : Theme.of(context).colorScheme.onSurface,
+            textColor: state.isInvalidBecauseUsed
+                ? Theme.of(context).colorScheme.error
+                : Theme.of(context).colorScheme.onSurface,
           ),
         if (state.generatedAt != null)
           ListTile(
             title: Text(
-              'recovery_key.key_creation_date'.tr(
+              context.tr(
+                'recovery_key.key_creation_date',
                 args: [DateFormat.yMMMMd().format(state.generatedAt!)],
               ),
             ),
@@ -204,6 +203,16 @@ class RecoveryKeyConfiguration extends StatefulWidget {
 }
 
 class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
+  final _recipient = SecretRecipient();
+
+  @override
+  void dispose() {
+    _recipient.dispose();
+    _amountController.dispose();
+    _expirationController.dispose();
+    super.dispose();
+  }
+
   bool _isAmountToggled = false;
   bool _isExpirationToggled = false;
 
@@ -226,8 +235,10 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
       final String token = await context
           .read<RecoveryKeyBloc>()
           .generateRecoveryKey(
-            numberOfUses:
-                _isAmountToggled ? int.tryParse(_amountController.text) : null,
+            recipient: _recipient,
+            numberOfUses: _isAmountToggled
+                ? int.tryParse(_amountController.text)
+                : null,
             expirationDate: _isExpirationToggled ? _selectedDate : null,
           );
       if (!mounted) {
@@ -240,6 +251,9 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
         context,
       ).push(materialRoute(NewRecoveryKeyPage(recoveryKey: token)));
     } on GenerationError catch (e) {
+      if (!mounted) {
+        return;
+      }
       setState(() {
         _isLoading = false;
       });
@@ -287,8 +301,7 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
       children: [
         SwitchListTile.adaptive(
           value: _isAmountToggled,
-          title: Text('recovery_key.key_amount_toggle'.tr()),
-          activeColor: Theme.of(context).colorScheme.primary,
+          title: Text(context.tr('recovery_key.key_amount_toggle')),
           onChanged: (final bool toggled) {
             setState(() {
               _isAmountToggled = toggled;
@@ -298,10 +311,9 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
         ),
         AnimatedCrossFade(
           duration: const Duration(milliseconds: 200),
-          crossFadeState:
-              _isAmountToggled
-                  ? CrossFadeState.showFirst
-                  : CrossFadeState.showSecond,
+          crossFadeState: _isAmountToggled
+              ? CrossFadeState.showFirst
+              : CrossFadeState.showSecond,
           firstChild: Column(
             children: [
               const SizedBox(height: 8),
@@ -312,7 +324,7 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
                 decoration: InputDecoration(
                   border: const OutlineInputBorder(),
                   errorText: _isAmountError ? ' ' : null,
-                  labelText: 'recovery_key.key_amount_field_title'.tr(),
+                  labelText: context.tr('recovery_key.key_amount_field_title'),
                 ),
                 keyboardType: TextInputType.number,
                 inputFormatters: <TextInputFormatter>[
@@ -326,8 +338,7 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
         ),
         SwitchListTile.adaptive(
           value: _isExpirationToggled,
-          title: Text('recovery_key.key_duedate_toggle'.tr()),
-          activeColor: Theme.of(context).colorScheme.primary,
+          title: Text(context.tr('recovery_key.key_duedate_toggle')),
           onChanged: (final bool toggled) {
             setState(() {
               _isExpirationToggled = toggled;
@@ -337,10 +348,9 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
         ),
         AnimatedCrossFade(
           duration: const Duration(milliseconds: 200),
-          crossFadeState:
-              _isExpirationToggled
-                  ? CrossFadeState.showFirst
-                  : CrossFadeState.showSecond,
+          crossFadeState: _isExpirationToggled
+              ? CrossFadeState.showFirst
+              : CrossFadeState.showSecond,
           firstChild: Column(
             children: [
               const SizedBox(height: 8),
@@ -355,7 +365,7 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
                 decoration: InputDecoration(
                   border: const OutlineInputBorder(),
                   errorText: _isExpirationError ? ' ' : null,
-                  labelText: 'recovery_key.key_duedate_field_title'.tr(),
+                  labelText: context.tr('recovery_key.key_duedate_field_title'),
                 ),
                 keyboardType: TextInputType.number,
                 inputFormatters: <TextInputFormatter>[
@@ -368,11 +378,10 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
         ),
         const SizedBox(height: 16),
         BrandButton.filled(
-          onPressed:
-              !_isAmountError && !_isExpirationError && !_isLoading
-                  ? _generateRecoveryToken
-                  : null,
-          child: Text('recovery_key.key_receive_button'.tr()),
+          onPressed: !_isAmountError && !_isExpirationError && !_isLoading
+              ? _generateRecoveryToken
+              : null,
+          child: Text(context.tr('recovery_key.key_receive_button')),
         ),
       ],
     );

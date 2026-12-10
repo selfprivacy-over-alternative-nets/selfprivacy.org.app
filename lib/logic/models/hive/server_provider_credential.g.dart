@@ -18,25 +18,38 @@ class ServerProviderCredentialAdapter
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return ServerProviderCredential(
+      uuid: fields[4] == null ? '' : fields[4] as String,
       tokenId: fields[0] as String?,
-      token: fields[1] as String,
+      credentials: fields[6] as ProviderCredentials?,
       provider: fields[2] as ServerProviderType,
-      associatedServerIds: (fields[3] as List).cast<int>(),
+      associatedServerUuids: fields[5] == null
+          ? []
+          : (fields[5] as List).cast<String>(),
+      legacyToken: fields[1] as String?,
+      legacyAssociatedServerIds: fields[3] == null
+          ? const []
+          : (fields[3] as List).cast<int>(),
     );
   }
 
   @override
   void write(BinaryWriter writer, ServerProviderCredential obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.tokenId)
       ..writeByte(1)
-      ..write(obj.token)
+      ..write(obj.legacyToken)
       ..writeByte(2)
       ..write(obj.provider)
       ..writeByte(3)
-      ..write(obj.associatedServerIds);
+      ..write(obj.legacyAssociatedServerIds)
+      ..writeByte(4)
+      ..write(obj.uuid)
+      ..writeByte(5)
+      ..write(obj.associatedServerUuids)
+      ..writeByte(6)
+      ..write(obj.credentials);
   }
 
   @override

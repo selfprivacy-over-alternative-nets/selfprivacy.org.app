@@ -22,21 +22,21 @@ class MemoryChart extends GenericLineChart {
         data.first
             .map((final e) => e.value)
             .reduce((final a, final b) => a + b) /
-        data.length;
+        data.first.length;
     final maxUsage = data.first
         .map((final e) => e.value)
         .reduce((final a, final b) => a > b ? a : b);
-    final maxUsageTime =
-        data.first.firstWhere((final e) => e.value == maxUsage).time;
+    final maxUsageTime = data.first
+        .firstWhere((final e) => e.value == maxUsage)
+        .time;
 
-    final labelKey =
-        isSwap
-            ? 'resource_chart.swap_chart_screen_reader_explanation'
-            : 'resource_chart.memory_chart_screen_reader_explanation';
+    final labelKey = isSwap
+        ? 'resource_chart.swap_chart_screen_reader_explanation'
+        : 'resource_chart.memory_chart_screen_reader_explanation';
 
     final label = labelKey.tr(
       namedArgs: {
-        'period': 'resource_chart.${period.name}'.tr(),
+        'period': context.tr('resource_chart.${period.name}'),
         'lastValue': lastValue.toStringAsFixed(1),
         'averageUsage': averageUsage.toStringAsFixed(1),
         'maxUsage': maxUsage.toStringAsFixed(1),
@@ -45,6 +45,7 @@ class MemoryChart extends GenericLineChart {
           context.locale.languageCode,
         ).format(maxUsageTime),
       },
+      context: context,
     );
 
     return label;

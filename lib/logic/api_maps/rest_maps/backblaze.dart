@@ -3,20 +3,22 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/logic/api_maps/generic_result.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
-import 'package:selfprivacy/logic/get_it/resources_model.dart';
 import 'package:selfprivacy/logic/models/backup.dart';
 import 'package:selfprivacy/logic/models/hive/backblaze_bucket.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
-import 'package:selfprivacy/utils/app_logger.dart';
 
 export 'package:selfprivacy/logic/api_maps/generic_result.dart';
 
 class BackblazeApiAuth {
-  BackblazeApiAuth({required this.authorizationToken, required this.apiUrl});
+  BackblazeApiAuth({
+    required this.accountId,
+    required this.authorizationToken,
+    required this.apiUrl,
+  });
 
+  final String accountId;
   final String authorizationToken;
   final String apiUrl;
 }
@@ -35,22 +37,18 @@ class BackblazeApi extends RestApiMap {
   BackblazeApi({
     this.token = '',
     this.tokenId = '',
-    this.hasLogger = false,
     this.isWithToken = true,
+    super.clientFactory,
   }) : assert(
          !isWithToken || token.isNotEmpty && tokenId.isNotEmpty,
          'Backblaze API requires token and tokenId to be set when isWithToken is true.',
        );
 
   @override
-  bool hasLogger;
-  @override
   bool isWithToken;
 
   final String token;
   final String tokenId;
-
-  static final logger = const AppLogger(name: 'backblaze_api_map').log;
 
   @override
   BaseOptions get options {
@@ -90,6 +88,7 @@ class BackblazeApi extends RestApiMap {
       throw Exception('code: ${response.statusCode}');
     }
     return BackblazeApiAuth(
+      accountId: response.data['accountId'],
       authorizationToken: response.data['authorizationToken'],
       apiUrl: response.data['apiUrl'],
     );
@@ -105,9 +104,8 @@ class BackblazeApi extends RestApiMap {
         'b2_authorize_account',
         options: Options(
           followRedirects: false,
-          validateStatus:
-              (final status) =>
-                  status != null && (status >= 200 || status == 401),
+          validateStatus: (final status) =>
+              status != null && (status >= 200 || status == 401),
           headers: {'Authorization': 'Basic $encodedApiKey'},
         ),
       );
@@ -121,7 +119,6 @@ class BackblazeApi extends RestApiMap {
         throw Exception('code: ${response.statusCode}');
       }
     } on DioException catch (e) {
-      logger('Error in Backblaze API token validation: ${e.message}', error: e);
       return GenericResult(data: false, success: false, message: e.toString());
     } finally {
       close(client);
@@ -138,7 +135,7 @@ class BackblazeApi extends RestApiMap {
     final Response response = await client.post(
       '$apiPrefix/b2_create_bucket',
       data: {
-        'accountId': tokenId,
+        'accountId': auth.accountId,
         'bucketName': bucketName,
         'bucketType': 'allPrivate',
         'lifecycleRules': [
@@ -173,7 +170,7 @@ class BackblazeApi extends RestApiMap {
     final Response response = await client.post(
       '$apiPrefix/b2_create_key',
       data: {
-        'accountId': getIt<ResourcesModel>().backblazeCredential!.keyId,
+        'accountId': auth.accountId,
         'bucketId': bucketId,
         'capabilities': ['listBuckets', 'listFiles', 'readFiles', 'writeFiles'],
         'keyName': 'selfprivacy-restricted-server-key',
@@ -208,9 +205,7 @@ class BackblazeApi extends RestApiMap {
     client.options.baseUrl = auth.apiUrl;
     final Response response = await client.get(
       '$apiPrefix/b2_list_buckets',
-      queryParameters: {
-        'accountId': getIt<ResourcesModel>().backblazeCredential!.keyId,
-      },
+      queryParameters: {'accountId': auth.accountId},
       options: Options(headers: {'Authorization': auth.authorizationToken}),
     );
     close(client);

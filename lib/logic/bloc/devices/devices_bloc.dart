@@ -1,109 +1,183 @@
 import 'dart:async';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:collection/collection.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:selfprivacy/config/get_it_config.dart';
-import 'package:selfprivacy/logic/api_maps/generic_result.dart';
+import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutation_result.dart';
+import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
+import 'package:selfprivacy/logic/connection/lifecycle/token_rotation.dart';
+import 'package:selfprivacy/logic/connection/sync/server_command_coordinator.dart';
 import 'package:selfprivacy/logic/models/json/api_token.dart';
-import 'package:selfprivacy/utils/fake_data.dart';
+import 'package:selfprivacy/logic/operations/secret_recipient.dart';
+import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 
 part 'devices_event.dart';
 part 'devices_state.dart';
 
 class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
-  DevicesBloc() : super(DevicesInitial()) {
-    on<DevicesListChanged>(
-      _mapDevicesListChangedToState,
-      transformer: sequential(),
-    );
-    on<DeleteDevice>(_mapDeleteDeviceToState, transformer: sequential());
-
-    final apiConnectionRepository = getIt<ApiConnectionRepository>();
-    _apiDataSubscription = apiConnectionRepository.dataStream.listen((
-      final ApiData apiData,
-    ) {
-      add(DevicesListChanged(apiData.devices.data));
+  DevicesBloc({
+    required final Stream<CachedValue<List<ApiToken>>?> devices,
+    required final Future<void> Function() refresh,
+    required final Future<CommandCompletion<void>?> Function(String) revoke,
+    required final Future<ServerMutationResult<String>?> Function(
+      SecretRecipient,
+    )
+    generateKey,
+    required final void Function(String) showMessage,
+    required this.rotationChanges,
+    required this.cancelRotation,
+    required final Future<RotationOutcome> Function() rotateToken,
+  }) : _rotateToken = rotateToken,
+       _refresh = refresh,
+       _revoke = revoke,
+       _generateKey = generateKey,
+       _showMessage = showMessage,
+       super(DevicesInitial()) {
+    on<_DevicesObserved>(_observe, transformer: sequential());
+    on<DeleteDevice>(_delete, transformer: droppable());
+    on<RotateDeviceToken>(_rotate, transformer: droppable());
+    _subscription = devices.listen((final observation) {
+      _latest = observation;
+      add(_DevicesObserved(observation));
     });
   }
 
-  StreamSubscription? _apiDataSubscription;
+  final Future<void> Function() _refresh;
+  final Future<RotationOutcome> Function() _rotateToken;
+  final Future<CommandCompletion<void>?> Function(String) _revoke;
+  final Future<ServerMutationResult<String>?> Function(SecretRecipient)
+  _generateKey;
+  final void Function(String) _showMessage;
+  final Stream<RotationStatus> rotationChanges;
+  final bool Function() cancelRotation;
+  final _recipients = <SecretRecipient>{};
+  late final StreamSubscription<CachedValue<List<ApiToken>>?> _subscription;
+  CachedValue<List<ApiToken>>? _latest;
 
-  Future<void> _mapDevicesListChangedToState(
-    final DevicesListChanged event,
+  void _observe(
+    final _DevicesObserved event,
+    final Emitter<DevicesState> emit,
+  ) {
+    emit(
+      event.observation == null
+          ? DevicesInitial()
+          : _fromSnapshot(event.observation!),
+    );
+  }
+
+  bool get _isActive => !isClosed && _latest != null;
+
+  String? _pendingDeviceName;
+
+  DevicesState _fromSnapshot(final CachedValue<List<ApiToken>> snapshot) {
+    final devices = snapshot.data;
+    if (devices == null) {
+      return snapshot.lastError == null &&
+              snapshot.support != DomainSupport.unsupported
+          ? DevicesInitial()
+          : DevicesError();
+    }
+    if (_pendingDeviceName case final String name) {
+      return DevicesDeleting(
+        devices: devices,
+        pendingDeviceName: name,
+        hasError: snapshot.lastError != null,
+      );
+    }
+    return DevicesLoaded(
+      devices: devices,
+      hasError: snapshot.lastError != null,
+      isRefreshing: snapshot.isRefreshing,
+    );
+  }
+
+  Future<void> refresh() => _refresh();
+
+  Future<void> _rotate(
+    final RotateDeviceToken event,
     final Emitter<DevicesState> emit,
   ) async {
-    if (state is DevicesDeleting) {
+    if (!_isActive) {
       return;
     }
-    if (event.devices == null) {
-      emit(DevicesError());
+    final outcome = await _rotateToken();
+    if (!_isActive || emit.isDone) {
       return;
     }
-    emit(DevicesLoaded(devices: event.devices!));
+    final message = switch (outcome) {
+      RotationOutcome.succeeded =>
+        'devices.refresh_token_alert.success_refresh_token',
+      RotationOutcome.rejected => 'server_mutation.rejected',
+      RotationOutcome.cancelled ||
+      RotationOutcome.detached => 'server_mutation.not_sent',
+      _ => 'server_mutation.outcome_unknown',
+    };
+    _showMessage(message.tr());
   }
 
-  Future<void> refresh() async {
-    getIt<ApiConnectionRepository>().apiData.devices.invalidate();
-    await getIt<ApiConnectionRepository>().reload(null);
-  }
-
-  Future<void> _mapDeleteDeviceToState(
+  Future<void> _delete(
     final DeleteDevice event,
     final Emitter<DevicesState> emit,
   ) async {
-    // Optimistically remove the device from the list
-    emit(
-      DevicesDeleting(
-        devices:
-            state.devices
-                .where((final d) => d.name != event.device.name)
-                .toList(),
-      ),
-    );
-
-    final GenericResult<void> response = await getIt<ApiConnectionRepository>()
-        .api
-        .deleteApiToken(event.device.name);
-    if (response.success) {
-      getIt<ApiConnectionRepository>().apiData.devices.invalidate();
-      emit(
-        DevicesLoaded(
-          devices:
-              state.devices
-                  .where((final d) => d.name != event.device.name)
-                  .toList(),
-        ),
-      );
-    } else {
-      getIt<NavigationService>().showSnackBar(
-        response.message ?? 'Error deleting device',
-      );
-      emit(DevicesLoaded(devices: state.devices));
+    if (!_isActive ||
+        !(_latest?.data?.any(
+              (final device) =>
+                  device.name == event.device.name && !device.isCaller,
+            ) ??
+            false)) {
+      return;
     }
+    _pendingDeviceName = event.device.name;
+    emit(_fromSnapshot(_latest!));
+    final completion = await _revoke(event.device.name);
+    if (!_isActive || emit.isDone) {
+      return;
+    }
+    _pendingDeviceName = null;
+    final response = completion?.result;
+    if (completion?.application != CommandApplication.detached &&
+        response != null &&
+        response.outcome != ServerMutationOutcome.confirmed) {
+      _showMessage(serverMutationMessage(response));
+    }
+    emit(_fromSnapshot(_latest!));
   }
 
-  Future<String?> getNewDeviceKey() async {
-    final GenericResult<String> response =
-        await getIt<ApiConnectionRepository>().api.createDeviceToken();
-    if (response.success) {
-      return response.data;
-    } else {
-      getIt<NavigationService>().showSnackBar(
-        response.message ?? 'Error getting new device key',
-      );
+  Future<String?> getNewDeviceKey({final SecretRecipient? recipient}) async {
+    if (!_isActive) {
       return null;
     }
-  }
-
-  @override
-  void onChange(final Change<DevicesState> change) {
-    super.onChange(change);
+    final target = recipient ?? SecretRecipient();
+    if (recipient == null) {
+      _recipients.add(target);
+    }
+    try {
+      final response = await _generateKey(target);
+      if (response == null || !_isActive) {
+        return null;
+      }
+      final secret = response.confirmedSecret;
+      if (secret == null) {
+        _showMessage(serverMutationMessage(response, sensitive: true));
+      }
+      return secret;
+    } finally {
+      if (_recipients.remove(target)) {
+        target.dispose();
+      }
+    }
   }
 
   @override
   Future<void> close() async {
-    await _apiDataSubscription?.cancel();
+    _latest = null;
+    for (final recipient in _recipients) {
+      recipient.dispose();
+    }
+    _recipients.clear();
+    await _subscription.cancel();
     return super.close();
   }
 }

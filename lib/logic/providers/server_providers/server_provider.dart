@@ -1,17 +1,21 @@
 import 'package:selfprivacy/logic/api_maps/generic_result.dart';
-import 'package:selfprivacy/logic/models/callback_dialogue_branching.dart';
+import 'package:selfprivacy/logic/api_maps/resource_creation_result.dart';
 import 'package:selfprivacy/logic/models/disk_size.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
-import 'package:selfprivacy/logic/models/launch_installation_data.dart';
 import 'package:selfprivacy/logic/models/metrics.dart';
 import 'package:selfprivacy/logic/models/price.dart';
+import 'package:selfprivacy/logic/models/provisioning_request.dart';
+import 'package:selfprivacy/logic/models/provisioning_result.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
 import 'package:selfprivacy/logic/models/server_metadata.dart';
 import 'package:selfprivacy/logic/models/server_provider_location.dart';
 import 'package:selfprivacy/logic/models/server_type.dart';
 
 export 'package:selfprivacy/logic/api_maps/generic_result.dart';
-export 'package:selfprivacy/logic/models/launch_installation_data.dart';
+export 'package:selfprivacy/logic/api_maps/resource_creation_result.dart';
+
+const serverProviderConnectionErrorMessageKey =
+    'initializing.could_not_connect';
 
 abstract class ServerProvider {
   /// Returns an assigned enum value, respectively to which
@@ -29,30 +33,16 @@ abstract class ServerProvider {
   /// Returns actual [ServerType] of the
   /// requested server entry assigned
   /// to the authorized user.
-  Future<GenericResult<ServerType?>> getServerType(final int serverId);
+  Future<GenericResult<ServerType?>> getServerType(final String providerId);
 
-  /// Tries to launch installation of SelfPrivacy on
-  /// the requested server entry for the authorized account.
-  /// Depending on a server provider, the algorithm
-  /// and instructions vary drastically.
-  ///
-  /// If successly launched, stores new server information.
-  ///
-  /// If failure, returns error dialogue information to
-  /// write in ServerInstallationState.
-  Future<GenericResult<CallbackDialogueBranching?>> launchInstallation(
-    final LaunchInstallationData installationData,
+  Future<ProvisioningResult> provisionServer(final ProvisioningRequest request);
+
+  Future<GenericResult<void>> deleteProvisionedResource(
+    final ProvisionedResource resource,
   );
 
-  /// Tries to delete the requested server entry
-  /// from the authorized account, including all assigned
-  /// storage extensions.
-  ///
-  /// If failure, returns error dialogue information to
-  /// write in ServerInstallationState.
-  Future<GenericResult<CallbackDialogueBranching?>> deleteServer(
-    final String hostname,
-  );
+  /// Deletes the server with this provider ID, preserving attached volumes.
+  Future<GenericResult<void>> deleteServer(final String providerId);
 
   /// Tries to access an account linked to the provided token.
   ///
@@ -76,13 +66,13 @@ abstract class ServerProvider {
   ///
   /// If success, returns [DateTime] of when the server
   /// answered the request.
-  Future<GenericResult<DateTime?>> powerOn(final int serverId);
+  Future<GenericResult<DateTime?>> powerOn(final String providerId);
 
   /// Tries to restart the requested accessible machine.
   ///
   /// If success, returns [DateTime] of when the server
   /// answered the request.
-  Future<GenericResult<DateTime?>> restart(final int serverId);
+  Future<GenericResult<DateTime?>> restart(final String providerId);
 
   /// Returns [Price] information map of all additional resources, excluding
   /// main server type pricing
@@ -99,7 +89,7 @@ abstract class ServerProvider {
   /// Tries to create an empty unattached [ServerProviderVolume].
   ///
   /// If success, returns this volume information.
-  Future<GenericResult<ServerProviderVolume?>> createVolume(
+  Future<ResourceCreationResult<ServerProviderVolume>> createVolume(
     final int gb,
     final String location,
   );
@@ -118,7 +108,7 @@ abstract class ServerProvider {
   /// to an accessible machine by the provided identificator.
   Future<GenericResult<bool>> attachVolume(
     final ServerProviderVolume volume,
-    final int serverId,
+    final String providerId,
   );
 
   /// Tries to attach the requested accessible [ServerProviderVolume]
@@ -128,14 +118,14 @@ abstract class ServerProvider {
   /// Returns metadata of an accessible machine by the provided identificator
   /// to show on ServerDetailsScreen.
   Future<GenericResult<List<ServerMetadataEntity>>> getMetadata(
-    final int serverId,
+    final String providerId,
     final String location,
   );
 
   /// Returns information about cpu and bandwidth load within the provided
   /// time period of the requested accessible machine.
   Future<GenericResult<ServerMetrics?>> getMetrics(
-    final int serverId,
+    final String providerId,
     final DateTime start,
     final DateTime end,
   );

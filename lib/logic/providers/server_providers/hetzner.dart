@@ -1,47 +1,56 @@
 // ignore_for_file: avoid_dynamic_calls
 
-import 'dart:convert';
-
-import 'package:easy_localization/easy_localization.dart';
+import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/server_providers/hetzner/hetzner_api.dart';
-import 'package:selfprivacy/logic/models/callback_dialogue_branching.dart';
 import 'package:selfprivacy/logic/models/disk_size.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/json/hetzner_server_info.dart';
 import 'package:selfprivacy/logic/models/metrics.dart';
 import 'package:selfprivacy/logic/models/price.dart';
+import 'package:selfprivacy/logic/models/provisioning_request.dart';
+import 'package:selfprivacy/logic/models/provisioning_result.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
 import 'package:selfprivacy/logic/models/server_metadata.dart';
 import 'package:selfprivacy/logic/models/server_provider_location.dart';
 import 'package:selfprivacy/logic/models/server_type.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
-import 'package:selfprivacy/utils/app_logger.dart';
 import 'package:selfprivacy/utils/extensions/string_extensions.dart';
 import 'package:selfprivacy/utils/network_utils.dart';
-import 'package:selfprivacy/utils/password_generator.dart';
 
 class ApiAdapter {
-  ApiAdapter({final bool isWithToken = true, final String? token})
-    : _api = HetznerApi(isWithToken: isWithToken, token: token ?? '');
+  ApiAdapter({
+    final bool isWithToken = true,
+    final String? token,
+    this.clientFactory,
+  }) : _api = HetznerApi(
+         isWithToken: isWithToken,
+         token: token ?? '',
+         clientFactory: clientFactory,
+       );
 
-  HetznerApi api({final bool getInitialized = true}) =>
-      getInitialized ? _api : HetznerApi(isWithToken: false);
+  HetznerApi api({final bool getInitialized = true}) => getInitialized
+      ? _api
+      : HetznerApi(isWithToken: false, clientFactory: clientFactory);
 
   final HetznerApi _api;
+  final RestApiClientFactory? clientFactory;
 }
 
 class HetznerServerProvider extends ServerProvider {
-  HetznerServerProvider() : _adapter = ApiAdapter(isWithToken: false);
+  HetznerServerProvider({final RestApiClientFactory? clientFactory})
+    : _adapter = ApiAdapter(isWithToken: false, clientFactory: clientFactory);
   HetznerServerProvider.load({
-    required final bool isAuthorized,
-    final String? token,
-  }) : _adapter = ApiAdapter(isWithToken: isAuthorized, token: token);
+    required final String token,
+    final RestApiClientFactory? clientFactory,
+  }) : _adapter = ApiAdapter(
+         isWithToken: true,
+         token: token,
+         clientFactory: clientFactory,
+       );
 
   final ApiAdapter _adapter;
   final Currency currency = Currency.fromType(CurrencyType.eur);
   int? cachedCoreAmount;
-
-  static final logger = const AppLogger(name: 'hetzner').log;
 
   @override
   bool get isAuthorized => _adapter.api().isWithToken;
@@ -71,7 +80,7 @@ class HetznerServerProvider extends ServerProvider {
       ServerBasicInfo? server;
       try {
         server = ServerBasicInfo(
-          id: hetznerServer.id,
+          providerId: hetznerServer.id.toString(),
           name: hetznerServer.name,
           ip: hetznerServer.publicNet.ipv4!.ip,
           reverseDns: hetznerServer.publicNet.ipv4!.reverseDns,
@@ -89,7 +98,9 @@ class HetznerServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<ServerType?>> getServerType(final int serverId) async {
+  Future<GenericResult<ServerType?>> getServerType(
+    final String providerId,
+  ) async {
     ServerType? serverType;
     HetznerServerInfo? server;
     final result = await _adapter.api().getServers();
@@ -104,8 +115,8 @@ class HetznerServerProvider extends ServerProvider {
 
     final List<HetznerServerInfo> hetznerServers = result.data;
     for (final hetznerServer in hetznerServers) {
-      if (hetznerServer.publicNet.ipv4 != null ||
-          hetznerServer.id == serverId) {
+      if (hetznerServer.publicNet.ipv4 != null &&
+          hetznerServer.id.toString() == providerId) {
         server = hetznerServer;
         break;
       }
@@ -113,7 +124,7 @@ class HetznerServerProvider extends ServerProvider {
 
     if (server == null) {
       const String msg = 'getServerType: no server!';
-      logger(msg);
+
       return GenericResult(success: false, data: serverType, message: msg);
     }
 
@@ -126,7 +137,7 @@ class HetznerServerProvider extends ServerProvider {
 
     if (priceValue == null) {
       const String msg = 'getServerType: no price!';
-      logger(msg);
+
       return GenericResult(success: false, data: serverType, message: msg);
     }
 
@@ -151,250 +162,149 @@ class HetznerServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<CallbackDialogueBranching?>> launchInstallation(
-    final LaunchInstallationData installationData,
+  Future<ProvisioningResult> provisionServer(
+    final ProvisioningRequest request,
   ) async {
+    final resources = <ProvisionedResource>[];
     final volumeResult = await _adapter.api().createVolume(
-      gb: installationData.storageSize.gibibyte.toInt(),
-      region: installationData.location,
+      gb: request.storageSize.gibibyte.toInt(),
+      region: request.location,
     );
-
-    if (!volumeResult.success || volumeResult.data == null) {
-      return GenericResult(
-        data: CallbackDialogueBranching(
-          choices: [
-            CallbackDialogueChoice(
-              title: 'basis.cancel'.tr(),
-              callback: () async => await installationData.errorCallback(),
-            ),
-            CallbackDialogueChoice(
-              title: 'modals.try_again'.tr(),
-              callback: () => launchInstallation(installationData),
-            ),
-          ],
-          description:
-              volumeResult.message ?? 'modals.volume_creation_error'.tr(),
-          title: 'modals.unexpected_error'.tr(),
+    if (volumeResult.wasCreated) {
+      resources.add(
+        ProvisionedResource(
+          provider: type,
+          kind: ProvisionedResourceKind.volume,
+          id: volumeResult.resourceId,
         ),
-        success: false,
-        message: volumeResult.message,
+      );
+    }
+    if (!volumeResult.success ||
+        volumeResult.data == null ||
+        volumeResult.outcome != ResourceCreationOutcome.confirmed) {
+      return ProvisioningFailed(
+        stage: ProvisioningStage.createVolume,
+        kind: switch (volumeResult.outcome) {
+          ResourceCreationOutcome.confirmed =>
+            ProvisioningFailureKind.unreadable,
+          ResourceCreationOutcome.rejected => ProvisioningFailureKind.rejected,
+          ResourceCreationOutcome.indeterminate =>
+            ProvisioningFailureKind.indeterminate,
+        },
+        resources: resources,
         code: volumeResult.code,
       );
     }
 
     final volume = volumeResult.data!;
-    final serverApiToken = StringGenerators.apiToken();
-    final hostname = getHostnameFromDomain(
-      installationData.serverDomain.domainName,
-    );
-
     final serverResult = await _adapter.api().createServer(
-      dnsApiToken: installationData.dnsApiToken,
-      rootUser: installationData.rootUser,
-      domainName: installationData.serverDomain.domainName,
-      serverType: installationData.serverTypeId,
-      dnsProviderType: installationData.dnsProviderType.toInfectName(),
-      hostName: hostname,
+      dnsApiCredential: request.dnsApiCredential,
+      domainName: request.serverDomain.domainName,
+      serverType: request.serverTypeId,
+      hostName: getHostnameFromDomain(request.serverDomain.domainName),
       volumeId: volume.id,
-      base64Password: base64.encode(
-        utf8.encode(installationData.rootUser.password ?? 'PASS'),
-      ),
-      databasePassword: StringGenerators.dbPassword(),
-      serverApiToken: serverApiToken,
-      customSshKey: installationData.customSshKey,
-      region: installationData.location,
+      serverApiToken: request.serverApiToken,
+      customSshKey: request.customSshKey,
+      region: request.location,
     );
-
-    if (!serverResult.success || serverResult.data == null) {
-      await _adapter.api().deleteVolume(volume.id);
-      await Future.delayed(const Duration(seconds: 5));
-      if (serverResult.message != null &&
-          serverResult.message == 'uniqueness_error') {
-        return GenericResult(
-          data: CallbackDialogueBranching(
-            choices: [
-              CallbackDialogueChoice(
-                title: 'basis.cancel'.tr(),
-                callback: () async => installationData.errorCallback(),
-              ),
-              CallbackDialogueChoice(
-                title: 'modals.yes'.tr(),
-                callback: () async {
-                  final deleting = await deleteServer(hostname);
-                  if (deleting.success) {
-                    return launchInstallation(installationData);
-                  }
-
-                  return deleting;
-                },
-              ),
-            ],
-            description: 'modals.destroy_server'.tr(),
-            title: 'modals.already_exists'.tr(),
-          ),
-          success: false,
-          message: volumeResult.message,
-          code: volumeResult.code,
-        );
-      } else {
-        return GenericResult(
-          data: CallbackDialogueBranching(
-            choices: [
-              CallbackDialogueChoice(
-                title: 'basis.cancel'.tr(),
-                callback: () async {
-                  final deletion = await deleteServer(hostname);
-                  if (deletion.success) {
-                    installationData.errorCallback();
-                  }
-
-                  return deletion;
-                },
-              ),
-              CallbackDialogueChoice(
-                title: 'modals.try_again'.tr(),
-                callback: () => launchInstallation(installationData),
-              ),
-            ],
-            description:
-                volumeResult.message ?? 'recovering.generic_error'.tr(),
-            title: 'modals.unexpected_error'.tr(),
-          ),
-          success: false,
-          message: volumeResult.message,
-          code: volumeResult.code,
-        );
-      }
-    }
-
-    final serverDetails = ServerHostingDetails(
-      id: serverResult.data!.id,
-      ip4: serverResult.data!.publicNet.ipv4!.ip,
-      createTime: DateTime.now(),
-      volume: ServerProviderVolume(
-        id: volume.id,
-        name: volume.name,
-        sizeByte: volume.size * 1024 * 1024 * 1024,
-        serverId: volume.serverId,
-        linuxDevice: volume.linuxDevice,
-      ),
-      apiToken: serverApiToken,
-      provider: ServerProviderType.hetzner,
-    );
-
-    cachedCoreAmount = serverResult.data!.serverType.cores;
-
-    final createDnsResult = await _adapter.api().createReverseDns(
-      serverId: serverDetails.id,
-      ip4: serverDetails.ip4,
-      dnsPtr: installationData.serverDomain.domainName,
-    );
-
-    if (!createDnsResult.success) {
-      return GenericResult(
-        data: CallbackDialogueBranching(
-          choices: [
-            CallbackDialogueChoice(
-              title: 'basis.cancel'.tr(),
-              callback: () async {
-                final deletion = await deleteServer(hostname);
-                if (deletion.success) {
-                  installationData.errorCallback();
-                }
-
-                return deletion;
-              },
-            ),
-            CallbackDialogueChoice(
-              title: 'modals.try_again'.tr(),
-              callback: () async {
-                await _adapter.api().deleteVolume(volume.id);
-                await Future.delayed(const Duration(seconds: 5));
-                final deletion = await deleteServer(hostname);
-                if (deletion.success) {
-                  await Future.delayed(const Duration(seconds: 5));
-                  return launchInstallation(installationData);
-                }
-
-                return deletion;
-              },
-            ),
-          ],
-          description: volumeResult.message ?? 'recovering.generic_error'.tr(),
-          title: 'modals.unexpected_error'.tr(),
+    if (serverResult.wasCreated) {
+      resources.add(
+        ProvisionedResource(
+          provider: type,
+          kind: ProvisionedResourceKind.server,
+          id: serverResult.resourceId,
         ),
-        success: false,
-        message: volumeResult.message,
-        code: volumeResult.code,
+      );
+    }
+    if (!serverResult.success ||
+        serverResult.data == null ||
+        serverResult.outcome != ResourceCreationOutcome.confirmed) {
+      return ProvisioningFailed(
+        stage: ProvisioningStage.createServer,
+        kind: switch (serverResult.outcome) {
+          ResourceCreationOutcome.confirmed =>
+            ProvisioningFailureKind.unreadable,
+          ResourceCreationOutcome.rejected
+              when serverResult.message == 'uniqueness_error' =>
+            ProvisioningFailureKind.nameConflict,
+          ResourceCreationOutcome.rejected => ProvisioningFailureKind.rejected,
+          ResourceCreationOutcome.indeterminate =>
+            ProvisioningFailureKind.indeterminate,
+        },
+        resources: resources,
+        code: serverResult.code,
       );
     }
 
-    await installationData.successCallback(serverDetails);
-    return GenericResult(success: true, data: null);
+    final server = serverResult.data!;
+    final ipv4 = server.publicNet.ipv4?.ip;
+    if (ipv4 == null) {
+      return ProvisioningFailed(
+        stage: ProvisioningStage.awaitIpv4,
+        kind: ProvisioningFailureKind.unreadable,
+        resources: resources,
+      );
+    }
+    cachedCoreAmount = server.serverType.cores;
+    final reverseDns = await _adapter.api().createReverseDns(
+      serverId: server.id,
+      ip4: ipv4,
+      dnsPtr: request.serverDomain.domainName,
+    );
+    if (!reverseDns.success) {
+      return ProvisioningFailed(
+        stage: ProvisioningStage.setReverseDns,
+        kind: ProvisioningFailureKind.actionFailed,
+        resources: resources,
+        code: reverseDns.code,
+      );
+    }
+    return ProvisioningCompleted(
+      details: ServerHostingDetails(
+        providerId: server.id.toString(),
+        ip4: ipv4,
+        createTime: DateTime.now(),
+        volume: ServerProviderVolume(
+          id: volume.id.toString(),
+          name: volume.name,
+          sizeByte: volume.size * 1024 * 1024 * 1024,
+          serverId: volume.serverId?.toString(),
+          linuxDevice: volume.linuxDevice,
+        ),
+        apiToken: request.serverApiToken,
+        provider: type,
+      ),
+      resources: resources,
+    );
   }
 
   @override
-  Future<GenericResult<CallbackDialogueBranching?>> deleteServer(
-    final String hostname,
+  Future<GenericResult<void>> deleteProvisionedResource(
+    final ProvisionedResource resource,
   ) async {
-    final serversResult = await _adapter.api().getServers();
-    try {
-      final servers = serversResult.data;
-      HetznerServerInfo? foundServer;
-      for (final server in servers) {
-        if (server.name == hostname) {
-          foundServer = server;
-          break;
-        }
-      }
-
-      for (final volumeId in foundServer!.volumes) {
-        await _adapter.api().detachVolume(volumeId);
-      }
-
-      await Future.delayed(const Duration(seconds: 10));
-      final List<Future> laterFutures = <Future>[];
-
-      for (final volumeId in foundServer.volumes) {
-        laterFutures.add(_adapter.api().deleteVolume(volumeId));
-      }
-      laterFutures.add(_adapter.api().deleteServer(serverId: foundServer.id));
-
-      await Future.wait(laterFutures);
-    } catch (e) {
-      logger(e.toString());
-      return GenericResult(
-        success: false,
-        data: CallbackDialogueBranching(
-          choices: [
-            CallbackDialogueChoice(title: 'basis.cancel'.tr(), callback: null),
-            CallbackDialogueChoice(
-              title: 'modals.try_again'.tr(),
-              callback: () async {
-                await Future.delayed(const Duration(seconds: 5));
-                return deleteServer(hostname);
-              },
-            ),
-          ],
-          description: 'modals.try_again'.tr(),
-          title: 'modals.server_deletion_error'.tr(),
-        ),
-        message: e.toString(),
-      );
+    final id = int.tryParse(resource.id ?? '');
+    if (resource.provider != type || id == null || id <= 0) {
+      return GenericResult(success: false, data: null);
     }
-
-    return GenericResult(success: true, data: null);
+    return switch (resource.kind) {
+      ProvisionedResourceKind.server => deleteServer(resource.id!),
+      ProvisionedResourceKind.volume => _adapter.api().deleteVolume(id),
+    };
   }
 
   @override
-  Future<GenericResult<bool>> tryInitApiByToken(final String token) async {
-    final api = _adapter.api(getInitialized: false);
-    final result = await api.isApiTokenValid(token);
-    if (!result.data || !result.success) {
-      return result;
+  Future<GenericResult<void>> deleteServer(final String providerId) async {
+    final id = int.tryParse(providerId);
+    if (id == null || id <= 0) {
+      return GenericResult(success: false, data: null);
     }
+    return _adapter.api().deleteServer(serverId: id);
+  }
 
-    return result;
+  @override
+  Future<GenericResult<bool>> tryInitApiByToken(final String token) {
+    final api = _adapter.api(getInitialized: false);
+    return api.isApiTokenValid(token);
   }
 
   @override
@@ -407,7 +317,7 @@ class HetznerServerProvider extends ServerProvider {
         success: result.success,
         data: locations,
         code: result.code,
-        message: result.message,
+        message: serverProviderConnectionErrorMessageKey,
       );
     }
 
@@ -442,13 +352,21 @@ class HetznerServerProvider extends ServerProvider {
         success: result.success,
         data: types,
         code: result.code,
-        message: result.message,
+        message: serverProviderConnectionErrorMessageKey,
       );
     }
 
     final rawTypes = result.data;
     for (final rawType in rawTypes) {
       if (rawType.architecture == 'arm') {
+        continue;
+      }
+      final locationEntry = rawType.locations
+          .where((final l) => l.name == location.identifier)
+          .firstOrNull;
+      if (locationEntry == null ||
+          !locationEntry.available ||
+          locationEntry.deprecation != null) {
         continue;
       }
       for (final rawPrice in rawType.prices) {
@@ -468,13 +386,14 @@ class HetznerServerProvider extends ServerProvider {
       }
     }
 
+    types.sort((final a, final b) => a.price.value.compareTo(b.price.value));
     return GenericResult(success: true, data: types);
   }
 
   @override
-  Future<GenericResult<DateTime?>> powerOn(final int serverId) async {
+  Future<GenericResult<DateTime?>> powerOn(final String providerId) async {
     DateTime? timestamp;
-    final result = await _adapter.api().powerOn(serverId);
+    final result = await _adapter.api().powerOn(int.parse(providerId));
     if (!result.success) {
       return GenericResult(
         success: false,
@@ -490,9 +409,9 @@ class HetznerServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<DateTime?>> restart(final int serverId) async {
+  Future<GenericResult<DateTime?>> restart(final String providerId) async {
     DateTime? timestamp;
-    final result = await _adapter.api().restart(serverId);
+    final result = await _adapter.api().restart(int.parse(providerId));
     if (!result.success) {
       return GenericResult(
         success: false,
@@ -560,10 +479,10 @@ class HetznerServerProvider extends ServerProvider {
         final volumeDevice = rawVolume.linuxDevice;
         final volumeLocation = rawVolume.location.name;
         final volume = ServerProviderVolume(
-          id: volumeId,
+          id: volumeId.toString(),
           name: volumeName,
           sizeByte: volumeSize,
-          serverId: volumeServer,
+          serverId: volumeServer?.toString(),
           linuxDevice: volumeDevice,
           location: volumeLocation,
         );
@@ -582,7 +501,7 @@ class HetznerServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<ServerProviderVolume?>> createVolume(
+  Future<ResourceCreationResult<ServerProviderVolume>> createVolume(
     final int gb,
     final String location,
   ) async {
@@ -591,9 +510,11 @@ class HetznerServerProvider extends ServerProvider {
     final result = await _adapter.api().createVolume(gb: gb, region: location);
 
     if (!result.success || result.data == null) {
-      return GenericResult(
+      return ResourceCreationResult(
         data: null,
         success: false,
+        outcome: result.outcome,
+        resourceId: result.resourceId,
         message: result.message,
         code: result.code,
       );
@@ -601,68 +522,101 @@ class HetznerServerProvider extends ServerProvider {
 
     try {
       volume = ServerProviderVolume(
-        id: result.data!.id,
+        id: result.data!.id.toString(),
         name: result.data!.name,
         sizeByte: result.data!.size * 1024 * 1024 * 1024,
-        serverId: result.data!.serverId,
+        serverId: result.data!.serverId?.toString(),
         linuxDevice: result.data!.linuxDevice,
       );
     } catch (e) {
-      logger(e.toString());
-      return GenericResult(data: null, success: false, message: e.toString());
+      return ResourceCreationResult(
+        data: null,
+        success: false,
+        outcome: result.outcome,
+        resourceId: result.resourceId,
+        message: e.toString(),
+      );
     }
 
-    return GenericResult(
+    return ResourceCreationResult(
       data: volume,
       success: true,
+      outcome: result.outcome,
+      resourceId: result.resourceId,
       code: result.code,
       message: result.message,
     );
   }
 
   @override
-  Future<GenericResult<void>> deleteVolume(final ServerProviderVolume volume) =>
-      _adapter.api().deleteVolume(volume.id);
+  Future<GenericResult<void>> deleteVolume(
+    final ServerProviderVolume volume,
+  ) async {
+    final id = int.tryParse(volume.id ?? '');
+    if (id == null || id <= 0) {
+      return GenericResult(success: false, data: null);
+    }
+    return _adapter.api().deleteVolume(id);
+  }
 
   @override
   Future<GenericResult<bool>> resizeVolume(
     final ServerProviderVolume volume,
     final DiskSize size,
-  ) => _adapter.api().resizeVolume(
-    HetznerVolume(
-      volume.id,
-      volume.sizeByte,
-      volume.serverId,
-      volume.name,
-      volume.linuxDevice,
-      HetznerLocation.empty(),
-    ),
-    size,
-  );
+  ) async {
+    final id = int.tryParse(volume.id ?? '');
+    if (id == null || id <= 0) {
+      return GenericResult(success: false, data: false);
+    }
+    return _adapter.api().resizeVolume(
+      HetznerVolume(
+        id,
+        volume.sizeByte,
+        int.tryParse(volume.serverId ?? ''),
+        volume.name,
+        volume.linuxDevice,
+        HetznerLocation.empty(),
+      ),
+      size,
+    );
+  }
 
   @override
   Future<GenericResult<bool>> attachVolume(
     final ServerProviderVolume volume,
-    final int serverId,
-  ) => _adapter.api().attachVolume(
-    HetznerVolume(
-      volume.id,
-      volume.sizeByte,
-      volume.serverId,
-      volume.name,
-      volume.linuxDevice,
-      HetznerLocation.empty(),
-    ),
-    serverId,
-  );
+    final String providerId,
+  ) async {
+    final id = int.tryParse(volume.id ?? '');
+    if (id == null || id <= 0) {
+      return GenericResult(success: false, data: false);
+    }
+    return _adapter.api().attachVolume(
+      HetznerVolume(
+        id,
+        volume.sizeByte,
+        int.tryParse(volume.serverId ?? ''),
+        volume.name,
+        volume.linuxDevice,
+        HetznerLocation.empty(),
+      ),
+      int.parse(providerId),
+    );
+  }
 
   @override
-  Future<GenericResult<bool>> detachVolume(final ServerProviderVolume volume) =>
-      _adapter.api().detachVolume(volume.id);
+  Future<GenericResult<bool>> detachVolume(
+    final ServerProviderVolume volume,
+  ) async {
+    final id = int.tryParse(volume.id ?? '');
+    if (id == null || id <= 0) {
+      return GenericResult(success: false, data: false);
+    }
+    return _adapter.api().detachVolume(id);
+  }
 
   @override
   Future<GenericResult<List<ServerMetadataEntity>>> getMetadata(
-    final int serverId,
+    final String providerId,
     final String location,
   ) async {
     List<ServerMetadataEntity> metadata = [];
@@ -701,10 +655,13 @@ class HetznerServerProvider extends ServerProvider {
       final Price pricePerGb = resultPricePerGb.data!.perVolumeGb;
       final Price pricePerIp = resultPricePerGb.data!.perPublicIpv4;
       final HetznerServerInfo server = servers.firstWhere(
-        (final server) => server.id == serverId,
+        (final server) => server.id.toString() == providerId,
       );
       final HetznerVolume volume = volumes.firstWhere(
         (final volume) => server.volumes.contains(volume.id),
+      );
+      final HetznerPriceInfo serverPrice = server.serverType.prices.firstWhere(
+        (final price) => price.location == server.location.name,
       );
 
       metadata = [
@@ -733,7 +690,7 @@ class HetznerServerProvider extends ServerProvider {
           trId: 'server.monthly_cost',
           value:
               // TODO(NaiJi): Make more descriptive
-              '${server.serverType.prices[1].monthly.toStringAsFixed(2)} + ${(volume.size * pricePerGb.value).toStringAsFixed(2)} + ${pricePerIp.value.toStringAsFixed(2)} ${currency.shortcode}',
+              '${serverPrice.monthly.toStringAsFixed(2)} + ${(volume.size * pricePerGb.value).toStringAsFixed(2)} + ${pricePerIp.value.toStringAsFixed(2)} ${currency.shortcode}',
         ),
         ServerMetadataEntity(
           type: MetadataType.location,
@@ -755,7 +712,7 @@ class HetznerServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<ServerMetrics?>> getMetrics(
-    final int serverId,
+    final String providerId,
     final DateTime start,
     final DateTime end,
   ) async {
@@ -783,7 +740,7 @@ class HetznerServerProvider extends ServerProvider {
       }
 
       for (final server in serversResult.data) {
-        if (server.id == serverId) {
+        if (server.id.toString() == providerId) {
           cachedCoreAmount = server.serverType.cores;
         }
       }
@@ -811,7 +768,7 @@ class HetznerServerProvider extends ServerProvider {
     }
 
     final cpuResult = await _adapter.api().getMetrics(
-      serverId,
+      int.parse(providerId),
       start,
       end,
       'cpu',
@@ -827,7 +784,7 @@ class HetznerServerProvider extends ServerProvider {
     }
 
     final netResult = await _adapter.api().getMetrics(
-      serverId,
+      int.parse(providerId),
       start,
       end,
       'network',

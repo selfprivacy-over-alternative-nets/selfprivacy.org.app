@@ -46,7 +46,7 @@ class ProgressDrawer extends StatelessWidget {
                       ...steps.map((final step) {
                         final index = steps.indexOf(step);
                         return _StepIndicator(
-                          title: step.tr(),
+                          title: step.tr(context: context),
                           isCurrent: index == currentStep,
                           isCompleted: index < currentStep,
                         );
@@ -79,12 +79,11 @@ class _StepIndicator extends StatelessWidget {
   @override
   Widget build(final BuildContext context) => ListTile(
     selected: isCurrent,
-    leading:
-        isCurrent
-            ? const _StepCurrentIcon()
-            : isCompleted
-            ? const _StepCompletedIcon()
-            : const _StepPendingIcon(),
+    leading: isCurrent
+        ? const _StepCurrentIcon()
+        : isCompleted
+        ? const _StepCompletedIcon()
+        : const _StepPendingIcon(),
     title: Text(title),
     textColor: Theme.of(context).colorScheme.onSurfaceVariant,
     iconColor: Theme.of(context).colorScheme.onSurfaceVariant,

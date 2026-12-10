@@ -16,21 +16,19 @@ class HetznerServerInfo {
   );
   final int id;
   final String name;
+  @JsonKey(unknownEnumValue: ServerStatus.unknown)
   final ServerStatus status;
   final DateTime created;
+  @JsonKey(defaultValue: <int>[])
   final List<int> volumes;
 
   @JsonKey(name: 'server_type')
   final HetznerServerTypeInfo serverType;
 
-  @JsonKey(name: 'datacenter', fromJson: HetznerServerInfo.locationFromJson)
   final HetznerLocation location;
 
   @JsonKey(name: 'public_net')
   final HetznerPublicNetInfo publicNet;
-
-  static HetznerLocation locationFromJson(final Map json) =>
-      HetznerLocation.fromJson(json['location']);
 
   static HetznerServerInfo fromJson(final Map<String, dynamic> json) =>
       _$HetznerServerInfoFromJson(json);
@@ -48,15 +46,15 @@ class HetznerPublicNetInfo {
 @JsonSerializable()
 class HetznerIp4 {
   HetznerIp4({
-    required this.id,
     required this.ip,
     required this.blocked,
     required this.reverseDns,
+    this.id,
   });
   final bool blocked;
   @JsonKey(name: 'dns_ptr')
   final String reverseDns;
-  final int id;
+  final int? id;
   final String ip;
 
   static HetznerIp4 fromJson(final Map<String, dynamic> json) =>
@@ -85,6 +83,7 @@ class HetznerServerTypeInfo {
     this.name,
     this.description,
     this.architecture,
+    this.locations,
   );
   final int cores;
   final num memory;
@@ -96,8 +95,25 @@ class HetznerServerTypeInfo {
 
   final List<HetznerPriceInfo> prices;
 
+  @JsonKey(defaultValue: [])
+  final List<HetznerServerTypeLocation> locations;
+
   static HetznerServerTypeInfo fromJson(final Map<String, dynamic> json) =>
       _$HetznerServerTypeInfoFromJson(json);
+}
+
+@JsonSerializable()
+class HetznerServerTypeLocation {
+  HetznerServerTypeLocation(this.name, this.deprecation, this.available);
+
+  final String name;
+
+  final Map<String, dynamic>? deprecation;
+
+  final bool available;
+
+  static HetznerServerTypeLocation fromJson(final Map<String, dynamic> json) =>
+      _$HetznerServerTypeLocationFromJson(json);
 }
 
 @JsonSerializable()
@@ -182,7 +198,7 @@ class HetznerLocation {
 ///
 /// Please see Hetzner Docs for more details about Volumes.
 /// https://docs.hetzner.cloud/#volumes
-@JsonSerializable()
+@JsonSerializable(createToJson: false)
 class HetznerVolume {
   HetznerVolume(
     this.id,
@@ -199,8 +215,35 @@ class HetznerVolume {
   /// Size in GB of the Volume
   final int size;
 
-  /// ID of the Server the Volume is attached to, null if it is not attached at all
+  /// ID of the Server the Volume is attached to, null if it is not attached.
+  @JsonKey(name: 'assignee', readValue: _readServerId)
   final int? serverId;
+
+  static Object? _readServerId(
+    final Map<dynamic, dynamic> json,
+    final String key,
+  ) {
+    // Older responses (and recorded cassettes) only have `server`. An explicit
+    // null assignee must not fall back to a stale value of the deprecated field.
+    if (!json.containsKey(key)) {
+      if (!json.containsKey('server')) {
+        throw const FormatException('Hetzner volume has no attachment field.');
+      }
+      return json['server'];
+    }
+    final assignee = json[key];
+    if (assignee == null) {
+      return null;
+    }
+    if (assignee is! Map<String, dynamic> || assignee['type'] != 'server') {
+      throw const FormatException('Unsupported Hetzner volume assignee.');
+    }
+    final id = assignee['id'];
+    if (id is! int || id < 1 || id > 9007199254740991) {
+      throw const FormatException('Invalid Hetzner volume assignee ID.');
+    }
+    return id;
+  }
 
   /// Name of the Resource. Is unique per Project.
   final String name;

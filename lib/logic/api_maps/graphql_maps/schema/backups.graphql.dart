@@ -5,54 +5,76 @@ import 'package:selfprivacy/utils/scalars.dart';
 import 'schema.graphql.dart';
 import 'server_api.graphql.dart';
 
-class Fragment$genericBackupConfigReturn {
-  Fragment$genericBackupConfigReturn({
-    required this.code,
-    required this.message,
-    required this.success,
-    this.configuration,
-    this.$__typename = 'GenericBackupConfigReturn',
+class Fragment$backupConfigurationFields {
+  Fragment$backupConfigurationFields({
+    this.autobackupPeriod,
+    required this.encryptionKey,
+    required this.isInitialized,
+    this.locationId,
+    this.locationName,
+    required this.provider,
+    required this.autobackupQuotas,
+    this.$__typename = 'BackupConfiguration',
   });
 
-  factory Fragment$genericBackupConfigReturn.fromJson(
-      Map<String, dynamic> json) {
-    final l$code = json['code'];
-    final l$message = json['message'];
-    final l$success = json['success'];
-    final l$configuration = json['configuration'];
+  factory Fragment$backupConfigurationFields.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$autobackupPeriod = json['autobackupPeriod'];
+    final l$encryptionKey = json['encryptionKey'];
+    final l$isInitialized = json['isInitialized'];
+    final l$locationId = json['locationId'];
+    final l$locationName = json['locationName'];
+    final l$provider = json['provider'];
+    final l$autobackupQuotas = json['autobackupQuotas'];
     final l$$__typename = json['__typename'];
-    return Fragment$genericBackupConfigReturn(
-      code: (l$code as int),
-      message: (l$message as String),
-      success: (l$success as bool),
-      configuration: l$configuration == null
-          ? null
-          : Fragment$genericBackupConfigReturn$configuration.fromJson(
-              (l$configuration as Map<String, dynamic>)),
+    return Fragment$backupConfigurationFields(
+      autobackupPeriod: (l$autobackupPeriod as int?),
+      encryptionKey: (l$encryptionKey as String),
+      isInitialized: (l$isInitialized as bool),
+      locationId: (l$locationId as String?),
+      locationName: (l$locationName as String?),
+      provider: fromJson$Enum$BackupProvider((l$provider as String)),
+      autobackupQuotas:
+          Fragment$backupConfigurationFields$autobackupQuotas.fromJson(
+            (l$autobackupQuotas as Map<String, dynamic>),
+          ),
       $__typename: (l$$__typename as String),
     );
   }
 
-  final int code;
+  final int? autobackupPeriod;
 
-  final String message;
+  final String encryptionKey;
 
-  final bool success;
+  final bool isInitialized;
 
-  final Fragment$genericBackupConfigReturn$configuration? configuration;
+  final String? locationId;
+
+  final String? locationName;
+
+  final Enum$BackupProvider provider;
+
+  final Fragment$backupConfigurationFields$autobackupQuotas autobackupQuotas;
 
   final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
-    final l$code = code;
-    _resultData['code'] = l$code;
-    final l$message = message;
-    _resultData['message'] = l$message;
-    final l$success = success;
-    _resultData['success'] = l$success;
-    final l$configuration = configuration;
-    _resultData['configuration'] = l$configuration?.toJson();
+    final l$autobackupPeriod = autobackupPeriod;
+    _resultData['autobackupPeriod'] = l$autobackupPeriod;
+    final l$encryptionKey = encryptionKey;
+    _resultData['encryptionKey'] = l$encryptionKey;
+    final l$isInitialized = isInitialized;
+    _resultData['isInitialized'] = l$isInitialized;
+    final l$locationId = locationId;
+    _resultData['locationId'] = l$locationId;
+    final l$locationName = locationName;
+    _resultData['locationName'] = l$locationName;
+    final l$provider = provider;
+    _resultData['provider'] = toJson$Enum$BackupProvider(l$provider);
+    final l$autobackupQuotas = autobackupQuotas;
+    _resultData['autobackupQuotas'] = l$autobackupQuotas.toJson();
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     return _resultData;
@@ -60,16 +82,22 @@ class Fragment$genericBackupConfigReturn {
 
   @override
   int get hashCode {
-    final l$code = code;
-    final l$message = message;
-    final l$success = success;
-    final l$configuration = configuration;
+    final l$autobackupPeriod = autobackupPeriod;
+    final l$encryptionKey = encryptionKey;
+    final l$isInitialized = isInitialized;
+    final l$locationId = locationId;
+    final l$locationName = locationName;
+    final l$provider = provider;
+    final l$autobackupQuotas = autobackupQuotas;
     final l$$__typename = $__typename;
     return Object.hashAll([
-      l$code,
-      l$message,
-      l$success,
-      l$configuration,
+      l$autobackupPeriod,
+      l$encryptionKey,
+      l$isInitialized,
+      l$locationId,
+      l$locationName,
+      l$provider,
+      l$autobackupQuotas,
       l$$__typename,
     ]);
   }
@@ -79,28 +107,43 @@ class Fragment$genericBackupConfigReturn {
     if (identical(this, other)) {
       return true;
     }
-    if (other is! Fragment$genericBackupConfigReturn ||
+    if (other is! Fragment$backupConfigurationFields ||
         runtimeType != other.runtimeType) {
       return false;
     }
-    final l$code = code;
-    final lOther$code = other.code;
-    if (l$code != lOther$code) {
+    final l$autobackupPeriod = autobackupPeriod;
+    final lOther$autobackupPeriod = other.autobackupPeriod;
+    if (l$autobackupPeriod != lOther$autobackupPeriod) {
       return false;
     }
-    final l$message = message;
-    final lOther$message = other.message;
-    if (l$message != lOther$message) {
+    final l$encryptionKey = encryptionKey;
+    final lOther$encryptionKey = other.encryptionKey;
+    if (l$encryptionKey != lOther$encryptionKey) {
       return false;
     }
-    final l$success = success;
-    final lOther$success = other.success;
-    if (l$success != lOther$success) {
+    final l$isInitialized = isInitialized;
+    final lOther$isInitialized = other.isInitialized;
+    if (l$isInitialized != lOther$isInitialized) {
       return false;
     }
-    final l$configuration = configuration;
-    final lOther$configuration = other.configuration;
-    if (l$configuration != lOther$configuration) {
+    final l$locationId = locationId;
+    final lOther$locationId = other.locationId;
+    if (l$locationId != lOther$locationId) {
+      return false;
+    }
+    final l$locationName = locationName;
+    final lOther$locationName = other.locationName;
+    if (l$locationName != lOther$locationName) {
+      return false;
+    }
+    final l$provider = provider;
+    final lOther$provider = other.provider;
+    if (l$provider != lOther$provider) {
+      return false;
+    }
+    final l$autobackupQuotas = autobackupQuotas;
+    final lOther$autobackupQuotas = other.autobackupQuotas;
+    if (l$autobackupQuotas != lOther$autobackupQuotas) {
       return false;
     }
     final l$$__typename = $__typename;
@@ -112,189 +155,179 @@ class Fragment$genericBackupConfigReturn {
   }
 }
 
-extension UtilityExtension$Fragment$genericBackupConfigReturn
-    on Fragment$genericBackupConfigReturn {
-  CopyWith$Fragment$genericBackupConfigReturn<
-          Fragment$genericBackupConfigReturn>
-      get copyWith => CopyWith$Fragment$genericBackupConfigReturn(
-            this,
-            (i) => i,
-          );
+extension UtilityExtension$Fragment$backupConfigurationFields
+    on Fragment$backupConfigurationFields {
+  CopyWith$Fragment$backupConfigurationFields<
+    Fragment$backupConfigurationFields
+  >
+  get copyWith => CopyWith$Fragment$backupConfigurationFields(this, (i) => i);
 }
 
-abstract class CopyWith$Fragment$genericBackupConfigReturn<TRes> {
-  factory CopyWith$Fragment$genericBackupConfigReturn(
-    Fragment$genericBackupConfigReturn instance,
-    TRes Function(Fragment$genericBackupConfigReturn) then,
-  ) = _CopyWithImpl$Fragment$genericBackupConfigReturn;
+abstract class CopyWith$Fragment$backupConfigurationFields<TRes> {
+  factory CopyWith$Fragment$backupConfigurationFields(
+    Fragment$backupConfigurationFields instance,
+    TRes Function(Fragment$backupConfigurationFields) then,
+  ) = _CopyWithImpl$Fragment$backupConfigurationFields;
 
-  factory CopyWith$Fragment$genericBackupConfigReturn.stub(TRes res) =
-      _CopyWithStubImpl$Fragment$genericBackupConfigReturn;
+  factory CopyWith$Fragment$backupConfigurationFields.stub(TRes res) =
+      _CopyWithStubImpl$Fragment$backupConfigurationFields;
 
   TRes call({
-    int? code,
-    String? message,
-    bool? success,
-    Fragment$genericBackupConfigReturn$configuration? configuration,
+    int? autobackupPeriod,
+    String? encryptionKey,
+    bool? isInitialized,
+    String? locationId,
+    String? locationName,
+    Enum$BackupProvider? provider,
+    Fragment$backupConfigurationFields$autobackupQuotas? autobackupQuotas,
     String? $__typename,
   });
-  CopyWith$Fragment$genericBackupConfigReturn$configuration<TRes>
-      get configuration;
+  CopyWith$Fragment$backupConfigurationFields$autobackupQuotas<TRes>
+  get autobackupQuotas;
 }
 
-class _CopyWithImpl$Fragment$genericBackupConfigReturn<TRes>
-    implements CopyWith$Fragment$genericBackupConfigReturn<TRes> {
-  _CopyWithImpl$Fragment$genericBackupConfigReturn(
-    this._instance,
-    this._then,
-  );
+class _CopyWithImpl$Fragment$backupConfigurationFields<TRes>
+    implements CopyWith$Fragment$backupConfigurationFields<TRes> {
+  _CopyWithImpl$Fragment$backupConfigurationFields(this._instance, this._then);
 
-  final Fragment$genericBackupConfigReturn _instance;
+  final Fragment$backupConfigurationFields _instance;
 
-  final TRes Function(Fragment$genericBackupConfigReturn) _then;
+  final TRes Function(Fragment$backupConfigurationFields) _then;
 
   static const _undefined = <dynamic, dynamic>{};
 
   TRes call({
-    Object? code = _undefined,
-    Object? message = _undefined,
-    Object? success = _undefined,
-    Object? configuration = _undefined,
+    Object? autobackupPeriod = _undefined,
+    Object? encryptionKey = _undefined,
+    Object? isInitialized = _undefined,
+    Object? locationId = _undefined,
+    Object? locationName = _undefined,
+    Object? provider = _undefined,
+    Object? autobackupQuotas = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Fragment$genericBackupConfigReturn(
-        code:
-            code == _undefined || code == null ? _instance.code : (code as int),
-        message: message == _undefined || message == null
-            ? _instance.message
-            : (message as String),
-        success: success == _undefined || success == null
-            ? _instance.success
-            : (success as bool),
-        configuration: configuration == _undefined
-            ? _instance.configuration
-            : (configuration
-                as Fragment$genericBackupConfigReturn$configuration?),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Fragment$backupConfigurationFields(
+      autobackupPeriod: autobackupPeriod == _undefined
+          ? _instance.autobackupPeriod
+          : (autobackupPeriod as int?),
+      encryptionKey: encryptionKey == _undefined || encryptionKey == null
+          ? _instance.encryptionKey
+          : (encryptionKey as String),
+      isInitialized: isInitialized == _undefined || isInitialized == null
+          ? _instance.isInitialized
+          : (isInitialized as bool),
+      locationId: locationId == _undefined
+          ? _instance.locationId
+          : (locationId as String?),
+      locationName: locationName == _undefined
+          ? _instance.locationName
+          : (locationName as String?),
+      provider: provider == _undefined || provider == null
+          ? _instance.provider
+          : (provider as Enum$BackupProvider),
+      autobackupQuotas:
+          autobackupQuotas == _undefined || autobackupQuotas == null
+          ? _instance.autobackupQuotas
+          : (autobackupQuotas
+                as Fragment$backupConfigurationFields$autobackupQuotas),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
-  CopyWith$Fragment$genericBackupConfigReturn$configuration<TRes>
-      get configuration {
-    final local$configuration = _instance.configuration;
-    return local$configuration == null
-        ? CopyWith$Fragment$genericBackupConfigReturn$configuration.stub(
-            _then(_instance))
-        : CopyWith$Fragment$genericBackupConfigReturn$configuration(
-            local$configuration, (e) => call(configuration: e));
+  CopyWith$Fragment$backupConfigurationFields$autobackupQuotas<TRes>
+  get autobackupQuotas {
+    final local$autobackupQuotas = _instance.autobackupQuotas;
+    return CopyWith$Fragment$backupConfigurationFields$autobackupQuotas(
+      local$autobackupQuotas,
+      (e) => call(autobackupQuotas: e),
+    );
   }
 }
 
-class _CopyWithStubImpl$Fragment$genericBackupConfigReturn<TRes>
-    implements CopyWith$Fragment$genericBackupConfigReturn<TRes> {
-  _CopyWithStubImpl$Fragment$genericBackupConfigReturn(this._res);
+class _CopyWithStubImpl$Fragment$backupConfigurationFields<TRes>
+    implements CopyWith$Fragment$backupConfigurationFields<TRes> {
+  _CopyWithStubImpl$Fragment$backupConfigurationFields(this._res);
 
   TRes _res;
 
   call({
-    int? code,
-    String? message,
-    bool? success,
-    Fragment$genericBackupConfigReturn$configuration? configuration,
+    int? autobackupPeriod,
+    String? encryptionKey,
+    bool? isInitialized,
+    String? locationId,
+    String? locationName,
+    Enum$BackupProvider? provider,
+    Fragment$backupConfigurationFields$autobackupQuotas? autobackupQuotas,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
-  CopyWith$Fragment$genericBackupConfigReturn$configuration<TRes>
-      get configuration =>
-          CopyWith$Fragment$genericBackupConfigReturn$configuration.stub(_res);
+  CopyWith$Fragment$backupConfigurationFields$autobackupQuotas<TRes>
+  get autobackupQuotas =>
+      CopyWith$Fragment$backupConfigurationFields$autobackupQuotas.stub(_res);
 }
 
-const fragmentDefinitiongenericBackupConfigReturn = FragmentDefinitionNode(
-  name: NameNode(value: 'genericBackupConfigReturn'),
+const fragmentDefinitionbackupConfigurationFields = FragmentDefinitionNode(
+  name: NameNode(value: 'backupConfigurationFields'),
   typeCondition: TypeConditionNode(
-      on: NamedTypeNode(
-    name: NameNode(value: 'GenericBackupConfigReturn'),
-    isNonNull: false,
-  )),
+    on: NamedTypeNode(
+      name: NameNode(value: 'BackupConfiguration'),
+      isNonNull: false,
+    ),
+  ),
   directives: [],
-  selectionSet: SelectionSetNode(selections: [
-    FieldNode(
-      name: NameNode(value: 'code'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
-    FieldNode(
-      name: NameNode(value: 'message'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
-    FieldNode(
-      name: NameNode(value: 'success'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
-    FieldNode(
-      name: NameNode(value: 'configuration'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: SelectionSetNode(selections: [
-        FieldNode(
-          name: NameNode(value: 'provider'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: null,
-        ),
-        FieldNode(
-          name: NameNode(value: 'encryptionKey'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: null,
-        ),
-        FieldNode(
-          name: NameNode(value: 'isInitialized'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: null,
-        ),
-        FieldNode(
-          name: NameNode(value: 'autobackupPeriod'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: null,
-        ),
-        FieldNode(
-          name: NameNode(value: 'locationName'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: null,
-        ),
-        FieldNode(
-          name: NameNode(value: 'locationId'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: null,
-        ),
-        FieldNode(
-          name: NameNode(value: 'autobackupQuotas'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: SelectionSetNode(selections: [
+  selectionSet: SelectionSetNode(
+    selections: [
+      FieldNode(
+        name: NameNode(value: 'autobackupPeriod'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'encryptionKey'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'isInitialized'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'locationId'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'locationName'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'provider'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'autobackupQuotas'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: SelectionSetNode(
+          selections: [
             FieldNode(
               name: NameNode(value: 'last'),
               alias: null,
@@ -337,50 +370,42 @@ const fragmentDefinitiongenericBackupConfigReturn = FragmentDefinitionNode(
               directives: [],
               selectionSet: null,
             ),
-          ]),
+          ],
         ),
-        FieldNode(
-          name: NameNode(value: '__typename'),
-          alias: null,
-          arguments: [],
-          directives: [],
-          selectionSet: null,
-        ),
-      ]),
-    ),
-    FieldNode(
-      name: NameNode(value: '__typename'),
-      alias: null,
-      arguments: [],
-      directives: [],
-      selectionSet: null,
-    ),
-  ]),
+      ),
+      FieldNode(
+        name: NameNode(value: '__typename'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+    ],
+  ),
 );
-const documentNodeFragmentgenericBackupConfigReturn =
-    DocumentNode(definitions: [
-  fragmentDefinitiongenericBackupConfigReturn,
-]);
+const documentNodeFragmentbackupConfigurationFields = DocumentNode(
+  definitions: [fragmentDefinitionbackupConfigurationFields],
+);
 
-extension ClientExtension$Fragment$genericBackupConfigReturn
+extension ClientExtension$Fragment$backupConfigurationFields
     on graphql.GraphQLClient {
-  void writeFragment$genericBackupConfigReturn({
-    required Fragment$genericBackupConfigReturn data,
+  void writeFragment$backupConfigurationFields({
+    required Fragment$backupConfigurationFields data,
     required Map<String, dynamic> idFields,
     bool broadcast = true,
-  }) =>
-      this.writeFragment(
-        graphql.FragmentRequest(
-          idFields: idFields,
-          fragment: const graphql.Fragment(
-            fragmentName: 'genericBackupConfigReturn',
-            document: documentNodeFragmentgenericBackupConfigReturn,
-          ),
-        ),
-        data: data.toJson(),
-        broadcast: broadcast,
-      );
-  Fragment$genericBackupConfigReturn? readFragment$genericBackupConfigReturn({
+  }) => this.writeFragment(
+    graphql.FragmentRequest(
+      idFields: idFields,
+      fragment: const graphql.Fragment(
+        fragmentName: 'backupConfigurationFields',
+        document: documentNodeFragmentbackupConfigurationFields,
+      ),
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
+  Fragment$backupConfigurationFields? readFragment$backupConfigurationFields({
     required Map<String, dynamic> idFields,
     bool optimistic = true,
   }) {
@@ -388,290 +413,20 @@ extension ClientExtension$Fragment$genericBackupConfigReturn
       graphql.FragmentRequest(
         idFields: idFields,
         fragment: const graphql.Fragment(
-          fragmentName: 'genericBackupConfigReturn',
-          document: documentNodeFragmentgenericBackupConfigReturn,
+          fragmentName: 'backupConfigurationFields',
+          document: documentNodeFragmentbackupConfigurationFields,
         ),
       ),
       optimistic: optimistic,
     );
     return result == null
         ? null
-        : Fragment$genericBackupConfigReturn.fromJson(result);
+        : Fragment$backupConfigurationFields.fromJson(result);
   }
 }
 
-class Fragment$genericBackupConfigReturn$configuration {
-  Fragment$genericBackupConfigReturn$configuration({
-    required this.provider,
-    required this.encryptionKey,
-    required this.isInitialized,
-    this.autobackupPeriod,
-    this.locationName,
-    this.locationId,
-    required this.autobackupQuotas,
-    this.$__typename = 'BackupConfiguration',
-  });
-
-  factory Fragment$genericBackupConfigReturn$configuration.fromJson(
-      Map<String, dynamic> json) {
-    final l$provider = json['provider'];
-    final l$encryptionKey = json['encryptionKey'];
-    final l$isInitialized = json['isInitialized'];
-    final l$autobackupPeriod = json['autobackupPeriod'];
-    final l$locationName = json['locationName'];
-    final l$locationId = json['locationId'];
-    final l$autobackupQuotas = json['autobackupQuotas'];
-    final l$$__typename = json['__typename'];
-    return Fragment$genericBackupConfigReturn$configuration(
-      provider: fromJson$Enum$BackupProvider((l$provider as String)),
-      encryptionKey: (l$encryptionKey as String),
-      isInitialized: (l$isInitialized as bool),
-      autobackupPeriod: (l$autobackupPeriod as int?),
-      locationName: (l$locationName as String?),
-      locationId: (l$locationId as String?),
-      autobackupQuotas:
-          Fragment$genericBackupConfigReturn$configuration$autobackupQuotas
-              .fromJson((l$autobackupQuotas as Map<String, dynamic>)),
-      $__typename: (l$$__typename as String),
-    );
-  }
-
-  final Enum$BackupProvider provider;
-
-  final String encryptionKey;
-
-  final bool isInitialized;
-
-  final int? autobackupPeriod;
-
-  final String? locationName;
-
-  final String? locationId;
-
-  final Fragment$genericBackupConfigReturn$configuration$autobackupQuotas
-      autobackupQuotas;
-
-  final String $__typename;
-
-  Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
-    final l$provider = provider;
-    _resultData['provider'] = toJson$Enum$BackupProvider(l$provider);
-    final l$encryptionKey = encryptionKey;
-    _resultData['encryptionKey'] = l$encryptionKey;
-    final l$isInitialized = isInitialized;
-    _resultData['isInitialized'] = l$isInitialized;
-    final l$autobackupPeriod = autobackupPeriod;
-    _resultData['autobackupPeriod'] = l$autobackupPeriod;
-    final l$locationName = locationName;
-    _resultData['locationName'] = l$locationName;
-    final l$locationId = locationId;
-    _resultData['locationId'] = l$locationId;
-    final l$autobackupQuotas = autobackupQuotas;
-    _resultData['autobackupQuotas'] = l$autobackupQuotas.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
-  }
-
-  @override
-  int get hashCode {
-    final l$provider = provider;
-    final l$encryptionKey = encryptionKey;
-    final l$isInitialized = isInitialized;
-    final l$autobackupPeriod = autobackupPeriod;
-    final l$locationName = locationName;
-    final l$locationId = locationId;
-    final l$autobackupQuotas = autobackupQuotas;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$provider,
-      l$encryptionKey,
-      l$isInitialized,
-      l$autobackupPeriod,
-      l$locationName,
-      l$locationId,
-      l$autobackupQuotas,
-      l$$__typename,
-    ]);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) {
-      return true;
-    }
-    if (other is! Fragment$genericBackupConfigReturn$configuration ||
-        runtimeType != other.runtimeType) {
-      return false;
-    }
-    final l$provider = provider;
-    final lOther$provider = other.provider;
-    if (l$provider != lOther$provider) {
-      return false;
-    }
-    final l$encryptionKey = encryptionKey;
-    final lOther$encryptionKey = other.encryptionKey;
-    if (l$encryptionKey != lOther$encryptionKey) {
-      return false;
-    }
-    final l$isInitialized = isInitialized;
-    final lOther$isInitialized = other.isInitialized;
-    if (l$isInitialized != lOther$isInitialized) {
-      return false;
-    }
-    final l$autobackupPeriod = autobackupPeriod;
-    final lOther$autobackupPeriod = other.autobackupPeriod;
-    if (l$autobackupPeriod != lOther$autobackupPeriod) {
-      return false;
-    }
-    final l$locationName = locationName;
-    final lOther$locationName = other.locationName;
-    if (l$locationName != lOther$locationName) {
-      return false;
-    }
-    final l$locationId = locationId;
-    final lOther$locationId = other.locationId;
-    if (l$locationId != lOther$locationId) {
-      return false;
-    }
-    final l$autobackupQuotas = autobackupQuotas;
-    final lOther$autobackupQuotas = other.autobackupQuotas;
-    if (l$autobackupQuotas != lOther$autobackupQuotas) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
-    return true;
-  }
-}
-
-extension UtilityExtension$Fragment$genericBackupConfigReturn$configuration
-    on Fragment$genericBackupConfigReturn$configuration {
-  CopyWith$Fragment$genericBackupConfigReturn$configuration<
-          Fragment$genericBackupConfigReturn$configuration>
-      get copyWith => CopyWith$Fragment$genericBackupConfigReturn$configuration(
-            this,
-            (i) => i,
-          );
-}
-
-abstract class CopyWith$Fragment$genericBackupConfigReturn$configuration<TRes> {
-  factory CopyWith$Fragment$genericBackupConfigReturn$configuration(
-    Fragment$genericBackupConfigReturn$configuration instance,
-    TRes Function(Fragment$genericBackupConfigReturn$configuration) then,
-  ) = _CopyWithImpl$Fragment$genericBackupConfigReturn$configuration;
-
-  factory CopyWith$Fragment$genericBackupConfigReturn$configuration.stub(
-          TRes res) =
-      _CopyWithStubImpl$Fragment$genericBackupConfigReturn$configuration;
-
-  TRes call({
-    Enum$BackupProvider? provider,
-    String? encryptionKey,
-    bool? isInitialized,
-    int? autobackupPeriod,
-    String? locationName,
-    String? locationId,
-    Fragment$genericBackupConfigReturn$configuration$autobackupQuotas?
-        autobackupQuotas,
-    String? $__typename,
-  });
-  CopyWith$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas<
-      TRes> get autobackupQuotas;
-}
-
-class _CopyWithImpl$Fragment$genericBackupConfigReturn$configuration<TRes>
-    implements CopyWith$Fragment$genericBackupConfigReturn$configuration<TRes> {
-  _CopyWithImpl$Fragment$genericBackupConfigReturn$configuration(
-    this._instance,
-    this._then,
-  );
-
-  final Fragment$genericBackupConfigReturn$configuration _instance;
-
-  final TRes Function(Fragment$genericBackupConfigReturn$configuration) _then;
-
-  static const _undefined = <dynamic, dynamic>{};
-
-  TRes call({
-    Object? provider = _undefined,
-    Object? encryptionKey = _undefined,
-    Object? isInitialized = _undefined,
-    Object? autobackupPeriod = _undefined,
-    Object? locationName = _undefined,
-    Object? locationId = _undefined,
-    Object? autobackupQuotas = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Fragment$genericBackupConfigReturn$configuration(
-        provider: provider == _undefined || provider == null
-            ? _instance.provider
-            : (provider as Enum$BackupProvider),
-        encryptionKey: encryptionKey == _undefined || encryptionKey == null
-            ? _instance.encryptionKey
-            : (encryptionKey as String),
-        isInitialized: isInitialized == _undefined || isInitialized == null
-            ? _instance.isInitialized
-            : (isInitialized as bool),
-        autobackupPeriod: autobackupPeriod == _undefined
-            ? _instance.autobackupPeriod
-            : (autobackupPeriod as int?),
-        locationName: locationName == _undefined
-            ? _instance.locationName
-            : (locationName as String?),
-        locationId: locationId == _undefined
-            ? _instance.locationId
-            : (locationId as String?),
-        autobackupQuotas: autobackupQuotas == _undefined ||
-                autobackupQuotas == null
-            ? _instance.autobackupQuotas
-            : (autobackupQuotas
-                as Fragment$genericBackupConfigReturn$configuration$autobackupQuotas),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
-
-  CopyWith$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas<
-      TRes> get autobackupQuotas {
-    final local$autobackupQuotas = _instance.autobackupQuotas;
-    return CopyWith$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas(
-        local$autobackupQuotas, (e) => call(autobackupQuotas: e));
-  }
-}
-
-class _CopyWithStubImpl$Fragment$genericBackupConfigReturn$configuration<TRes>
-    implements CopyWith$Fragment$genericBackupConfigReturn$configuration<TRes> {
-  _CopyWithStubImpl$Fragment$genericBackupConfigReturn$configuration(this._res);
-
-  TRes _res;
-
-  call({
-    Enum$BackupProvider? provider,
-    String? encryptionKey,
-    bool? isInitialized,
-    int? autobackupPeriod,
-    String? locationName,
-    String? locationId,
-    Fragment$genericBackupConfigReturn$configuration$autobackupQuotas?
-        autobackupQuotas,
-    String? $__typename,
-  }) =>
-      _res;
-
-  CopyWith$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas<
-          TRes>
-      get autobackupQuotas =>
-          CopyWith$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas
-              .stub(_res);
-}
-
-class Fragment$genericBackupConfigReturn$configuration$autobackupQuotas {
-  Fragment$genericBackupConfigReturn$configuration$autobackupQuotas({
+class Fragment$backupConfigurationFields$autobackupQuotas {
+  Fragment$backupConfigurationFields$autobackupQuotas({
     required this.last,
     required this.daily,
     required this.weekly,
@@ -680,15 +435,16 @@ class Fragment$genericBackupConfigReturn$configuration$autobackupQuotas {
     this.$__typename = 'AutobackupQuotas',
   });
 
-  factory Fragment$genericBackupConfigReturn$configuration$autobackupQuotas.fromJson(
-      Map<String, dynamic> json) {
+  factory Fragment$backupConfigurationFields$autobackupQuotas.fromJson(
+    Map<String, dynamic> json,
+  ) {
     final l$last = json['last'];
     final l$daily = json['daily'];
     final l$weekly = json['weekly'];
     final l$monthly = json['monthly'];
     final l$yearly = json['yearly'];
     final l$$__typename = json['__typename'];
-    return Fragment$genericBackupConfigReturn$configuration$autobackupQuotas(
+    return Fragment$backupConfigurationFields$autobackupQuotas(
       last: (l$last as int),
       daily: (l$daily as int),
       weekly: (l$weekly as int),
@@ -750,8 +506,7 @@ class Fragment$genericBackupConfigReturn$configuration$autobackupQuotas {
     if (identical(this, other)) {
       return true;
     }
-    if (other
-            is! Fragment$genericBackupConfigReturn$configuration$autobackupQuotas ||
+    if (other is! Fragment$backupConfigurationFields$autobackupQuotas ||
         runtimeType != other.runtimeType) {
       return false;
     }
@@ -789,29 +544,28 @@ class Fragment$genericBackupConfigReturn$configuration$autobackupQuotas {
   }
 }
 
-extension UtilityExtension$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas
-    on Fragment$genericBackupConfigReturn$configuration$autobackupQuotas {
-  CopyWith$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas<
-          Fragment$genericBackupConfigReturn$configuration$autobackupQuotas>
-      get copyWith =>
-          CopyWith$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas(
-            this,
-            (i) => i,
-          );
+extension UtilityExtension$Fragment$backupConfigurationFields$autobackupQuotas
+    on Fragment$backupConfigurationFields$autobackupQuotas {
+  CopyWith$Fragment$backupConfigurationFields$autobackupQuotas<
+    Fragment$backupConfigurationFields$autobackupQuotas
+  >
+  get copyWith => CopyWith$Fragment$backupConfigurationFields$autobackupQuotas(
+    this,
+    (i) => i,
+  );
 }
 
-abstract class CopyWith$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas<
-    TRes> {
-  factory CopyWith$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas(
-    Fragment$genericBackupConfigReturn$configuration$autobackupQuotas instance,
-    TRes Function(
-            Fragment$genericBackupConfigReturn$configuration$autobackupQuotas)
-        then,
-  ) = _CopyWithImpl$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas;
+abstract class CopyWith$Fragment$backupConfigurationFields$autobackupQuotas<
+  TRes
+> {
+  factory CopyWith$Fragment$backupConfigurationFields$autobackupQuotas(
+    Fragment$backupConfigurationFields$autobackupQuotas instance,
+    TRes Function(Fragment$backupConfigurationFields$autobackupQuotas) then,
+  ) = _CopyWithImpl$Fragment$backupConfigurationFields$autobackupQuotas;
 
-  factory CopyWith$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas.stub(
-          TRes res) =
-      _CopyWithStubImpl$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas;
+  factory CopyWith$Fragment$backupConfigurationFields$autobackupQuotas.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$backupConfigurationFields$autobackupQuotas;
 
   TRes call({
     int? last,
@@ -823,21 +577,18 @@ abstract class CopyWith$Fragment$genericBackupConfigReturn$configuration$autobac
   });
 }
 
-class _CopyWithImpl$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas<
-        TRes>
+class _CopyWithImpl$Fragment$backupConfigurationFields$autobackupQuotas<TRes>
     implements
-        CopyWith$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas<
-            TRes> {
-  _CopyWithImpl$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas(
+        CopyWith$Fragment$backupConfigurationFields$autobackupQuotas<TRes> {
+  _CopyWithImpl$Fragment$backupConfigurationFields$autobackupQuotas(
     this._instance,
     this._then,
   );
 
-  final Fragment$genericBackupConfigReturn$configuration$autobackupQuotas
-      _instance;
+  final Fragment$backupConfigurationFields$autobackupQuotas _instance;
 
-  final TRes Function(
-      Fragment$genericBackupConfigReturn$configuration$autobackupQuotas) _then;
+  final TRes Function(Fragment$backupConfigurationFields$autobackupQuotas)
+  _then;
 
   static const _undefined = <dynamic, dynamic>{};
 
@@ -848,35 +599,36 @@ class _CopyWithImpl$Fragment$genericBackupConfigReturn$configuration$autobackupQ
     Object? monthly = _undefined,
     Object? yearly = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Fragment$genericBackupConfigReturn$configuration$autobackupQuotas(
-        last:
-            last == _undefined || last == null ? _instance.last : (last as int),
-        daily: daily == _undefined || daily == null
-            ? _instance.daily
-            : (daily as int),
-        weekly: weekly == _undefined || weekly == null
-            ? _instance.weekly
-            : (weekly as int),
-        monthly: monthly == _undefined || monthly == null
-            ? _instance.monthly
-            : (monthly as int),
-        yearly: yearly == _undefined || yearly == null
-            ? _instance.yearly
-            : (yearly as int),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Fragment$backupConfigurationFields$autobackupQuotas(
+      last: last == _undefined || last == null ? _instance.last : (last as int),
+      daily: daily == _undefined || daily == null
+          ? _instance.daily
+          : (daily as int),
+      weekly: weekly == _undefined || weekly == null
+          ? _instance.weekly
+          : (weekly as int),
+      monthly: monthly == _undefined || monthly == null
+          ? _instance.monthly
+          : (monthly as int),
+      yearly: yearly == _undefined || yearly == null
+          ? _instance.yearly
+          : (yearly as int),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 }
 
-class _CopyWithStubImpl$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas<
-        TRes>
+class _CopyWithStubImpl$Fragment$backupConfigurationFields$autobackupQuotas<
+  TRes
+>
     implements
-        CopyWith$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas<
-            TRes> {
-  _CopyWithStubImpl$Fragment$genericBackupConfigReturn$configuration$autobackupQuotas(
-      this._res);
+        CopyWith$Fragment$backupConfigurationFields$autobackupQuotas<TRes> {
+  _CopyWithStubImpl$Fragment$backupConfigurationFields$autobackupQuotas(
+    this._res,
+  );
 
   TRes _res;
 
@@ -887,22 +639,311 @@ class _CopyWithStubImpl$Fragment$genericBackupConfigReturn$configuration$autobac
     int? monthly,
     int? yearly,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
+}
+
+class Fragment$genericBackupConfigReturn
+    implements Fragment$basicMutationReturnFields$$GenericBackupConfigReturn {
+  Fragment$genericBackupConfigReturn({
+    required this.code,
+    required this.message,
+    required this.success,
+    this.$__typename = 'GenericBackupConfigReturn',
+    this.configuration,
+  });
+
+  factory Fragment$genericBackupConfigReturn.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$code = json['code'];
+    final l$message = json['message'];
+    final l$success = json['success'];
+    final l$$__typename = json['__typename'];
+    final l$configuration = json['configuration'];
+    return Fragment$genericBackupConfigReturn(
+      code: (l$code as int),
+      message: (l$message as String),
+      success: (l$success as bool),
+      $__typename: (l$$__typename as String),
+      configuration: l$configuration == null
+          ? null
+          : Fragment$backupConfigurationFields.fromJson(
+              (l$configuration as Map<String, dynamic>),
+            ),
+    );
+  }
+
+  final int code;
+
+  final String message;
+
+  final bool success;
+
+  final String $__typename;
+
+  final Fragment$backupConfigurationFields? configuration;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$code = code;
+    _resultData['code'] = l$code;
+    final l$message = message;
+    _resultData['message'] = l$message;
+    final l$success = success;
+    _resultData['success'] = l$success;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    final l$configuration = configuration;
+    _resultData['configuration'] = l$configuration?.toJson();
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$code = code;
+    final l$message = message;
+    final l$success = success;
+    final l$$__typename = $__typename;
+    final l$configuration = configuration;
+    return Object.hashAll([
+      l$code,
+      l$message,
+      l$success,
+      l$$__typename,
+      l$configuration,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Fragment$genericBackupConfigReturn ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$code = code;
+    final lOther$code = other.code;
+    if (l$code != lOther$code) {
+      return false;
+    }
+    final l$message = message;
+    final lOther$message = other.message;
+    if (l$message != lOther$message) {
+      return false;
+    }
+    final l$success = success;
+    final lOther$success = other.success;
+    if (l$success != lOther$success) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    final l$configuration = configuration;
+    final lOther$configuration = other.configuration;
+    if (l$configuration != lOther$configuration) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$genericBackupConfigReturn
+    on Fragment$genericBackupConfigReturn {
+  CopyWith$Fragment$genericBackupConfigReturn<
+    Fragment$genericBackupConfigReturn
+  >
+  get copyWith => CopyWith$Fragment$genericBackupConfigReturn(this, (i) => i);
+}
+
+abstract class CopyWith$Fragment$genericBackupConfigReturn<TRes> {
+  factory CopyWith$Fragment$genericBackupConfigReturn(
+    Fragment$genericBackupConfigReturn instance,
+    TRes Function(Fragment$genericBackupConfigReturn) then,
+  ) = _CopyWithImpl$Fragment$genericBackupConfigReturn;
+
+  factory CopyWith$Fragment$genericBackupConfigReturn.stub(TRes res) =
+      _CopyWithStubImpl$Fragment$genericBackupConfigReturn;
+
+  TRes call({
+    int? code,
+    String? message,
+    bool? success,
+    String? $__typename,
+    Fragment$backupConfigurationFields? configuration,
+  });
+  CopyWith$Fragment$backupConfigurationFields<TRes> get configuration;
+}
+
+class _CopyWithImpl$Fragment$genericBackupConfigReturn<TRes>
+    implements CopyWith$Fragment$genericBackupConfigReturn<TRes> {
+  _CopyWithImpl$Fragment$genericBackupConfigReturn(this._instance, this._then);
+
+  final Fragment$genericBackupConfigReturn _instance;
+
+  final TRes Function(Fragment$genericBackupConfigReturn) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? code = _undefined,
+    Object? message = _undefined,
+    Object? success = _undefined,
+    Object? $__typename = _undefined,
+    Object? configuration = _undefined,
+  }) => _then(
+    Fragment$genericBackupConfigReturn(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      configuration: configuration == _undefined
+          ? _instance.configuration
+          : (configuration as Fragment$backupConfigurationFields?),
+    ),
+  );
+
+  CopyWith$Fragment$backupConfigurationFields<TRes> get configuration {
+    final local$configuration = _instance.configuration;
+    return local$configuration == null
+        ? CopyWith$Fragment$backupConfigurationFields.stub(_then(_instance))
+        : CopyWith$Fragment$backupConfigurationFields(
+            local$configuration,
+            (e) => call(configuration: e),
+          );
+  }
+}
+
+class _CopyWithStubImpl$Fragment$genericBackupConfigReturn<TRes>
+    implements CopyWith$Fragment$genericBackupConfigReturn<TRes> {
+  _CopyWithStubImpl$Fragment$genericBackupConfigReturn(this._res);
+
+  TRes _res;
+
+  call({
+    int? code,
+    String? message,
+    bool? success,
+    String? $__typename,
+    Fragment$backupConfigurationFields? configuration,
+  }) => _res;
+
+  CopyWith$Fragment$backupConfigurationFields<TRes> get configuration =>
+      CopyWith$Fragment$backupConfigurationFields.stub(_res);
+}
+
+const fragmentDefinitiongenericBackupConfigReturn = FragmentDefinitionNode(
+  name: NameNode(value: 'genericBackupConfigReturn'),
+  typeCondition: TypeConditionNode(
+    on: NamedTypeNode(
+      name: NameNode(value: 'GenericBackupConfigReturn'),
+      isNonNull: false,
+    ),
+  ),
+  directives: [],
+  selectionSet: SelectionSetNode(
+    selections: [
+      FragmentSpreadNode(
+        name: NameNode(value: 'basicMutationReturnFields'),
+        directives: [],
+      ),
+      FieldNode(
+        name: NameNode(value: 'configuration'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: SelectionSetNode(
+          selections: [
+            FragmentSpreadNode(
+              name: NameNode(value: 'backupConfigurationFields'),
+              directives: [],
+            ),
+            FieldNode(
+              name: NameNode(value: '__typename'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: null,
+            ),
+          ],
+        ),
+      ),
+      FieldNode(
+        name: NameNode(value: '__typename'),
+        alias: null,
+        arguments: [],
+        directives: [],
+        selectionSet: null,
+      ),
+    ],
+  ),
+);
+const documentNodeFragmentgenericBackupConfigReturn = DocumentNode(
+  definitions: [
+    fragmentDefinitiongenericBackupConfigReturn,
+    fragmentDefinitionbasicMutationReturnFields,
+    fragmentDefinitionbackupConfigurationFields,
+  ],
+);
+
+extension ClientExtension$Fragment$genericBackupConfigReturn
+    on graphql.GraphQLClient {
+  void writeFragment$genericBackupConfigReturn({
+    required Fragment$genericBackupConfigReturn data,
+    required Map<String, dynamic> idFields,
+    bool broadcast = true,
+  }) => this.writeFragment(
+    graphql.FragmentRequest(
+      idFields: idFields,
+      fragment: const graphql.Fragment(
+        fragmentName: 'genericBackupConfigReturn',
+        document: documentNodeFragmentgenericBackupConfigReturn,
+      ),
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
+  Fragment$genericBackupConfigReturn? readFragment$genericBackupConfigReturn({
+    required Map<String, dynamic> idFields,
+    bool optimistic = true,
+  }) {
+    final result = this.readFragment(
+      graphql.FragmentRequest(
+        idFields: idFields,
+        fragment: const graphql.Fragment(
+          fragmentName: 'genericBackupConfigReturn',
+          document: documentNodeFragmentgenericBackupConfigReturn,
+        ),
+      ),
+      optimistic: optimistic,
+    );
+    return result == null
+        ? null
+        : Fragment$genericBackupConfigReturn.fromJson(result);
+  }
 }
 
 class Query$BackupConfiguration {
-  Query$BackupConfiguration({
-    required this.backup,
-    this.$__typename = 'Query',
-  });
+  Query$BackupConfiguration({required this.backup, this.$__typename = 'Query'});
 
   factory Query$BackupConfiguration.fromJson(Map<String, dynamic> json) {
     final l$backup = json['backup'];
     final l$$__typename = json['__typename'];
     return Query$BackupConfiguration(
       backup: Query$BackupConfiguration$backup.fromJson(
-          (l$backup as Map<String, dynamic>)),
+        (l$backup as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -924,10 +965,7 @@ class Query$BackupConfiguration {
   int get hashCode {
     final l$backup = backup;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$backup,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$backup, l$$__typename]);
   }
 
   @override
@@ -956,10 +994,7 @@ class Query$BackupConfiguration {
 extension UtilityExtension$Query$BackupConfiguration
     on Query$BackupConfiguration {
   CopyWith$Query$BackupConfiguration<Query$BackupConfiguration> get copyWith =>
-      CopyWith$Query$BackupConfiguration(
-        this,
-        (i) => i,
-      );
+      CopyWith$Query$BackupConfiguration(this, (i) => i);
 }
 
 abstract class CopyWith$Query$BackupConfiguration<TRes> {
@@ -971,19 +1006,13 @@ abstract class CopyWith$Query$BackupConfiguration<TRes> {
   factory CopyWith$Query$BackupConfiguration.stub(TRes res) =
       _CopyWithStubImpl$Query$BackupConfiguration;
 
-  TRes call({
-    Query$BackupConfiguration$backup? backup,
-    String? $__typename,
-  });
+  TRes call({Query$BackupConfiguration$backup? backup, String? $__typename});
   CopyWith$Query$BackupConfiguration$backup<TRes> get backup;
 }
 
 class _CopyWithImpl$Query$BackupConfiguration<TRes>
     implements CopyWith$Query$BackupConfiguration<TRes> {
-  _CopyWithImpl$Query$BackupConfiguration(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Query$BackupConfiguration(this._instance, this._then);
 
   final Query$BackupConfiguration _instance;
 
@@ -991,23 +1020,24 @@ class _CopyWithImpl$Query$BackupConfiguration<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? backup = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Query$BackupConfiguration(
-        backup: backup == _undefined || backup == null
-            ? _instance.backup
-            : (backup as Query$BackupConfiguration$backup),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? backup = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Query$BackupConfiguration(
+          backup: backup == _undefined || backup == null
+              ? _instance.backup
+              : (backup as Query$BackupConfiguration$backup),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Query$BackupConfiguration$backup<TRes> get backup {
     final local$backup = _instance.backup;
     return CopyWith$Query$BackupConfiguration$backup(
-        local$backup, (e) => call(backup: e));
+      local$backup,
+      (e) => call(backup: e),
+    );
   }
 }
 
@@ -1017,135 +1047,58 @@ class _CopyWithStubImpl$Query$BackupConfiguration<TRes>
 
   TRes _res;
 
-  call({
-    Query$BackupConfiguration$backup? backup,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Query$BackupConfiguration$backup? backup, String? $__typename}) => _res;
 
   CopyWith$Query$BackupConfiguration$backup<TRes> get backup =>
       CopyWith$Query$BackupConfiguration$backup.stub(_res);
 }
 
-const documentNodeQueryBackupConfiguration = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.query,
-    name: NameNode(value: 'BackupConfiguration'),
-    variableDefinitions: [],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'backup'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+const documentNodeQueryBackupConfiguration = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.query,
+      name: NameNode(value: 'BackupConfiguration'),
+      variableDefinitions: [],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'configuration'),
+            name: NameNode(value: 'backup'),
             alias: null,
             arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FieldNode(
-                name: NameNode(value: 'autobackupPeriod'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: 'encryptionKey'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: 'isInitialized'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: 'locationId'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: 'locationName'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: 'provider'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: 'autobackupQuotas'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: SelectionSetNode(selections: [
-                  FieldNode(
-                    name: NameNode(value: 'last'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'configuration'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'backupConfigurationFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
                   ),
-                  FieldNode(
-                    name: NameNode(value: 'daily'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
-                  FieldNode(
-                    name: NameNode(value: 'weekly'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
-                  FieldNode(
-                    name: NameNode(value: 'monthly'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
-                  FieldNode(
-                    name: NameNode(value: 'yearly'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
-                  FieldNode(
-                    name: NameNode(value: '__typename'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
-                ]),
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -1154,25 +1107,17 @@ const documentNodeQueryBackupConfiguration = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-]);
-Query$BackupConfiguration _parserFn$Query$BackupConfiguration(
-        Map<String, dynamic> data) =>
-    Query$BackupConfiguration.fromJson(data);
-typedef OnQueryComplete$Query$BackupConfiguration = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Query$BackupConfiguration?,
+    ),
+    fragmentDefinitionbackupConfigurationFields,
+  ],
 );
+Query$BackupConfiguration _parserFn$Query$BackupConfiguration(
+  Map<String, dynamic> data,
+) => Query$BackupConfiguration.fromJson(data);
+typedef OnQueryComplete$Query$BackupConfiguration =
+    FutureOr<void> Function(Map<String, dynamic>?, Query$BackupConfiguration?);
 
 class Options$Query$BackupConfiguration
     extends graphql.QueryOptions<Query$BackupConfiguration> {
@@ -1187,37 +1132,37 @@ class Options$Query$BackupConfiguration
     graphql.Context? context,
     OnQueryComplete$Query$BackupConfiguration? onComplete,
     graphql.OnQueryError? onError,
-  })  : onCompleteWithParsed = onComplete,
-        super(
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          pollInterval: pollInterval,
-          context: context,
-          onComplete: onComplete == null
-              ? null
-              : (data) => onComplete(
-                    data,
-                    data == null
-                        ? null
-                        : _parserFn$Query$BackupConfiguration(data),
-                  ),
-          onError: onError,
-          document: documentNodeQueryBackupConfiguration,
-          parserFn: _parserFn$Query$BackupConfiguration,
-        );
+  }) : onCompleteWithParsed = onComplete,
+       super(
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         pollInterval: pollInterval,
+         context: context,
+         onComplete: onComplete == null
+             ? null
+             : (data) => onComplete(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Query$BackupConfiguration(data),
+               ),
+         onError: onError,
+         document: documentNodeQueryBackupConfiguration,
+         parserFn: _parserFn$Query$BackupConfiguration,
+       );
 
   final OnQueryComplete$Query$BackupConfiguration? onCompleteWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onComplete == null
-            ? super.properties
-            : super.properties.where((property) => property != onComplete),
-        onCompleteWithParsed,
-      ];
+    ...super.onComplete == null
+        ? super.properties
+        : super.properties.where((property) => property != onComplete),
+    onCompleteWithParsed,
+  ];
 }
 
 class WatchOptions$Query$BackupConfiguration
@@ -1235,57 +1180,64 @@ class WatchOptions$Query$BackupConfiguration
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeQueryBackupConfiguration,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Query$BackupConfiguration,
-        );
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeQueryBackupConfiguration,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Query$BackupConfiguration,
+       );
 }
 
 class FetchMoreOptions$Query$BackupConfiguration
     extends graphql.FetchMoreOptions {
-  FetchMoreOptions$Query$BackupConfiguration(
-      {required graphql.UpdateQuery updateQuery})
-      : super(
-          updateQuery: updateQuery,
-          document: documentNodeQueryBackupConfiguration,
-        );
+  FetchMoreOptions$Query$BackupConfiguration({
+    required graphql.UpdateQuery updateQuery,
+  }) : super(
+         updateQuery: updateQuery,
+         document: documentNodeQueryBackupConfiguration,
+       );
 }
 
 extension ClientExtension$Query$BackupConfiguration on graphql.GraphQLClient {
   Future<graphql.QueryResult<Query$BackupConfiguration>>
-      query$BackupConfiguration(
-              [Options$Query$BackupConfiguration? options]) async =>
-          await this.query(options ?? Options$Query$BackupConfiguration());
+  query$BackupConfiguration([
+    Options$Query$BackupConfiguration? options,
+  ]) async => await this.query(options ?? Options$Query$BackupConfiguration());
+
   graphql.ObservableQuery<Query$BackupConfiguration>
-      watchQuery$BackupConfiguration(
-              [WatchOptions$Query$BackupConfiguration? options]) =>
-          this.watchQuery(options ?? WatchOptions$Query$BackupConfiguration());
+  watchQuery$BackupConfiguration([
+    WatchOptions$Query$BackupConfiguration? options,
+  ]) => this.watchQuery(options ?? WatchOptions$Query$BackupConfiguration());
+
   void writeQuery$BackupConfiguration({
     required Query$BackupConfiguration data,
     bool broadcast = true,
-  }) =>
-      this.writeQuery(
-        graphql.Request(
-            operation: graphql.Operation(
-                document: documentNodeQueryBackupConfiguration)),
-        data: data.toJson(),
-        broadcast: broadcast,
-      );
-  Query$BackupConfiguration? readQuery$BackupConfiguration(
-      {bool optimistic = true}) {
+  }) => this.writeQuery(
+    graphql.Request(
+      operation: graphql.Operation(
+        document: documentNodeQueryBackupConfiguration,
+      ),
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
+  Query$BackupConfiguration? readQuery$BackupConfiguration({
+    bool optimistic = true,
+  }) {
     final result = this.readQuery(
       graphql.Request(
-          operation: graphql.Operation(
-              document: documentNodeQueryBackupConfiguration)),
+        operation: graphql.Operation(
+          document: documentNodeQueryBackupConfiguration,
+        ),
+      ),
       optimistic: optimistic,
     );
     return result == null ? null : Query$BackupConfiguration.fromJson(result);
@@ -1302,13 +1254,14 @@ class Query$BackupConfiguration$backup {
     final l$configuration = json['configuration'];
     final l$$__typename = json['__typename'];
     return Query$BackupConfiguration$backup(
-      configuration: Query$BackupConfiguration$backup$configuration.fromJson(
-          (l$configuration as Map<String, dynamic>)),
+      configuration: Fragment$backupConfigurationFields.fromJson(
+        (l$configuration as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
 
-  final Query$BackupConfiguration$backup$configuration configuration;
+  final Fragment$backupConfigurationFields configuration;
 
   final String $__typename;
 
@@ -1325,10 +1278,7 @@ class Query$BackupConfiguration$backup {
   int get hashCode {
     final l$configuration = configuration;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$configuration,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$configuration, l$$__typename]);
   }
 
   @override
@@ -1357,10 +1307,7 @@ class Query$BackupConfiguration$backup {
 extension UtilityExtension$Query$BackupConfiguration$backup
     on Query$BackupConfiguration$backup {
   CopyWith$Query$BackupConfiguration$backup<Query$BackupConfiguration$backup>
-      get copyWith => CopyWith$Query$BackupConfiguration$backup(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Query$BackupConfiguration$backup(this, (i) => i);
 }
 
 abstract class CopyWith$Query$BackupConfiguration$backup<TRes> {
@@ -1373,19 +1320,15 @@ abstract class CopyWith$Query$BackupConfiguration$backup<TRes> {
       _CopyWithStubImpl$Query$BackupConfiguration$backup;
 
   TRes call({
-    Query$BackupConfiguration$backup$configuration? configuration,
+    Fragment$backupConfigurationFields? configuration,
     String? $__typename,
   });
-  CopyWith$Query$BackupConfiguration$backup$configuration<TRes>
-      get configuration;
+  CopyWith$Fragment$backupConfigurationFields<TRes> get configuration;
 }
 
 class _CopyWithImpl$Query$BackupConfiguration$backup<TRes>
     implements CopyWith$Query$BackupConfiguration$backup<TRes> {
-  _CopyWithImpl$Query$BackupConfiguration$backup(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Query$BackupConfiguration$backup(this._instance, this._then);
 
   final Query$BackupConfiguration$backup _instance;
 
@@ -1396,21 +1339,23 @@ class _CopyWithImpl$Query$BackupConfiguration$backup<TRes>
   TRes call({
     Object? configuration = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Query$BackupConfiguration$backup(
-        configuration: configuration == _undefined || configuration == null
-            ? _instance.configuration
-            : (configuration as Query$BackupConfiguration$backup$configuration),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Query$BackupConfiguration$backup(
+      configuration: configuration == _undefined || configuration == null
+          ? _instance.configuration
+          : (configuration as Fragment$backupConfigurationFields),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
-  CopyWith$Query$BackupConfiguration$backup$configuration<TRes>
-      get configuration {
+  CopyWith$Fragment$backupConfigurationFields<TRes> get configuration {
     final local$configuration = _instance.configuration;
-    return CopyWith$Query$BackupConfiguration$backup$configuration(
-        local$configuration, (e) => call(configuration: e));
+    return CopyWith$Fragment$backupConfigurationFields(
+      local$configuration,
+      (e) => call(configuration: e),
+    );
   }
 }
 
@@ -1421,518 +1366,24 @@ class _CopyWithStubImpl$Query$BackupConfiguration$backup<TRes>
   TRes _res;
 
   call({
-    Query$BackupConfiguration$backup$configuration? configuration,
+    Fragment$backupConfigurationFields? configuration,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
-  CopyWith$Query$BackupConfiguration$backup$configuration<TRes>
-      get configuration =>
-          CopyWith$Query$BackupConfiguration$backup$configuration.stub(_res);
-}
-
-class Query$BackupConfiguration$backup$configuration {
-  Query$BackupConfiguration$backup$configuration({
-    this.autobackupPeriod,
-    required this.encryptionKey,
-    required this.isInitialized,
-    this.locationId,
-    this.locationName,
-    required this.provider,
-    required this.autobackupQuotas,
-    this.$__typename = 'BackupConfiguration',
-  });
-
-  factory Query$BackupConfiguration$backup$configuration.fromJson(
-      Map<String, dynamic> json) {
-    final l$autobackupPeriod = json['autobackupPeriod'];
-    final l$encryptionKey = json['encryptionKey'];
-    final l$isInitialized = json['isInitialized'];
-    final l$locationId = json['locationId'];
-    final l$locationName = json['locationName'];
-    final l$provider = json['provider'];
-    final l$autobackupQuotas = json['autobackupQuotas'];
-    final l$$__typename = json['__typename'];
-    return Query$BackupConfiguration$backup$configuration(
-      autobackupPeriod: (l$autobackupPeriod as int?),
-      encryptionKey: (l$encryptionKey as String),
-      isInitialized: (l$isInitialized as bool),
-      locationId: (l$locationId as String?),
-      locationName: (l$locationName as String?),
-      provider: fromJson$Enum$BackupProvider((l$provider as String)),
-      autobackupQuotas:
-          Query$BackupConfiguration$backup$configuration$autobackupQuotas
-              .fromJson((l$autobackupQuotas as Map<String, dynamic>)),
-      $__typename: (l$$__typename as String),
-    );
-  }
-
-  final int? autobackupPeriod;
-
-  final String encryptionKey;
-
-  final bool isInitialized;
-
-  final String? locationId;
-
-  final String? locationName;
-
-  final Enum$BackupProvider provider;
-
-  final Query$BackupConfiguration$backup$configuration$autobackupQuotas
-      autobackupQuotas;
-
-  final String $__typename;
-
-  Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
-    final l$autobackupPeriod = autobackupPeriod;
-    _resultData['autobackupPeriod'] = l$autobackupPeriod;
-    final l$encryptionKey = encryptionKey;
-    _resultData['encryptionKey'] = l$encryptionKey;
-    final l$isInitialized = isInitialized;
-    _resultData['isInitialized'] = l$isInitialized;
-    final l$locationId = locationId;
-    _resultData['locationId'] = l$locationId;
-    final l$locationName = locationName;
-    _resultData['locationName'] = l$locationName;
-    final l$provider = provider;
-    _resultData['provider'] = toJson$Enum$BackupProvider(l$provider);
-    final l$autobackupQuotas = autobackupQuotas;
-    _resultData['autobackupQuotas'] = l$autobackupQuotas.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
-  }
-
-  @override
-  int get hashCode {
-    final l$autobackupPeriod = autobackupPeriod;
-    final l$encryptionKey = encryptionKey;
-    final l$isInitialized = isInitialized;
-    final l$locationId = locationId;
-    final l$locationName = locationName;
-    final l$provider = provider;
-    final l$autobackupQuotas = autobackupQuotas;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$autobackupPeriod,
-      l$encryptionKey,
-      l$isInitialized,
-      l$locationId,
-      l$locationName,
-      l$provider,
-      l$autobackupQuotas,
-      l$$__typename,
-    ]);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) {
-      return true;
-    }
-    if (other is! Query$BackupConfiguration$backup$configuration ||
-        runtimeType != other.runtimeType) {
-      return false;
-    }
-    final l$autobackupPeriod = autobackupPeriod;
-    final lOther$autobackupPeriod = other.autobackupPeriod;
-    if (l$autobackupPeriod != lOther$autobackupPeriod) {
-      return false;
-    }
-    final l$encryptionKey = encryptionKey;
-    final lOther$encryptionKey = other.encryptionKey;
-    if (l$encryptionKey != lOther$encryptionKey) {
-      return false;
-    }
-    final l$isInitialized = isInitialized;
-    final lOther$isInitialized = other.isInitialized;
-    if (l$isInitialized != lOther$isInitialized) {
-      return false;
-    }
-    final l$locationId = locationId;
-    final lOther$locationId = other.locationId;
-    if (l$locationId != lOther$locationId) {
-      return false;
-    }
-    final l$locationName = locationName;
-    final lOther$locationName = other.locationName;
-    if (l$locationName != lOther$locationName) {
-      return false;
-    }
-    final l$provider = provider;
-    final lOther$provider = other.provider;
-    if (l$provider != lOther$provider) {
-      return false;
-    }
-    final l$autobackupQuotas = autobackupQuotas;
-    final lOther$autobackupQuotas = other.autobackupQuotas;
-    if (l$autobackupQuotas != lOther$autobackupQuotas) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
-    return true;
-  }
-}
-
-extension UtilityExtension$Query$BackupConfiguration$backup$configuration
-    on Query$BackupConfiguration$backup$configuration {
-  CopyWith$Query$BackupConfiguration$backup$configuration<
-          Query$BackupConfiguration$backup$configuration>
-      get copyWith => CopyWith$Query$BackupConfiguration$backup$configuration(
-            this,
-            (i) => i,
-          );
-}
-
-abstract class CopyWith$Query$BackupConfiguration$backup$configuration<TRes> {
-  factory CopyWith$Query$BackupConfiguration$backup$configuration(
-    Query$BackupConfiguration$backup$configuration instance,
-    TRes Function(Query$BackupConfiguration$backup$configuration) then,
-  ) = _CopyWithImpl$Query$BackupConfiguration$backup$configuration;
-
-  factory CopyWith$Query$BackupConfiguration$backup$configuration.stub(
-          TRes res) =
-      _CopyWithStubImpl$Query$BackupConfiguration$backup$configuration;
-
-  TRes call({
-    int? autobackupPeriod,
-    String? encryptionKey,
-    bool? isInitialized,
-    String? locationId,
-    String? locationName,
-    Enum$BackupProvider? provider,
-    Query$BackupConfiguration$backup$configuration$autobackupQuotas?
-        autobackupQuotas,
-    String? $__typename,
-  });
-  CopyWith$Query$BackupConfiguration$backup$configuration$autobackupQuotas<TRes>
-      get autobackupQuotas;
-}
-
-class _CopyWithImpl$Query$BackupConfiguration$backup$configuration<TRes>
-    implements CopyWith$Query$BackupConfiguration$backup$configuration<TRes> {
-  _CopyWithImpl$Query$BackupConfiguration$backup$configuration(
-    this._instance,
-    this._then,
-  );
-
-  final Query$BackupConfiguration$backup$configuration _instance;
-
-  final TRes Function(Query$BackupConfiguration$backup$configuration) _then;
-
-  static const _undefined = <dynamic, dynamic>{};
-
-  TRes call({
-    Object? autobackupPeriod = _undefined,
-    Object? encryptionKey = _undefined,
-    Object? isInitialized = _undefined,
-    Object? locationId = _undefined,
-    Object? locationName = _undefined,
-    Object? provider = _undefined,
-    Object? autobackupQuotas = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Query$BackupConfiguration$backup$configuration(
-        autobackupPeriod: autobackupPeriod == _undefined
-            ? _instance.autobackupPeriod
-            : (autobackupPeriod as int?),
-        encryptionKey: encryptionKey == _undefined || encryptionKey == null
-            ? _instance.encryptionKey
-            : (encryptionKey as String),
-        isInitialized: isInitialized == _undefined || isInitialized == null
-            ? _instance.isInitialized
-            : (isInitialized as bool),
-        locationId: locationId == _undefined
-            ? _instance.locationId
-            : (locationId as String?),
-        locationName: locationName == _undefined
-            ? _instance.locationName
-            : (locationName as String?),
-        provider: provider == _undefined || provider == null
-            ? _instance.provider
-            : (provider as Enum$BackupProvider),
-        autobackupQuotas: autobackupQuotas == _undefined ||
-                autobackupQuotas == null
-            ? _instance.autobackupQuotas
-            : (autobackupQuotas
-                as Query$BackupConfiguration$backup$configuration$autobackupQuotas),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
-
-  CopyWith$Query$BackupConfiguration$backup$configuration$autobackupQuotas<TRes>
-      get autobackupQuotas {
-    final local$autobackupQuotas = _instance.autobackupQuotas;
-    return CopyWith$Query$BackupConfiguration$backup$configuration$autobackupQuotas(
-        local$autobackupQuotas, (e) => call(autobackupQuotas: e));
-  }
-}
-
-class _CopyWithStubImpl$Query$BackupConfiguration$backup$configuration<TRes>
-    implements CopyWith$Query$BackupConfiguration$backup$configuration<TRes> {
-  _CopyWithStubImpl$Query$BackupConfiguration$backup$configuration(this._res);
-
-  TRes _res;
-
-  call({
-    int? autobackupPeriod,
-    String? encryptionKey,
-    bool? isInitialized,
-    String? locationId,
-    String? locationName,
-    Enum$BackupProvider? provider,
-    Query$BackupConfiguration$backup$configuration$autobackupQuotas?
-        autobackupQuotas,
-    String? $__typename,
-  }) =>
-      _res;
-
-  CopyWith$Query$BackupConfiguration$backup$configuration$autobackupQuotas<TRes>
-      get autobackupQuotas =>
-          CopyWith$Query$BackupConfiguration$backup$configuration$autobackupQuotas
-              .stub(_res);
-}
-
-class Query$BackupConfiguration$backup$configuration$autobackupQuotas {
-  Query$BackupConfiguration$backup$configuration$autobackupQuotas({
-    required this.last,
-    required this.daily,
-    required this.weekly,
-    required this.monthly,
-    required this.yearly,
-    this.$__typename = 'AutobackupQuotas',
-  });
-
-  factory Query$BackupConfiguration$backup$configuration$autobackupQuotas.fromJson(
-      Map<String, dynamic> json) {
-    final l$last = json['last'];
-    final l$daily = json['daily'];
-    final l$weekly = json['weekly'];
-    final l$monthly = json['monthly'];
-    final l$yearly = json['yearly'];
-    final l$$__typename = json['__typename'];
-    return Query$BackupConfiguration$backup$configuration$autobackupQuotas(
-      last: (l$last as int),
-      daily: (l$daily as int),
-      weekly: (l$weekly as int),
-      monthly: (l$monthly as int),
-      yearly: (l$yearly as int),
-      $__typename: (l$$__typename as String),
-    );
-  }
-
-  final int last;
-
-  final int daily;
-
-  final int weekly;
-
-  final int monthly;
-
-  final int yearly;
-
-  final String $__typename;
-
-  Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
-    final l$last = last;
-    _resultData['last'] = l$last;
-    final l$daily = daily;
-    _resultData['daily'] = l$daily;
-    final l$weekly = weekly;
-    _resultData['weekly'] = l$weekly;
-    final l$monthly = monthly;
-    _resultData['monthly'] = l$monthly;
-    final l$yearly = yearly;
-    _resultData['yearly'] = l$yearly;
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
-  }
-
-  @override
-  int get hashCode {
-    final l$last = last;
-    final l$daily = daily;
-    final l$weekly = weekly;
-    final l$monthly = monthly;
-    final l$yearly = yearly;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$last,
-      l$daily,
-      l$weekly,
-      l$monthly,
-      l$yearly,
-      l$$__typename,
-    ]);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) {
-      return true;
-    }
-    if (other
-            is! Query$BackupConfiguration$backup$configuration$autobackupQuotas ||
-        runtimeType != other.runtimeType) {
-      return false;
-    }
-    final l$last = last;
-    final lOther$last = other.last;
-    if (l$last != lOther$last) {
-      return false;
-    }
-    final l$daily = daily;
-    final lOther$daily = other.daily;
-    if (l$daily != lOther$daily) {
-      return false;
-    }
-    final l$weekly = weekly;
-    final lOther$weekly = other.weekly;
-    if (l$weekly != lOther$weekly) {
-      return false;
-    }
-    final l$monthly = monthly;
-    final lOther$monthly = other.monthly;
-    if (l$monthly != lOther$monthly) {
-      return false;
-    }
-    final l$yearly = yearly;
-    final lOther$yearly = other.yearly;
-    if (l$yearly != lOther$yearly) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
-    return true;
-  }
-}
-
-extension UtilityExtension$Query$BackupConfiguration$backup$configuration$autobackupQuotas
-    on Query$BackupConfiguration$backup$configuration$autobackupQuotas {
-  CopyWith$Query$BackupConfiguration$backup$configuration$autobackupQuotas<
-          Query$BackupConfiguration$backup$configuration$autobackupQuotas>
-      get copyWith =>
-          CopyWith$Query$BackupConfiguration$backup$configuration$autobackupQuotas(
-            this,
-            (i) => i,
-          );
-}
-
-abstract class CopyWith$Query$BackupConfiguration$backup$configuration$autobackupQuotas<
-    TRes> {
-  factory CopyWith$Query$BackupConfiguration$backup$configuration$autobackupQuotas(
-    Query$BackupConfiguration$backup$configuration$autobackupQuotas instance,
-    TRes Function(
-            Query$BackupConfiguration$backup$configuration$autobackupQuotas)
-        then,
-  ) = _CopyWithImpl$Query$BackupConfiguration$backup$configuration$autobackupQuotas;
-
-  factory CopyWith$Query$BackupConfiguration$backup$configuration$autobackupQuotas.stub(
-          TRes res) =
-      _CopyWithStubImpl$Query$BackupConfiguration$backup$configuration$autobackupQuotas;
-
-  TRes call({
-    int? last,
-    int? daily,
-    int? weekly,
-    int? monthly,
-    int? yearly,
-    String? $__typename,
-  });
-}
-
-class _CopyWithImpl$Query$BackupConfiguration$backup$configuration$autobackupQuotas<
-        TRes>
-    implements
-        CopyWith$Query$BackupConfiguration$backup$configuration$autobackupQuotas<
-            TRes> {
-  _CopyWithImpl$Query$BackupConfiguration$backup$configuration$autobackupQuotas(
-    this._instance,
-    this._then,
-  );
-
-  final Query$BackupConfiguration$backup$configuration$autobackupQuotas
-      _instance;
-
-  final TRes Function(
-      Query$BackupConfiguration$backup$configuration$autobackupQuotas) _then;
-
-  static const _undefined = <dynamic, dynamic>{};
-
-  TRes call({
-    Object? last = _undefined,
-    Object? daily = _undefined,
-    Object? weekly = _undefined,
-    Object? monthly = _undefined,
-    Object? yearly = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Query$BackupConfiguration$backup$configuration$autobackupQuotas(
-        last:
-            last == _undefined || last == null ? _instance.last : (last as int),
-        daily: daily == _undefined || daily == null
-            ? _instance.daily
-            : (daily as int),
-        weekly: weekly == _undefined || weekly == null
-            ? _instance.weekly
-            : (weekly as int),
-        monthly: monthly == _undefined || monthly == null
-            ? _instance.monthly
-            : (monthly as int),
-        yearly: yearly == _undefined || yearly == null
-            ? _instance.yearly
-            : (yearly as int),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
-}
-
-class _CopyWithStubImpl$Query$BackupConfiguration$backup$configuration$autobackupQuotas<
-        TRes>
-    implements
-        CopyWith$Query$BackupConfiguration$backup$configuration$autobackupQuotas<
-            TRes> {
-  _CopyWithStubImpl$Query$BackupConfiguration$backup$configuration$autobackupQuotas(
-      this._res);
-
-  TRes _res;
-
-  call({
-    int? last,
-    int? daily,
-    int? weekly,
-    int? monthly,
-    int? yearly,
-    String? $__typename,
-  }) =>
-      _res;
+  CopyWith$Fragment$backupConfigurationFields<TRes> get configuration =>
+      CopyWith$Fragment$backupConfigurationFields.stub(_res);
 }
 
 class Query$AllBackupSnapshots {
-  Query$AllBackupSnapshots({
-    required this.backup,
-    this.$__typename = 'Query',
-  });
+  Query$AllBackupSnapshots({required this.backup, this.$__typename = 'Query'});
 
   factory Query$AllBackupSnapshots.fromJson(Map<String, dynamic> json) {
     final l$backup = json['backup'];
     final l$$__typename = json['__typename'];
     return Query$AllBackupSnapshots(
       backup: Query$AllBackupSnapshots$backup.fromJson(
-          (l$backup as Map<String, dynamic>)),
+        (l$backup as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -1954,10 +1405,7 @@ class Query$AllBackupSnapshots {
   int get hashCode {
     final l$backup = backup;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$backup,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$backup, l$$__typename]);
   }
 
   @override
@@ -1986,10 +1434,7 @@ class Query$AllBackupSnapshots {
 extension UtilityExtension$Query$AllBackupSnapshots
     on Query$AllBackupSnapshots {
   CopyWith$Query$AllBackupSnapshots<Query$AllBackupSnapshots> get copyWith =>
-      CopyWith$Query$AllBackupSnapshots(
-        this,
-        (i) => i,
-      );
+      CopyWith$Query$AllBackupSnapshots(this, (i) => i);
 }
 
 abstract class CopyWith$Query$AllBackupSnapshots<TRes> {
@@ -2001,19 +1446,13 @@ abstract class CopyWith$Query$AllBackupSnapshots<TRes> {
   factory CopyWith$Query$AllBackupSnapshots.stub(TRes res) =
       _CopyWithStubImpl$Query$AllBackupSnapshots;
 
-  TRes call({
-    Query$AllBackupSnapshots$backup? backup,
-    String? $__typename,
-  });
+  TRes call({Query$AllBackupSnapshots$backup? backup, String? $__typename});
   CopyWith$Query$AllBackupSnapshots$backup<TRes> get backup;
 }
 
 class _CopyWithImpl$Query$AllBackupSnapshots<TRes>
     implements CopyWith$Query$AllBackupSnapshots<TRes> {
-  _CopyWithImpl$Query$AllBackupSnapshots(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Query$AllBackupSnapshots(this._instance, this._then);
 
   final Query$AllBackupSnapshots _instance;
 
@@ -2021,23 +1460,24 @@ class _CopyWithImpl$Query$AllBackupSnapshots<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? backup = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Query$AllBackupSnapshots(
-        backup: backup == _undefined || backup == null
-            ? _instance.backup
-            : (backup as Query$AllBackupSnapshots$backup),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? backup = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Query$AllBackupSnapshots(
+          backup: backup == _undefined || backup == null
+              ? _instance.backup
+              : (backup as Query$AllBackupSnapshots$backup),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Query$AllBackupSnapshots$backup<TRes> get backup {
     final local$backup = _instance.backup;
     return CopyWith$Query$AllBackupSnapshots$backup(
-        local$backup, (e) => call(backup: e));
+      local$backup,
+      (e) => call(backup: e),
+    );
   }
 }
 
@@ -2047,93 +1487,106 @@ class _CopyWithStubImpl$Query$AllBackupSnapshots<TRes>
 
   TRes _res;
 
-  call({
-    Query$AllBackupSnapshots$backup? backup,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Query$AllBackupSnapshots$backup? backup, String? $__typename}) => _res;
 
   CopyWith$Query$AllBackupSnapshots$backup<TRes> get backup =>
       CopyWith$Query$AllBackupSnapshots$backup.stub(_res);
 }
 
-const documentNodeQueryAllBackupSnapshots = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.query,
-    name: NameNode(value: 'AllBackupSnapshots'),
-    variableDefinitions: [],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'backup'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+const documentNodeQueryAllBackupSnapshots = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.query,
+      name: NameNode(value: 'AllBackupSnapshots'),
+      variableDefinitions: [],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'allSnapshots'),
+            name: NameNode(value: 'backup'),
             alias: null,
             arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FieldNode(
-                name: NameNode(value: 'id'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: 'createdAt'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: 'service'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: SelectionSetNode(selections: [
-                  FieldNode(
-                    name: NameNode(value: 'displayName'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'allSnapshots'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FieldNode(
+                        name: NameNode(value: 'id'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'createdAt'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'service'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: SelectionSetNode(
+                          selections: [
+                            FieldNode(
+                              name: NameNode(value: 'displayName'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                            FieldNode(
+                              name: NameNode(value: 'id'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                            FieldNode(
+                              name: NameNode(value: '__typename'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                          ],
+                        ),
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'reason'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
                   ),
-                  FieldNode(
-                    name: NameNode(value: 'id'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
-                  FieldNode(
-                    name: NameNode(value: '__typename'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
-                ]),
-              ),
-              FieldNode(
-                name: NameNode(value: 'reason'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -2142,25 +1595,16 @@ const documentNodeQueryAllBackupSnapshots = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-]);
-Query$AllBackupSnapshots _parserFn$Query$AllBackupSnapshots(
-        Map<String, dynamic> data) =>
-    Query$AllBackupSnapshots.fromJson(data);
-typedef OnQueryComplete$Query$AllBackupSnapshots = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Query$AllBackupSnapshots?,
+    ),
+  ],
 );
+Query$AllBackupSnapshots _parserFn$Query$AllBackupSnapshots(
+  Map<String, dynamic> data,
+) => Query$AllBackupSnapshots.fromJson(data);
+typedef OnQueryComplete$Query$AllBackupSnapshots =
+    FutureOr<void> Function(Map<String, dynamic>?, Query$AllBackupSnapshots?);
 
 class Options$Query$AllBackupSnapshots
     extends graphql.QueryOptions<Query$AllBackupSnapshots> {
@@ -2175,37 +1619,35 @@ class Options$Query$AllBackupSnapshots
     graphql.Context? context,
     OnQueryComplete$Query$AllBackupSnapshots? onComplete,
     graphql.OnQueryError? onError,
-  })  : onCompleteWithParsed = onComplete,
-        super(
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          pollInterval: pollInterval,
-          context: context,
-          onComplete: onComplete == null
-              ? null
-              : (data) => onComplete(
-                    data,
-                    data == null
-                        ? null
-                        : _parserFn$Query$AllBackupSnapshots(data),
-                  ),
-          onError: onError,
-          document: documentNodeQueryAllBackupSnapshots,
-          parserFn: _parserFn$Query$AllBackupSnapshots,
-        );
+  }) : onCompleteWithParsed = onComplete,
+       super(
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         pollInterval: pollInterval,
+         context: context,
+         onComplete: onComplete == null
+             ? null
+             : (data) => onComplete(
+                 data,
+                 data == null ? null : _parserFn$Query$AllBackupSnapshots(data),
+               ),
+         onError: onError,
+         document: documentNodeQueryAllBackupSnapshots,
+         parserFn: _parserFn$Query$AllBackupSnapshots,
+       );
 
   final OnQueryComplete$Query$AllBackupSnapshots? onCompleteWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onComplete == null
-            ? super.properties
-            : super.properties.where((property) => property != onComplete),
-        onCompleteWithParsed,
-      ];
+    ...super.onComplete == null
+        ? super.properties
+        : super.properties.where((property) => property != onComplete),
+    onCompleteWithParsed,
+  ];
 }
 
 class WatchOptions$Query$AllBackupSnapshots
@@ -2223,57 +1665,63 @@ class WatchOptions$Query$AllBackupSnapshots
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeQueryAllBackupSnapshots,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Query$AllBackupSnapshots,
-        );
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeQueryAllBackupSnapshots,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Query$AllBackupSnapshots,
+       );
 }
 
 class FetchMoreOptions$Query$AllBackupSnapshots
     extends graphql.FetchMoreOptions {
-  FetchMoreOptions$Query$AllBackupSnapshots(
-      {required graphql.UpdateQuery updateQuery})
-      : super(
-          updateQuery: updateQuery,
-          document: documentNodeQueryAllBackupSnapshots,
-        );
+  FetchMoreOptions$Query$AllBackupSnapshots({
+    required graphql.UpdateQuery updateQuery,
+  }) : super(
+         updateQuery: updateQuery,
+         document: documentNodeQueryAllBackupSnapshots,
+       );
 }
 
 extension ClientExtension$Query$AllBackupSnapshots on graphql.GraphQLClient {
   Future<graphql.QueryResult<Query$AllBackupSnapshots>>
-      query$AllBackupSnapshots(
-              [Options$Query$AllBackupSnapshots? options]) async =>
-          await this.query(options ?? Options$Query$AllBackupSnapshots());
+  query$AllBackupSnapshots([Options$Query$AllBackupSnapshots? options]) async =>
+      await this.query(options ?? Options$Query$AllBackupSnapshots());
+
   graphql.ObservableQuery<Query$AllBackupSnapshots>
-      watchQuery$AllBackupSnapshots(
-              [WatchOptions$Query$AllBackupSnapshots? options]) =>
-          this.watchQuery(options ?? WatchOptions$Query$AllBackupSnapshots());
+  watchQuery$AllBackupSnapshots([
+    WatchOptions$Query$AllBackupSnapshots? options,
+  ]) => this.watchQuery(options ?? WatchOptions$Query$AllBackupSnapshots());
+
   void writeQuery$AllBackupSnapshots({
     required Query$AllBackupSnapshots data,
     bool broadcast = true,
-  }) =>
-      this.writeQuery(
-        graphql.Request(
-            operation: graphql.Operation(
-                document: documentNodeQueryAllBackupSnapshots)),
-        data: data.toJson(),
-        broadcast: broadcast,
-      );
-  Query$AllBackupSnapshots? readQuery$AllBackupSnapshots(
-      {bool optimistic = true}) {
+  }) => this.writeQuery(
+    graphql.Request(
+      operation: graphql.Operation(
+        document: documentNodeQueryAllBackupSnapshots,
+      ),
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
+  Query$AllBackupSnapshots? readQuery$AllBackupSnapshots({
+    bool optimistic = true,
+  }) {
     final result = this.readQuery(
       graphql.Request(
-          operation:
-              graphql.Operation(document: documentNodeQueryAllBackupSnapshots)),
+        operation: graphql.Operation(
+          document: documentNodeQueryAllBackupSnapshots,
+        ),
+      ),
       optimistic: optimistic,
     );
     return result == null ? null : Query$AllBackupSnapshots.fromJson(result);
@@ -2291,8 +1739,11 @@ class Query$AllBackupSnapshots$backup {
     final l$$__typename = json['__typename'];
     return Query$AllBackupSnapshots$backup(
       allSnapshots: (l$allSnapshots as List<dynamic>)
-          .map((e) => Query$AllBackupSnapshots$backup$allSnapshots.fromJson(
-              (e as Map<String, dynamic>)))
+          .map(
+            (e) => Query$AllBackupSnapshots$backup$allSnapshots.fromJson(
+              (e as Map<String, dynamic>),
+            ),
+          )
           .toList(),
       $__typename: (l$$__typename as String),
     );
@@ -2305,8 +1756,9 @@ class Query$AllBackupSnapshots$backup {
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$allSnapshots = allSnapshots;
-    _resultData['allSnapshots'] =
-        l$allSnapshots.map((e) => e.toJson()).toList();
+    _resultData['allSnapshots'] = l$allSnapshots
+        .map((e) => e.toJson())
+        .toList();
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     return _resultData;
@@ -2355,10 +1807,7 @@ class Query$AllBackupSnapshots$backup {
 extension UtilityExtension$Query$AllBackupSnapshots$backup
     on Query$AllBackupSnapshots$backup {
   CopyWith$Query$AllBackupSnapshots$backup<Query$AllBackupSnapshots$backup>
-      get copyWith => CopyWith$Query$AllBackupSnapshots$backup(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Query$AllBackupSnapshots$backup(this, (i) => i);
 }
 
 abstract class CopyWith$Query$AllBackupSnapshots$backup<TRes> {
@@ -2375,19 +1824,20 @@ abstract class CopyWith$Query$AllBackupSnapshots$backup<TRes> {
     String? $__typename,
   });
   TRes allSnapshots(
-      Iterable<Query$AllBackupSnapshots$backup$allSnapshots> Function(
-              Iterable<
-                  CopyWith$Query$AllBackupSnapshots$backup$allSnapshots<
-                      Query$AllBackupSnapshots$backup$allSnapshots>>)
-          _fn);
+    Iterable<Query$AllBackupSnapshots$backup$allSnapshots> Function(
+      Iterable<
+        CopyWith$Query$AllBackupSnapshots$backup$allSnapshots<
+          Query$AllBackupSnapshots$backup$allSnapshots
+        >
+      >,
+    )
+    _fn,
+  );
 }
 
 class _CopyWithImpl$Query$AllBackupSnapshots$backup<TRes>
     implements CopyWith$Query$AllBackupSnapshots$backup<TRes> {
-  _CopyWithImpl$Query$AllBackupSnapshots$backup(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Query$AllBackupSnapshots$backup(this._instance, this._then);
 
   final Query$AllBackupSnapshots$backup _instance;
 
@@ -2398,29 +1848,35 @@ class _CopyWithImpl$Query$AllBackupSnapshots$backup<TRes>
   TRes call({
     Object? allSnapshots = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Query$AllBackupSnapshots$backup(
-        allSnapshots: allSnapshots == _undefined || allSnapshots == null
-            ? _instance.allSnapshots
-            : (allSnapshots
+  }) => _then(
+    Query$AllBackupSnapshots$backup(
+      allSnapshots: allSnapshots == _undefined || allSnapshots == null
+          ? _instance.allSnapshots
+          : (allSnapshots
                 as List<Query$AllBackupSnapshots$backup$allSnapshots>),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   TRes allSnapshots(
-          Iterable<Query$AllBackupSnapshots$backup$allSnapshots> Function(
-                  Iterable<
-                      CopyWith$Query$AllBackupSnapshots$backup$allSnapshots<
-                          Query$AllBackupSnapshots$backup$allSnapshots>>)
-              _fn) =>
-      call(
-          allSnapshots: _fn(_instance.allSnapshots
-              .map((e) => CopyWith$Query$AllBackupSnapshots$backup$allSnapshots(
-                    e,
-                    (i) => i,
-                  ))).toList());
+    Iterable<Query$AllBackupSnapshots$backup$allSnapshots> Function(
+      Iterable<
+        CopyWith$Query$AllBackupSnapshots$backup$allSnapshots<
+          Query$AllBackupSnapshots$backup$allSnapshots
+        >
+      >,
+    )
+    _fn,
+  ) => call(
+    allSnapshots: _fn(
+      _instance.allSnapshots.map(
+        (e) =>
+            CopyWith$Query$AllBackupSnapshots$backup$allSnapshots(e, (i) => i),
+      ),
+    ).toList(),
+  );
 }
 
 class _CopyWithStubImpl$Query$AllBackupSnapshots$backup<TRes>
@@ -2432,8 +1888,7 @@ class _CopyWithStubImpl$Query$AllBackupSnapshots$backup<TRes>
   call({
     List<Query$AllBackupSnapshots$backup$allSnapshots>? allSnapshots,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   allSnapshots(_fn) => _res;
 }
@@ -2448,7 +1903,8 @@ class Query$AllBackupSnapshots$backup$allSnapshots {
   });
 
   factory Query$AllBackupSnapshots$backup$allSnapshots.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$id = json['id'];
     final l$createdAt = json['createdAt'];
     final l$service = json['service'];
@@ -2458,7 +1914,8 @@ class Query$AllBackupSnapshots$backup$allSnapshots {
       id: (l$id as String),
       createdAt: dateTimeFromJson(l$createdAt),
       service: Query$AllBackupSnapshots$backup$allSnapshots$service.fromJson(
-          (l$service as Map<String, dynamic>)),
+        (l$service as Map<String, dynamic>),
+      ),
       reason: fromJson$Enum$BackupReason((l$reason as String)),
       $__typename: (l$$__typename as String),
     );
@@ -2546,11 +2003,10 @@ class Query$AllBackupSnapshots$backup$allSnapshots {
 extension UtilityExtension$Query$AllBackupSnapshots$backup$allSnapshots
     on Query$AllBackupSnapshots$backup$allSnapshots {
   CopyWith$Query$AllBackupSnapshots$backup$allSnapshots<
-          Query$AllBackupSnapshots$backup$allSnapshots>
-      get copyWith => CopyWith$Query$AllBackupSnapshots$backup$allSnapshots(
-            this,
-            (i) => i,
-          );
+    Query$AllBackupSnapshots$backup$allSnapshots
+  >
+  get copyWith =>
+      CopyWith$Query$AllBackupSnapshots$backup$allSnapshots(this, (i) => i);
 }
 
 abstract class CopyWith$Query$AllBackupSnapshots$backup$allSnapshots<TRes> {
@@ -2570,7 +2026,7 @@ abstract class CopyWith$Query$AllBackupSnapshots$backup$allSnapshots<TRes> {
     String? $__typename,
   });
   CopyWith$Query$AllBackupSnapshots$backup$allSnapshots$service<TRes>
-      get service;
+  get service;
 }
 
 class _CopyWithImpl$Query$AllBackupSnapshots$backup$allSnapshots<TRes>
@@ -2592,28 +2048,31 @@ class _CopyWithImpl$Query$AllBackupSnapshots$backup$allSnapshots<TRes>
     Object? service = _undefined,
     Object? reason = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Query$AllBackupSnapshots$backup$allSnapshots(
-        id: id == _undefined || id == null ? _instance.id : (id as String),
-        createdAt: createdAt == _undefined || createdAt == null
-            ? _instance.createdAt
-            : (createdAt as DateTime),
-        service: service == _undefined || service == null
-            ? _instance.service
-            : (service as Query$AllBackupSnapshots$backup$allSnapshots$service),
-        reason: reason == _undefined || reason == null
-            ? _instance.reason
-            : (reason as Enum$BackupReason),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Query$AllBackupSnapshots$backup$allSnapshots(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      createdAt: createdAt == _undefined || createdAt == null
+          ? _instance.createdAt
+          : (createdAt as DateTime),
+      service: service == _undefined || service == null
+          ? _instance.service
+          : (service as Query$AllBackupSnapshots$backup$allSnapshots$service),
+      reason: reason == _undefined || reason == null
+          ? _instance.reason
+          : (reason as Enum$BackupReason),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Query$AllBackupSnapshots$backup$allSnapshots$service<TRes>
-      get service {
+  get service {
     final local$service = _instance.service;
     return CopyWith$Query$AllBackupSnapshots$backup$allSnapshots$service(
-        local$service, (e) => call(service: e));
+      local$service,
+      (e) => call(service: e),
+    );
   }
 }
 
@@ -2629,13 +2088,11 @@ class _CopyWithStubImpl$Query$AllBackupSnapshots$backup$allSnapshots<TRes>
     Query$AllBackupSnapshots$backup$allSnapshots$service? service,
     Enum$BackupReason? reason,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Query$AllBackupSnapshots$backup$allSnapshots$service<TRes>
-      get service =>
-          CopyWith$Query$AllBackupSnapshots$backup$allSnapshots$service.stub(
-              _res);
+  get service =>
+      CopyWith$Query$AllBackupSnapshots$backup$allSnapshots$service.stub(_res);
 }
 
 class Query$AllBackupSnapshots$backup$allSnapshots$service {
@@ -2646,7 +2103,8 @@ class Query$AllBackupSnapshots$backup$allSnapshots$service {
   });
 
   factory Query$AllBackupSnapshots$backup$allSnapshots$service.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$displayName = json['displayName'];
     final l$id = json['id'];
     final l$$__typename = json['__typename'];
@@ -2679,11 +2137,7 @@ class Query$AllBackupSnapshots$backup$allSnapshots$service {
     final l$displayName = displayName;
     final l$id = id;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$displayName,
-      l$id,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$displayName, l$id, l$$__typename]);
   }
 
   @override
@@ -2717,30 +2171,27 @@ class Query$AllBackupSnapshots$backup$allSnapshots$service {
 extension UtilityExtension$Query$AllBackupSnapshots$backup$allSnapshots$service
     on Query$AllBackupSnapshots$backup$allSnapshots$service {
   CopyWith$Query$AllBackupSnapshots$backup$allSnapshots$service<
-          Query$AllBackupSnapshots$backup$allSnapshots$service>
-      get copyWith =>
-          CopyWith$Query$AllBackupSnapshots$backup$allSnapshots$service(
-            this,
-            (i) => i,
-          );
+    Query$AllBackupSnapshots$backup$allSnapshots$service
+  >
+  get copyWith => CopyWith$Query$AllBackupSnapshots$backup$allSnapshots$service(
+    this,
+    (i) => i,
+  );
 }
 
 abstract class CopyWith$Query$AllBackupSnapshots$backup$allSnapshots$service<
-    TRes> {
+  TRes
+> {
   factory CopyWith$Query$AllBackupSnapshots$backup$allSnapshots$service(
     Query$AllBackupSnapshots$backup$allSnapshots$service instance,
     TRes Function(Query$AllBackupSnapshots$backup$allSnapshots$service) then,
   ) = _CopyWithImpl$Query$AllBackupSnapshots$backup$allSnapshots$service;
 
   factory CopyWith$Query$AllBackupSnapshots$backup$allSnapshots$service.stub(
-          TRes res) =
-      _CopyWithStubImpl$Query$AllBackupSnapshots$backup$allSnapshots$service;
+    TRes res,
+  ) = _CopyWithStubImpl$Query$AllBackupSnapshots$backup$allSnapshots$service;
 
-  TRes call({
-    String? displayName,
-    String? id,
-    String? $__typename,
-  });
+  TRes call({String? displayName, String? id, String? $__typename});
 }
 
 class _CopyWithImpl$Query$AllBackupSnapshots$backup$allSnapshots$service<TRes>
@@ -2754,7 +2205,7 @@ class _CopyWithImpl$Query$AllBackupSnapshots$backup$allSnapshots$service<TRes>
   final Query$AllBackupSnapshots$backup$allSnapshots$service _instance;
 
   final TRes Function(Query$AllBackupSnapshots$backup$allSnapshots$service)
-      _then;
+  _then;
 
   static const _undefined = <dynamic, dynamic>{};
 
@@ -2762,33 +2213,31 @@ class _CopyWithImpl$Query$AllBackupSnapshots$backup$allSnapshots$service<TRes>
     Object? displayName = _undefined,
     Object? id = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Query$AllBackupSnapshots$backup$allSnapshots$service(
-        displayName: displayName == _undefined || displayName == null
-            ? _instance.displayName
-            : (displayName as String),
-        id: id == _undefined || id == null ? _instance.id : (id as String),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Query$AllBackupSnapshots$backup$allSnapshots$service(
+      displayName: displayName == _undefined || displayName == null
+          ? _instance.displayName
+          : (displayName as String),
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 }
 
 class _CopyWithStubImpl$Query$AllBackupSnapshots$backup$allSnapshots$service<
-        TRes>
+  TRes
+>
     implements
         CopyWith$Query$AllBackupSnapshots$backup$allSnapshots$service<TRes> {
   _CopyWithStubImpl$Query$AllBackupSnapshots$backup$allSnapshots$service(
-      this._res);
+    this._res,
+  );
 
   TRes _res;
 
-  call({
-    String? displayName,
-    String? id,
-    String? $__typename,
-  }) =>
-      _res;
+  call({String? displayName, String? id, String? $__typename}) => _res;
 }
 
 class Mutation$ForceSnapshotsReload {
@@ -2802,7 +2251,8 @@ class Mutation$ForceSnapshotsReload {
     final l$$__typename = json['__typename'];
     return Mutation$ForceSnapshotsReload(
       backup: Mutation$ForceSnapshotsReload$backup.fromJson(
-          (l$backup as Map<String, dynamic>)),
+        (l$backup as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -2824,10 +2274,7 @@ class Mutation$ForceSnapshotsReload {
   int get hashCode {
     final l$backup = backup;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$backup,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$backup, l$$__typename]);
   }
 
   @override
@@ -2856,10 +2303,7 @@ class Mutation$ForceSnapshotsReload {
 extension UtilityExtension$Mutation$ForceSnapshotsReload
     on Mutation$ForceSnapshotsReload {
   CopyWith$Mutation$ForceSnapshotsReload<Mutation$ForceSnapshotsReload>
-      get copyWith => CopyWith$Mutation$ForceSnapshotsReload(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Mutation$ForceSnapshotsReload(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$ForceSnapshotsReload<TRes> {
@@ -2880,10 +2324,7 @@ abstract class CopyWith$Mutation$ForceSnapshotsReload<TRes> {
 
 class _CopyWithImpl$Mutation$ForceSnapshotsReload<TRes>
     implements CopyWith$Mutation$ForceSnapshotsReload<TRes> {
-  _CopyWithImpl$Mutation$ForceSnapshotsReload(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$ForceSnapshotsReload(this._instance, this._then);
 
   final Mutation$ForceSnapshotsReload _instance;
 
@@ -2891,23 +2332,24 @@ class _CopyWithImpl$Mutation$ForceSnapshotsReload<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? backup = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$ForceSnapshotsReload(
-        backup: backup == _undefined || backup == null
-            ? _instance.backup
-            : (backup as Mutation$ForceSnapshotsReload$backup),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? backup = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$ForceSnapshotsReload(
+          backup: backup == _undefined || backup == null
+              ? _instance.backup
+              : (backup as Mutation$ForceSnapshotsReload$backup),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$ForceSnapshotsReload$backup<TRes> get backup {
     final local$backup = _instance.backup;
     return CopyWith$Mutation$ForceSnapshotsReload$backup(
-        local$backup, (e) => call(backup: e));
+      local$backup,
+      (e) => call(backup: e),
+    );
   }
 }
 
@@ -2917,47 +2359,59 @@ class _CopyWithStubImpl$Mutation$ForceSnapshotsReload<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$ForceSnapshotsReload$backup? backup,
-    String? $__typename,
-  }) =>
+  call({Mutation$ForceSnapshotsReload$backup? backup, String? $__typename}) =>
       _res;
 
   CopyWith$Mutation$ForceSnapshotsReload$backup<TRes> get backup =>
       CopyWith$Mutation$ForceSnapshotsReload$backup.stub(_res);
 }
 
-const documentNodeMutationForceSnapshotsReload = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'ForceSnapshotsReload'),
-    variableDefinitions: [],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'backup'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+const documentNodeMutationForceSnapshotsReload = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'ForceSnapshotsReload'),
+      variableDefinitions: [],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'forceSnapshotsReload'),
+            name: NameNode(value: 'backup'),
             alias: null,
             arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'basicMutationReturnFields'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'forceSnapshotsReload'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'basicMutationReturnFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -2966,27 +2420,20 @@ const documentNodeMutationForceSnapshotsReload = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitionbasicMutationReturnFields,
-]);
-Mutation$ForceSnapshotsReload _parserFn$Mutation$ForceSnapshotsReload(
-        Map<String, dynamic> data) =>
-    Mutation$ForceSnapshotsReload.fromJson(data);
-typedef OnMutationCompleted$Mutation$ForceSnapshotsReload = FutureOr<void>
-    Function(
-  Map<String, dynamic>?,
-  Mutation$ForceSnapshotsReload?,
+    ),
+    fragmentDefinitionbasicMutationReturnFields,
+  ],
 );
+Mutation$ForceSnapshotsReload _parserFn$Mutation$ForceSnapshotsReload(
+  Map<String, dynamic> data,
+) => Mutation$ForceSnapshotsReload.fromJson(data);
+typedef OnMutationCompleted$Mutation$ForceSnapshotsReload =
+    FutureOr<void> Function(
+      Map<String, dynamic>?,
+      Mutation$ForceSnapshotsReload?,
+    );
 
 class Options$Mutation$ForceSnapshotsReload
     extends graphql.MutationOptions<Mutation$ForceSnapshotsReload> {
@@ -3001,38 +2448,38 @@ class Options$Mutation$ForceSnapshotsReload
     OnMutationCompleted$Mutation$ForceSnapshotsReload? onCompleted,
     graphql.OnMutationUpdate<Mutation$ForceSnapshotsReload>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null
-                        ? null
-                        : _parserFn$Mutation$ForceSnapshotsReload(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationForceSnapshotsReload,
-          parserFn: _parserFn$Mutation$ForceSnapshotsReload,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$ForceSnapshotsReload(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationForceSnapshotsReload,
+         parserFn: _parserFn$Mutation$ForceSnapshotsReload,
+       );
 
   final OnMutationCompleted$Mutation$ForceSnapshotsReload?
-      onCompletedWithParsed;
+  onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$ForceSnapshotsReload
@@ -3050,32 +2497,35 @@ class WatchOptions$Mutation$ForceSnapshotsReload
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationForceSnapshotsReload,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$ForceSnapshotsReload,
-        );
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationForceSnapshotsReload,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$ForceSnapshotsReload,
+       );
 }
 
 extension ClientExtension$Mutation$ForceSnapshotsReload
     on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$ForceSnapshotsReload>>
-      mutate$ForceSnapshotsReload(
-              [Options$Mutation$ForceSnapshotsReload? options]) async =>
-          await this.mutate(options ?? Options$Mutation$ForceSnapshotsReload());
+  mutate$ForceSnapshotsReload([
+    Options$Mutation$ForceSnapshotsReload? options,
+  ]) async =>
+      await this.mutate(options ?? Options$Mutation$ForceSnapshotsReload());
+
   graphql.ObservableQuery<Mutation$ForceSnapshotsReload>
-      watchMutation$ForceSnapshotsReload(
-              [WatchOptions$Mutation$ForceSnapshotsReload? options]) =>
-          this.watchMutation(
-              options ?? WatchOptions$Mutation$ForceSnapshotsReload());
+  watchMutation$ForceSnapshotsReload([
+    WatchOptions$Mutation$ForceSnapshotsReload? options,
+  ]) => this.watchMutation(
+    options ?? WatchOptions$Mutation$ForceSnapshotsReload(),
+  );
 }
 
 class Mutation$ForceSnapshotsReload$backup {
@@ -3085,19 +2535,21 @@ class Mutation$ForceSnapshotsReload$backup {
   });
 
   factory Mutation$ForceSnapshotsReload$backup.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$forceSnapshotsReload = json['forceSnapshotsReload'];
     final l$$__typename = json['__typename'];
     return Mutation$ForceSnapshotsReload$backup(
       forceSnapshotsReload:
           Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload.fromJson(
-              (l$forceSnapshotsReload as Map<String, dynamic>)),
+            (l$forceSnapshotsReload as Map<String, dynamic>),
+          ),
       $__typename: (l$$__typename as String),
     );
   }
 
   final Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload
-      forceSnapshotsReload;
+  forceSnapshotsReload;
 
   final String $__typename;
 
@@ -3114,10 +2566,7 @@ class Mutation$ForceSnapshotsReload$backup {
   int get hashCode {
     final l$forceSnapshotsReload = forceSnapshotsReload;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$forceSnapshotsReload,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$forceSnapshotsReload, l$$__typename]);
   }
 
   @override
@@ -3146,11 +2595,9 @@ class Mutation$ForceSnapshotsReload$backup {
 extension UtilityExtension$Mutation$ForceSnapshotsReload$backup
     on Mutation$ForceSnapshotsReload$backup {
   CopyWith$Mutation$ForceSnapshotsReload$backup<
-          Mutation$ForceSnapshotsReload$backup>
-      get copyWith => CopyWith$Mutation$ForceSnapshotsReload$backup(
-            this,
-            (i) => i,
-          );
+    Mutation$ForceSnapshotsReload$backup
+  >
+  get copyWith => CopyWith$Mutation$ForceSnapshotsReload$backup(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$ForceSnapshotsReload$backup<TRes> {
@@ -3164,11 +2611,11 @@ abstract class CopyWith$Mutation$ForceSnapshotsReload$backup<TRes> {
 
   TRes call({
     Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload?
-        forceSnapshotsReload,
+    forceSnapshotsReload,
     String? $__typename,
   });
   CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload<TRes>
-      get forceSnapshotsReload;
+  get forceSnapshotsReload;
 }
 
 class _CopyWithImpl$Mutation$ForceSnapshotsReload$backup<TRes>
@@ -3187,23 +2634,26 @@ class _CopyWithImpl$Mutation$ForceSnapshotsReload$backup<TRes>
   TRes call({
     Object? forceSnapshotsReload = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$ForceSnapshotsReload$backup(
-        forceSnapshotsReload: forceSnapshotsReload == _undefined ||
-                forceSnapshotsReload == null
-            ? _instance.forceSnapshotsReload
-            : (forceSnapshotsReload
+  }) => _then(
+    Mutation$ForceSnapshotsReload$backup(
+      forceSnapshotsReload:
+          forceSnapshotsReload == _undefined || forceSnapshotsReload == null
+          ? _instance.forceSnapshotsReload
+          : (forceSnapshotsReload
                 as Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload<TRes>
-      get forceSnapshotsReload {
+  get forceSnapshotsReload {
     final local$forceSnapshotsReload = _instance.forceSnapshotsReload;
     return CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload(
-        local$forceSnapshotsReload, (e) => call(forceSnapshotsReload: e));
+      local$forceSnapshotsReload,
+      (e) => call(forceSnapshotsReload: e),
+    );
   }
 }
 
@@ -3215,15 +2665,15 @@ class _CopyWithStubImpl$Mutation$ForceSnapshotsReload$backup<TRes>
 
   call({
     Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload?
-        forceSnapshotsReload,
+    forceSnapshotsReload,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload<TRes>
-      get forceSnapshotsReload =>
-          CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload
-              .stub(_res);
+  get forceSnapshotsReload =>
+      CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload.stub(
+        _res,
+      );
 }
 
 class Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload
@@ -3236,7 +2686,8 @@ class Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload
   });
 
   factory Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$code = json['code'];
     final l$message = json['message'];
     final l$success = json['success'];
@@ -3276,12 +2727,7 @@ class Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload
     final l$message = message;
     final l$success = success;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$code,
-      l$message,
-      l$success,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$code, l$message, l$success, l$$__typename]);
   }
 
   @override
@@ -3320,39 +2766,38 @@ class Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload
 extension UtilityExtension$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload
     on Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload {
   CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload<
-          Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload>
-      get copyWith =>
-          CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload(
-            this,
-            (i) => i,
-          );
+    Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload
+  >
+  get copyWith =>
+      CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload(
+        this,
+        (i) => i,
+      );
 }
 
 abstract class CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload<
-    TRes> {
+  TRes
+> {
   factory CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload(
     Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload instance,
     TRes Function(Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload)
-        then,
+    then,
   ) = _CopyWithImpl$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload;
 
   factory CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload.stub(
-          TRes res) =
-      _CopyWithStubImpl$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload;
+    TRes res,
+  ) = _CopyWithStubImpl$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload;
 
-  TRes call({
-    int? code,
-    String? message,
-    bool? success,
-    String? $__typename,
-  });
+  TRes call({int? code, String? message, bool? success, String? $__typename});
 }
 
 class _CopyWithImpl$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload<
-        TRes>
+  TRes
+>
     implements
         CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload<
-            TRes> {
+          TRes
+        > {
   _CopyWithImpl$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload(
     this._instance,
     this._then,
@@ -3361,7 +2806,7 @@ class _CopyWithImpl$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload<
   final Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload _instance;
 
   final TRes Function(Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload)
-      _then;
+  _then;
 
   static const _undefined = <dynamic, dynamic>{};
 
@@ -3370,46 +2815,42 @@ class _CopyWithImpl$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload<
     Object? message = _undefined,
     Object? success = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload(
-        code:
-            code == _undefined || code == null ? _instance.code : (code as int),
-        message: message == _undefined || message == null
-            ? _instance.message
-            : (message as String),
-        success: success == _undefined || success == null
-            ? _instance.success
-            : (success as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 }
 
 class _CopyWithStubImpl$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload<
-        TRes>
+  TRes
+>
     implements
         CopyWith$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload<
-            TRes> {
+          TRes
+        > {
   _CopyWithStubImpl$Mutation$ForceSnapshotsReload$backup$forceSnapshotsReload(
-      this._res);
+    this._res,
+  );
 
   TRes _res;
 
-  call({
-    int? code,
-    String? message,
-    bool? success,
-    String? $__typename,
-  }) =>
+  call({int? code, String? message, bool? success, String? $__typename}) =>
       _res;
 }
 
 class Variables$Mutation$StartBackup {
   factory Variables$Mutation$StartBackup({required String serviceId}) =>
-      Variables$Mutation$StartBackup._({
-        r'serviceId': serviceId,
-      });
+      Variables$Mutation$StartBackup._({r'serviceId': serviceId});
 
   Variables$Mutation$StartBackup._(this._$data);
 
@@ -3432,10 +2873,7 @@ class Variables$Mutation$StartBackup {
   }
 
   CopyWith$Variables$Mutation$StartBackup<Variables$Mutation$StartBackup>
-      get copyWith => CopyWith$Variables$Mutation$StartBackup(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Variables$Mutation$StartBackup(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -3475,10 +2913,7 @@ abstract class CopyWith$Variables$Mutation$StartBackup<TRes> {
 
 class _CopyWithImpl$Variables$Mutation$StartBackup<TRes>
     implements CopyWith$Variables$Mutation$StartBackup<TRes> {
-  _CopyWithImpl$Variables$Mutation$StartBackup(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Variables$Mutation$StartBackup(this._instance, this._then);
 
   final Variables$Mutation$StartBackup _instance;
 
@@ -3486,12 +2921,13 @@ class _CopyWithImpl$Variables$Mutation$StartBackup<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({Object? serviceId = _undefined}) =>
-      _then(Variables$Mutation$StartBackup._({
-        ..._instance._$data,
-        if (serviceId != _undefined && serviceId != null)
-          'serviceId': (serviceId as String),
-      }));
+  TRes call({Object? serviceId = _undefined}) => _then(
+    Variables$Mutation$StartBackup._({
+      ..._instance._$data,
+      if (serviceId != _undefined && serviceId != null)
+        'serviceId': (serviceId as String),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Variables$Mutation$StartBackup<TRes>
@@ -3504,17 +2940,15 @@ class _CopyWithStubImpl$Variables$Mutation$StartBackup<TRes>
 }
 
 class Mutation$StartBackup {
-  Mutation$StartBackup({
-    required this.backup,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$StartBackup({required this.backup, this.$__typename = 'Mutation'});
 
   factory Mutation$StartBackup.fromJson(Map<String, dynamic> json) {
     final l$backup = json['backup'];
     final l$$__typename = json['__typename'];
     return Mutation$StartBackup(
       backup: Mutation$StartBackup$backup.fromJson(
-          (l$backup as Map<String, dynamic>)),
+        (l$backup as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -3536,10 +2970,7 @@ class Mutation$StartBackup {
   int get hashCode {
     final l$backup = backup;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$backup,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$backup, l$$__typename]);
   }
 
   @override
@@ -3566,10 +2997,7 @@ class Mutation$StartBackup {
 
 extension UtilityExtension$Mutation$StartBackup on Mutation$StartBackup {
   CopyWith$Mutation$StartBackup<Mutation$StartBackup> get copyWith =>
-      CopyWith$Mutation$StartBackup(
-        this,
-        (i) => i,
-      );
+      CopyWith$Mutation$StartBackup(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$StartBackup<TRes> {
@@ -3581,19 +3009,13 @@ abstract class CopyWith$Mutation$StartBackup<TRes> {
   factory CopyWith$Mutation$StartBackup.stub(TRes res) =
       _CopyWithStubImpl$Mutation$StartBackup;
 
-  TRes call({
-    Mutation$StartBackup$backup? backup,
-    String? $__typename,
-  });
+  TRes call({Mutation$StartBackup$backup? backup, String? $__typename});
   CopyWith$Mutation$StartBackup$backup<TRes> get backup;
 }
 
 class _CopyWithImpl$Mutation$StartBackup<TRes>
     implements CopyWith$Mutation$StartBackup<TRes> {
-  _CopyWithImpl$Mutation$StartBackup(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$StartBackup(this._instance, this._then);
 
   final Mutation$StartBackup _instance;
 
@@ -3601,23 +3023,24 @@ class _CopyWithImpl$Mutation$StartBackup<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? backup = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$StartBackup(
-        backup: backup == _undefined || backup == null
-            ? _instance.backup
-            : (backup as Mutation$StartBackup$backup),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? backup = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$StartBackup(
+          backup: backup == _undefined || backup == null
+              ? _instance.backup
+              : (backup as Mutation$StartBackup$backup),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$StartBackup$backup<TRes> get backup {
     final local$backup = _instance.backup;
     return CopyWith$Mutation$StartBackup$backup(
-        local$backup, (e) => call(backup: e));
+      local$backup,
+      (e) => call(backup: e),
+    );
   }
 }
 
@@ -3627,81 +3050,91 @@ class _CopyWithStubImpl$Mutation$StartBackup<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$StartBackup$backup? backup,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Mutation$StartBackup$backup? backup, String? $__typename}) => _res;
 
   CopyWith$Mutation$StartBackup$backup<TRes> get backup =>
       CopyWith$Mutation$StartBackup$backup.stub(_res);
 }
 
-const documentNodeMutationStartBackup = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'StartBackup'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'serviceId')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'String'),
-          isNonNull: true,
+const documentNodeMutationStartBackup = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'StartBackup'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'serviceId')),
+          type: NamedTypeNode(name: NameNode(value: 'String'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      )
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'backup'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'startBackup'),
+            name: NameNode(value: 'backup'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'serviceId'),
-                value: VariableNode(name: NameNode(value: 'serviceId')),
-              )
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'basicMutationReturnFields'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: 'job'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: SelectionSetNode(selections: [
-                  FragmentSpreadNode(
-                    name: NameNode(value: 'basicApiJobsFields'),
-                    directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'startBackup'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'serviceId'),
+                      value: VariableNode(name: NameNode(value: 'serviceId')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'basicMutationReturnFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'job'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: SelectionSetNode(
+                          selections: [
+                            FragmentSpreadNode(
+                              name: NameNode(value: 'basicApiJobsFields'),
+                              directives: [],
+                            ),
+                            FieldNode(
+                              name: NameNode(value: '__typename'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                          ],
+                        ),
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
                   ),
-                  FieldNode(
-                    name: NameNode(value: '__typename'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
-                ]),
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -3710,27 +3143,18 @@ const documentNodeMutationStartBackup = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitionbasicMutationReturnFields,
-  fragmentDefinitionbasicApiJobsFields,
-]);
-Mutation$StartBackup _parserFn$Mutation$StartBackup(
-        Map<String, dynamic> data) =>
-    Mutation$StartBackup.fromJson(data);
-typedef OnMutationCompleted$Mutation$StartBackup = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Mutation$StartBackup?,
+    ),
+    fragmentDefinitionbasicMutationReturnFields,
+    fragmentDefinitionbasicApiJobsFields,
+  ],
 );
+Mutation$StartBackup _parserFn$Mutation$StartBackup(
+  Map<String, dynamic> data,
+) => Mutation$StartBackup.fromJson(data);
+typedef OnMutationCompleted$Mutation$StartBackup =
+    FutureOr<void> Function(Map<String, dynamic>?, Mutation$StartBackup?);
 
 class Options$Mutation$StartBackup
     extends graphql.MutationOptions<Mutation$StartBackup> {
@@ -3746,36 +3170,36 @@ class Options$Mutation$StartBackup
     OnMutationCompleted$Mutation$StartBackup? onCompleted,
     graphql.OnMutationUpdate<Mutation$StartBackup>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null ? null : _parserFn$Mutation$StartBackup(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationStartBackup,
-          parserFn: _parserFn$Mutation$StartBackup,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$StartBackup(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationStartBackup,
+         parserFn: _parserFn$Mutation$StartBackup,
+       );
 
   final OnMutationCompleted$Mutation$StartBackup? onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$StartBackup
@@ -3794,29 +3218,30 @@ class WatchOptions$Mutation$StartBackup
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationStartBackup,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$StartBackup,
-        );
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationStartBackup,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$StartBackup,
+       );
 }
 
 extension ClientExtension$Mutation$StartBackup on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$StartBackup>> mutate$StartBackup(
-          Options$Mutation$StartBackup options) async =>
-      await this.mutate(options);
+    Options$Mutation$StartBackup options,
+  ) async => await this.mutate(options);
+
   graphql.ObservableQuery<Mutation$StartBackup> watchMutation$StartBackup(
-          WatchOptions$Mutation$StartBackup options) =>
-      this.watchMutation(options);
+    WatchOptions$Mutation$StartBackup options,
+  ) => this.watchMutation(options);
 }
 
 class Mutation$StartBackup$backup {
@@ -3830,7 +3255,8 @@ class Mutation$StartBackup$backup {
     final l$$__typename = json['__typename'];
     return Mutation$StartBackup$backup(
       startBackup: Mutation$StartBackup$backup$startBackup.fromJson(
-          (l$startBackup as Map<String, dynamic>)),
+        (l$startBackup as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -3852,10 +3278,7 @@ class Mutation$StartBackup$backup {
   int get hashCode {
     final l$startBackup = startBackup;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$startBackup,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$startBackup, l$$__typename]);
   }
 
   @override
@@ -3884,10 +3307,7 @@ class Mutation$StartBackup$backup {
 extension UtilityExtension$Mutation$StartBackup$backup
     on Mutation$StartBackup$backup {
   CopyWith$Mutation$StartBackup$backup<Mutation$StartBackup$backup>
-      get copyWith => CopyWith$Mutation$StartBackup$backup(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Mutation$StartBackup$backup(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$StartBackup$backup<TRes> {
@@ -3908,10 +3328,7 @@ abstract class CopyWith$Mutation$StartBackup$backup<TRes> {
 
 class _CopyWithImpl$Mutation$StartBackup$backup<TRes>
     implements CopyWith$Mutation$StartBackup$backup<TRes> {
-  _CopyWithImpl$Mutation$StartBackup$backup(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$StartBackup$backup(this._instance, this._then);
 
   final Mutation$StartBackup$backup _instance;
 
@@ -3922,20 +3339,23 @@ class _CopyWithImpl$Mutation$StartBackup$backup<TRes>
   TRes call({
     Object? startBackup = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$StartBackup$backup(
-        startBackup: startBackup == _undefined || startBackup == null
-            ? _instance.startBackup
-            : (startBackup as Mutation$StartBackup$backup$startBackup),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$StartBackup$backup(
+      startBackup: startBackup == _undefined || startBackup == null
+          ? _instance.startBackup
+          : (startBackup as Mutation$StartBackup$backup$startBackup),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Mutation$StartBackup$backup$startBackup<TRes> get startBackup {
     final local$startBackup = _instance.startBackup;
     return CopyWith$Mutation$StartBackup$backup$startBackup(
-        local$startBackup, (e) => call(startBackup: e));
+      local$startBackup,
+      (e) => call(startBackup: e),
+    );
   }
 }
 
@@ -3948,8 +3368,7 @@ class _CopyWithStubImpl$Mutation$StartBackup$backup<TRes>
   call({
     Mutation$StartBackup$backup$startBackup? startBackup,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Mutation$StartBackup$backup$startBackup<TRes> get startBackup =>
       CopyWith$Mutation$StartBackup$backup$startBackup.stub(_res);
@@ -3966,7 +3385,8 @@ class Mutation$StartBackup$backup$startBackup
   });
 
   factory Mutation$StartBackup$backup$startBackup.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$code = json['code'];
     final l$message = json['message'];
     final l$success = json['success'];
@@ -3980,7 +3400,8 @@ class Mutation$StartBackup$backup$startBackup
       job: l$job == null
           ? null
           : Fragment$basicApiJobsFields.fromJson(
-              (l$job as Map<String, dynamic>)),
+              (l$job as Map<String, dynamic>),
+            ),
     );
   }
 
@@ -4016,13 +3437,7 @@ class Mutation$StartBackup$backup$startBackup
     final l$success = success;
     final l$$__typename = $__typename;
     final l$job = job;
-    return Object.hashAll([
-      l$code,
-      l$message,
-      l$success,
-      l$$__typename,
-      l$job,
-    ]);
+    return Object.hashAll([l$code, l$message, l$success, l$$__typename, l$job]);
   }
 
   @override
@@ -4066,11 +3481,10 @@ class Mutation$StartBackup$backup$startBackup
 extension UtilityExtension$Mutation$StartBackup$backup$startBackup
     on Mutation$StartBackup$backup$startBackup {
   CopyWith$Mutation$StartBackup$backup$startBackup<
-          Mutation$StartBackup$backup$startBackup>
-      get copyWith => CopyWith$Mutation$StartBackup$backup$startBackup(
-            this,
-            (i) => i,
-          );
+    Mutation$StartBackup$backup$startBackup
+  >
+  get copyWith =>
+      CopyWith$Mutation$StartBackup$backup$startBackup(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$StartBackup$backup$startBackup<TRes> {
@@ -4111,23 +3525,23 @@ class _CopyWithImpl$Mutation$StartBackup$backup$startBackup<TRes>
     Object? success = _undefined,
     Object? $__typename = _undefined,
     Object? job = _undefined,
-  }) =>
-      _then(Mutation$StartBackup$backup$startBackup(
-        code:
-            code == _undefined || code == null ? _instance.code : (code as int),
-        message: message == _undefined || message == null
-            ? _instance.message
-            : (message as String),
-        success: success == _undefined || success == null
-            ? _instance.success
-            : (success as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-        job: job == _undefined
-            ? _instance.job
-            : (job as Fragment$basicApiJobsFields?),
-      ));
+  }) => _then(
+    Mutation$StartBackup$backup$startBackup(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      job: job == _undefined
+          ? _instance.job
+          : (job as Fragment$basicApiJobsFields?),
+    ),
+  );
 
   CopyWith$Fragment$basicApiJobsFields<TRes> get job {
     final local$job = _instance.job;
@@ -4149,8 +3563,7 @@ class _CopyWithStubImpl$Mutation$StartBackup$backup$startBackup<TRes>
     bool? success,
     String? $__typename,
     Fragment$basicApiJobsFields? job,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Fragment$basicApiJobsFields<TRes> get job =>
       CopyWith$Fragment$basicApiJobsFields.stub(_res);
@@ -4165,7 +3578,8 @@ class Variables$Mutation$SetAutobackupPeriod {
   Variables$Mutation$SetAutobackupPeriod._(this._$data);
 
   factory Variables$Mutation$SetAutobackupPeriod.fromJson(
-      Map<String, dynamic> data) {
+    Map<String, dynamic> data,
+  ) {
     final result$data = <String, dynamic>{};
     if (data.containsKey('period')) {
       final l$period = data['period'];
@@ -4188,11 +3602,10 @@ class Variables$Mutation$SetAutobackupPeriod {
   }
 
   CopyWith$Variables$Mutation$SetAutobackupPeriod<
-          Variables$Mutation$SetAutobackupPeriod>
-      get copyWith => CopyWith$Variables$Mutation$SetAutobackupPeriod(
-            this,
-            (i) => i,
-          );
+    Variables$Mutation$SetAutobackupPeriod
+  >
+  get copyWith =>
+      CopyWith$Variables$Mutation$SetAutobackupPeriod(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -4246,11 +3659,12 @@ class _CopyWithImpl$Variables$Mutation$SetAutobackupPeriod<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({Object? period = _undefined}) =>
-      _then(Variables$Mutation$SetAutobackupPeriod._({
-        ..._instance._$data,
-        if (period != _undefined) 'period': (period as int?),
-      }));
+  TRes call({Object? period = _undefined}) => _then(
+    Variables$Mutation$SetAutobackupPeriod._({
+      ..._instance._$data,
+      if (period != _undefined) 'period': (period as int?),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Variables$Mutation$SetAutobackupPeriod<TRes>
@@ -4273,7 +3687,8 @@ class Mutation$SetAutobackupPeriod {
     final l$$__typename = json['__typename'];
     return Mutation$SetAutobackupPeriod(
       backup: Mutation$SetAutobackupPeriod$backup.fromJson(
-          (l$backup as Map<String, dynamic>)),
+        (l$backup as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -4295,10 +3710,7 @@ class Mutation$SetAutobackupPeriod {
   int get hashCode {
     final l$backup = backup;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$backup,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$backup, l$$__typename]);
   }
 
   @override
@@ -4327,10 +3739,7 @@ class Mutation$SetAutobackupPeriod {
 extension UtilityExtension$Mutation$SetAutobackupPeriod
     on Mutation$SetAutobackupPeriod {
   CopyWith$Mutation$SetAutobackupPeriod<Mutation$SetAutobackupPeriod>
-      get copyWith => CopyWith$Mutation$SetAutobackupPeriod(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Mutation$SetAutobackupPeriod(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$SetAutobackupPeriod<TRes> {
@@ -4342,19 +3751,13 @@ abstract class CopyWith$Mutation$SetAutobackupPeriod<TRes> {
   factory CopyWith$Mutation$SetAutobackupPeriod.stub(TRes res) =
       _CopyWithStubImpl$Mutation$SetAutobackupPeriod;
 
-  TRes call({
-    Mutation$SetAutobackupPeriod$backup? backup,
-    String? $__typename,
-  });
+  TRes call({Mutation$SetAutobackupPeriod$backup? backup, String? $__typename});
   CopyWith$Mutation$SetAutobackupPeriod$backup<TRes> get backup;
 }
 
 class _CopyWithImpl$Mutation$SetAutobackupPeriod<TRes>
     implements CopyWith$Mutation$SetAutobackupPeriod<TRes> {
-  _CopyWithImpl$Mutation$SetAutobackupPeriod(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$SetAutobackupPeriod(this._instance, this._then);
 
   final Mutation$SetAutobackupPeriod _instance;
 
@@ -4362,23 +3765,24 @@ class _CopyWithImpl$Mutation$SetAutobackupPeriod<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? backup = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$SetAutobackupPeriod(
-        backup: backup == _undefined || backup == null
-            ? _instance.backup
-            : (backup as Mutation$SetAutobackupPeriod$backup),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? backup = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$SetAutobackupPeriod(
+          backup: backup == _undefined || backup == null
+              ? _instance.backup
+              : (backup as Mutation$SetAutobackupPeriod$backup),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$SetAutobackupPeriod$backup<TRes> get backup {
     final local$backup = _instance.backup;
     return CopyWith$Mutation$SetAutobackupPeriod$backup(
-        local$backup, (e) => call(backup: e));
+      local$backup,
+      (e) => call(backup: e),
+    );
   }
 }
 
@@ -4388,62 +3792,71 @@ class _CopyWithStubImpl$Mutation$SetAutobackupPeriod<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$SetAutobackupPeriod$backup? backup,
-    String? $__typename,
-  }) =>
+  call({Mutation$SetAutobackupPeriod$backup? backup, String? $__typename}) =>
       _res;
 
   CopyWith$Mutation$SetAutobackupPeriod$backup<TRes> get backup =>
       CopyWith$Mutation$SetAutobackupPeriod$backup.stub(_res);
 }
 
-const documentNodeMutationSetAutobackupPeriod = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'SetAutobackupPeriod'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'period')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'Int'),
-          isNonNull: false,
+const documentNodeMutationSetAutobackupPeriod = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'SetAutobackupPeriod'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'period')),
+          type: NamedTypeNode(name: NameNode(value: 'Int'), isNonNull: false),
+          defaultValue: DefaultValueNode(value: NullValueNode()),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: NullValueNode()),
-        directives: [],
-      )
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'backup'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'setAutobackupPeriod'),
+            name: NameNode(value: 'backup'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'period'),
-                value: VariableNode(name: NameNode(value: 'period')),
-              )
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'genericBackupConfigReturn'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'setAutobackupPeriod'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'period'),
+                      value: VariableNode(name: NameNode(value: 'period')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'genericBackupConfigReturn'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -4452,27 +3865,22 @@ const documentNodeMutationSetAutobackupPeriod = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitiongenericBackupConfigReturn,
-]);
-Mutation$SetAutobackupPeriod _parserFn$Mutation$SetAutobackupPeriod(
-        Map<String, dynamic> data) =>
-    Mutation$SetAutobackupPeriod.fromJson(data);
-typedef OnMutationCompleted$Mutation$SetAutobackupPeriod = FutureOr<void>
-    Function(
-  Map<String, dynamic>?,
-  Mutation$SetAutobackupPeriod?,
+    ),
+    fragmentDefinitiongenericBackupConfigReturn,
+    fragmentDefinitionbasicMutationReturnFields,
+    fragmentDefinitionbackupConfigurationFields,
+  ],
 );
+Mutation$SetAutobackupPeriod _parserFn$Mutation$SetAutobackupPeriod(
+  Map<String, dynamic> data,
+) => Mutation$SetAutobackupPeriod.fromJson(data);
+typedef OnMutationCompleted$Mutation$SetAutobackupPeriod =
+    FutureOr<void> Function(
+      Map<String, dynamic>?,
+      Mutation$SetAutobackupPeriod?,
+    );
 
 class Options$Mutation$SetAutobackupPeriod
     extends graphql.MutationOptions<Mutation$SetAutobackupPeriod> {
@@ -4488,38 +3896,38 @@ class Options$Mutation$SetAutobackupPeriod
     OnMutationCompleted$Mutation$SetAutobackupPeriod? onCompleted,
     graphql.OnMutationUpdate<Mutation$SetAutobackupPeriod>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          variables: variables?.toJson() ?? {},
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null
-                        ? null
-                        : _parserFn$Mutation$SetAutobackupPeriod(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationSetAutobackupPeriod,
-          parserFn: _parserFn$Mutation$SetAutobackupPeriod,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables?.toJson() ?? {},
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$SetAutobackupPeriod(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationSetAutobackupPeriod,
+         parserFn: _parserFn$Mutation$SetAutobackupPeriod,
+       );
 
   final OnMutationCompleted$Mutation$SetAutobackupPeriod? onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$SetAutobackupPeriod
@@ -4538,33 +3946,36 @@ class WatchOptions$Mutation$SetAutobackupPeriod
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables?.toJson() ?? {},
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationSetAutobackupPeriod,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$SetAutobackupPeriod,
-        );
+         variables: variables?.toJson() ?? {},
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationSetAutobackupPeriod,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$SetAutobackupPeriod,
+       );
 }
 
 extension ClientExtension$Mutation$SetAutobackupPeriod
     on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$SetAutobackupPeriod>>
-      mutate$SetAutobackupPeriod(
-              [Options$Mutation$SetAutobackupPeriod? options]) async =>
-          await this.mutate(options ?? Options$Mutation$SetAutobackupPeriod());
+  mutate$SetAutobackupPeriod([
+    Options$Mutation$SetAutobackupPeriod? options,
+  ]) async =>
+      await this.mutate(options ?? Options$Mutation$SetAutobackupPeriod());
+
   graphql.ObservableQuery<Mutation$SetAutobackupPeriod>
-      watchMutation$SetAutobackupPeriod(
-              [WatchOptions$Mutation$SetAutobackupPeriod? options]) =>
-          this.watchMutation(
-              options ?? WatchOptions$Mutation$SetAutobackupPeriod());
+  watchMutation$SetAutobackupPeriod([
+    WatchOptions$Mutation$SetAutobackupPeriod? options,
+  ]) => this.watchMutation(
+    options ?? WatchOptions$Mutation$SetAutobackupPeriod(),
+  );
 }
 
 class Mutation$SetAutobackupPeriod$backup {
@@ -4574,12 +3985,14 @@ class Mutation$SetAutobackupPeriod$backup {
   });
 
   factory Mutation$SetAutobackupPeriod$backup.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$setAutobackupPeriod = json['setAutobackupPeriod'];
     final l$$__typename = json['__typename'];
     return Mutation$SetAutobackupPeriod$backup(
       setAutobackupPeriod: Fragment$genericBackupConfigReturn.fromJson(
-          (l$setAutobackupPeriod as Map<String, dynamic>)),
+        (l$setAutobackupPeriod as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -4601,10 +4014,7 @@ class Mutation$SetAutobackupPeriod$backup {
   int get hashCode {
     final l$setAutobackupPeriod = setAutobackupPeriod;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$setAutobackupPeriod,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$setAutobackupPeriod, l$$__typename]);
   }
 
   @override
@@ -4633,11 +4043,9 @@ class Mutation$SetAutobackupPeriod$backup {
 extension UtilityExtension$Mutation$SetAutobackupPeriod$backup
     on Mutation$SetAutobackupPeriod$backup {
   CopyWith$Mutation$SetAutobackupPeriod$backup<
-          Mutation$SetAutobackupPeriod$backup>
-      get copyWith => CopyWith$Mutation$SetAutobackupPeriod$backup(
-            this,
-            (i) => i,
-          );
+    Mutation$SetAutobackupPeriod$backup
+  >
+  get copyWith => CopyWith$Mutation$SetAutobackupPeriod$backup(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$SetAutobackupPeriod$backup<TRes> {
@@ -4658,10 +4066,7 @@ abstract class CopyWith$Mutation$SetAutobackupPeriod$backup<TRes> {
 
 class _CopyWithImpl$Mutation$SetAutobackupPeriod$backup<TRes>
     implements CopyWith$Mutation$SetAutobackupPeriod$backup<TRes> {
-  _CopyWithImpl$Mutation$SetAutobackupPeriod$backup(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$SetAutobackupPeriod$backup(this._instance, this._then);
 
   final Mutation$SetAutobackupPeriod$backup _instance;
 
@@ -4672,21 +4077,24 @@ class _CopyWithImpl$Mutation$SetAutobackupPeriod$backup<TRes>
   TRes call({
     Object? setAutobackupPeriod = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$SetAutobackupPeriod$backup(
-        setAutobackupPeriod:
-            setAutobackupPeriod == _undefined || setAutobackupPeriod == null
-                ? _instance.setAutobackupPeriod
-                : (setAutobackupPeriod as Fragment$genericBackupConfigReturn),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$SetAutobackupPeriod$backup(
+      setAutobackupPeriod:
+          setAutobackupPeriod == _undefined || setAutobackupPeriod == null
+          ? _instance.setAutobackupPeriod
+          : (setAutobackupPeriod as Fragment$genericBackupConfigReturn),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Fragment$genericBackupConfigReturn<TRes> get setAutobackupPeriod {
     final local$setAutobackupPeriod = _instance.setAutobackupPeriod;
     return CopyWith$Fragment$genericBackupConfigReturn(
-        local$setAutobackupPeriod, (e) => call(setAutobackupPeriod: e));
+      local$setAutobackupPeriod,
+      (e) => call(setAutobackupPeriod: e),
+    );
   }
 }
 
@@ -4699,28 +4107,27 @@ class _CopyWithStubImpl$Mutation$SetAutobackupPeriod$backup<TRes>
   call({
     Fragment$genericBackupConfigReturn? setAutobackupPeriod,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Fragment$genericBackupConfigReturn<TRes> get setAutobackupPeriod =>
       CopyWith$Fragment$genericBackupConfigReturn.stub(_res);
 }
 
 class Variables$Mutation$setAutobackupQuotas {
-  factory Variables$Mutation$setAutobackupQuotas(
-          {required Input$AutobackupQuotasInput quotas}) =>
-      Variables$Mutation$setAutobackupQuotas._({
-        r'quotas': quotas,
-      });
+  factory Variables$Mutation$setAutobackupQuotas({
+    required Input$AutobackupQuotasInput quotas,
+  }) => Variables$Mutation$setAutobackupQuotas._({r'quotas': quotas});
 
   Variables$Mutation$setAutobackupQuotas._(this._$data);
 
   factory Variables$Mutation$setAutobackupQuotas.fromJson(
-      Map<String, dynamic> data) {
+    Map<String, dynamic> data,
+  ) {
     final result$data = <String, dynamic>{};
     final l$quotas = data['quotas'];
     result$data['quotas'] = Input$AutobackupQuotasInput.fromJson(
-        (l$quotas as Map<String, dynamic>));
+      (l$quotas as Map<String, dynamic>),
+    );
     return Variables$Mutation$setAutobackupQuotas._(result$data);
   }
 
@@ -4737,11 +4144,10 @@ class Variables$Mutation$setAutobackupQuotas {
   }
 
   CopyWith$Variables$Mutation$setAutobackupQuotas<
-          Variables$Mutation$setAutobackupQuotas>
-      get copyWith => CopyWith$Variables$Mutation$setAutobackupQuotas(
-            this,
-            (i) => i,
-          );
+    Variables$Mutation$setAutobackupQuotas
+  >
+  get copyWith =>
+      CopyWith$Variables$Mutation$setAutobackupQuotas(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -4792,12 +4198,13 @@ class _CopyWithImpl$Variables$Mutation$setAutobackupQuotas<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({Object? quotas = _undefined}) =>
-      _then(Variables$Mutation$setAutobackupQuotas._({
-        ..._instance._$data,
-        if (quotas != _undefined && quotas != null)
-          'quotas': (quotas as Input$AutobackupQuotasInput),
-      }));
+  TRes call({Object? quotas = _undefined}) => _then(
+    Variables$Mutation$setAutobackupQuotas._({
+      ..._instance._$data,
+      if (quotas != _undefined && quotas != null)
+        'quotas': (quotas as Input$AutobackupQuotasInput),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Variables$Mutation$setAutobackupQuotas<TRes>
@@ -4820,7 +4227,8 @@ class Mutation$setAutobackupQuotas {
     final l$$__typename = json['__typename'];
     return Mutation$setAutobackupQuotas(
       backup: Mutation$setAutobackupQuotas$backup.fromJson(
-          (l$backup as Map<String, dynamic>)),
+        (l$backup as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -4842,10 +4250,7 @@ class Mutation$setAutobackupQuotas {
   int get hashCode {
     final l$backup = backup;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$backup,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$backup, l$$__typename]);
   }
 
   @override
@@ -4874,10 +4279,7 @@ class Mutation$setAutobackupQuotas {
 extension UtilityExtension$Mutation$setAutobackupQuotas
     on Mutation$setAutobackupQuotas {
   CopyWith$Mutation$setAutobackupQuotas<Mutation$setAutobackupQuotas>
-      get copyWith => CopyWith$Mutation$setAutobackupQuotas(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Mutation$setAutobackupQuotas(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$setAutobackupQuotas<TRes> {
@@ -4889,19 +4291,13 @@ abstract class CopyWith$Mutation$setAutobackupQuotas<TRes> {
   factory CopyWith$Mutation$setAutobackupQuotas.stub(TRes res) =
       _CopyWithStubImpl$Mutation$setAutobackupQuotas;
 
-  TRes call({
-    Mutation$setAutobackupQuotas$backup? backup,
-    String? $__typename,
-  });
+  TRes call({Mutation$setAutobackupQuotas$backup? backup, String? $__typename});
   CopyWith$Mutation$setAutobackupQuotas$backup<TRes> get backup;
 }
 
 class _CopyWithImpl$Mutation$setAutobackupQuotas<TRes>
     implements CopyWith$Mutation$setAutobackupQuotas<TRes> {
-  _CopyWithImpl$Mutation$setAutobackupQuotas(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$setAutobackupQuotas(this._instance, this._then);
 
   final Mutation$setAutobackupQuotas _instance;
 
@@ -4909,23 +4305,24 @@ class _CopyWithImpl$Mutation$setAutobackupQuotas<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? backup = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$setAutobackupQuotas(
-        backup: backup == _undefined || backup == null
-            ? _instance.backup
-            : (backup as Mutation$setAutobackupQuotas$backup),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? backup = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$setAutobackupQuotas(
+          backup: backup == _undefined || backup == null
+              ? _instance.backup
+              : (backup as Mutation$setAutobackupQuotas$backup),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$setAutobackupQuotas$backup<TRes> get backup {
     final local$backup = _instance.backup;
     return CopyWith$Mutation$setAutobackupQuotas$backup(
-        local$backup, (e) => call(backup: e));
+      local$backup,
+      (e) => call(backup: e),
+    );
   }
 }
 
@@ -4935,62 +4332,74 @@ class _CopyWithStubImpl$Mutation$setAutobackupQuotas<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$setAutobackupQuotas$backup? backup,
-    String? $__typename,
-  }) =>
+  call({Mutation$setAutobackupQuotas$backup? backup, String? $__typename}) =>
       _res;
 
   CopyWith$Mutation$setAutobackupQuotas$backup<TRes> get backup =>
       CopyWith$Mutation$setAutobackupQuotas$backup.stub(_res);
 }
 
-const documentNodeMutationsetAutobackupQuotas = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'setAutobackupQuotas'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'quotas')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'AutobackupQuotasInput'),
-          isNonNull: true,
+const documentNodeMutationsetAutobackupQuotas = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'setAutobackupQuotas'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'quotas')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'AutobackupQuotasInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      )
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'backup'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'setAutobackupQuotas'),
+            name: NameNode(value: 'backup'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'quotas'),
-                value: VariableNode(name: NameNode(value: 'quotas')),
-              )
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'genericBackupConfigReturn'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'setAutobackupQuotas'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'quotas'),
+                      value: VariableNode(name: NameNode(value: 'quotas')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'genericBackupConfigReturn'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -4999,27 +4408,22 @@ const documentNodeMutationsetAutobackupQuotas = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitiongenericBackupConfigReturn,
-]);
-Mutation$setAutobackupQuotas _parserFn$Mutation$setAutobackupQuotas(
-        Map<String, dynamic> data) =>
-    Mutation$setAutobackupQuotas.fromJson(data);
-typedef OnMutationCompleted$Mutation$setAutobackupQuotas = FutureOr<void>
-    Function(
-  Map<String, dynamic>?,
-  Mutation$setAutobackupQuotas?,
+    ),
+    fragmentDefinitiongenericBackupConfigReturn,
+    fragmentDefinitionbasicMutationReturnFields,
+    fragmentDefinitionbackupConfigurationFields,
+  ],
 );
+Mutation$setAutobackupQuotas _parserFn$Mutation$setAutobackupQuotas(
+  Map<String, dynamic> data,
+) => Mutation$setAutobackupQuotas.fromJson(data);
+typedef OnMutationCompleted$Mutation$setAutobackupQuotas =
+    FutureOr<void> Function(
+      Map<String, dynamic>?,
+      Mutation$setAutobackupQuotas?,
+    );
 
 class Options$Mutation$setAutobackupQuotas
     extends graphql.MutationOptions<Mutation$setAutobackupQuotas> {
@@ -5035,38 +4439,38 @@ class Options$Mutation$setAutobackupQuotas
     OnMutationCompleted$Mutation$setAutobackupQuotas? onCompleted,
     graphql.OnMutationUpdate<Mutation$setAutobackupQuotas>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null
-                        ? null
-                        : _parserFn$Mutation$setAutobackupQuotas(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationsetAutobackupQuotas,
-          parserFn: _parserFn$Mutation$setAutobackupQuotas,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$setAutobackupQuotas(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationsetAutobackupQuotas,
+         parserFn: _parserFn$Mutation$setAutobackupQuotas,
+       );
 
   final OnMutationCompleted$Mutation$setAutobackupQuotas? onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$setAutobackupQuotas
@@ -5085,32 +4489,33 @@ class WatchOptions$Mutation$setAutobackupQuotas
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationsetAutobackupQuotas,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$setAutobackupQuotas,
-        );
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationsetAutobackupQuotas,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$setAutobackupQuotas,
+       );
 }
 
 extension ClientExtension$Mutation$setAutobackupQuotas
     on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$setAutobackupQuotas>>
-      mutate$setAutobackupQuotas(
-              Options$Mutation$setAutobackupQuotas options) async =>
-          await this.mutate(options);
+  mutate$setAutobackupQuotas(
+    Options$Mutation$setAutobackupQuotas options,
+  ) async => await this.mutate(options);
+
   graphql.ObservableQuery<Mutation$setAutobackupQuotas>
-      watchMutation$setAutobackupQuotas(
-              WatchOptions$Mutation$setAutobackupQuotas options) =>
-          this.watchMutation(options);
+  watchMutation$setAutobackupQuotas(
+    WatchOptions$Mutation$setAutobackupQuotas options,
+  ) => this.watchMutation(options);
 }
 
 class Mutation$setAutobackupQuotas$backup {
@@ -5120,12 +4525,14 @@ class Mutation$setAutobackupQuotas$backup {
   });
 
   factory Mutation$setAutobackupQuotas$backup.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$setAutobackupQuotas = json['setAutobackupQuotas'];
     final l$$__typename = json['__typename'];
     return Mutation$setAutobackupQuotas$backup(
       setAutobackupQuotas: Fragment$genericBackupConfigReturn.fromJson(
-          (l$setAutobackupQuotas as Map<String, dynamic>)),
+        (l$setAutobackupQuotas as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -5147,10 +4554,7 @@ class Mutation$setAutobackupQuotas$backup {
   int get hashCode {
     final l$setAutobackupQuotas = setAutobackupQuotas;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$setAutobackupQuotas,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$setAutobackupQuotas, l$$__typename]);
   }
 
   @override
@@ -5179,11 +4583,9 @@ class Mutation$setAutobackupQuotas$backup {
 extension UtilityExtension$Mutation$setAutobackupQuotas$backup
     on Mutation$setAutobackupQuotas$backup {
   CopyWith$Mutation$setAutobackupQuotas$backup<
-          Mutation$setAutobackupQuotas$backup>
-      get copyWith => CopyWith$Mutation$setAutobackupQuotas$backup(
-            this,
-            (i) => i,
-          );
+    Mutation$setAutobackupQuotas$backup
+  >
+  get copyWith => CopyWith$Mutation$setAutobackupQuotas$backup(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$setAutobackupQuotas$backup<TRes> {
@@ -5204,10 +4606,7 @@ abstract class CopyWith$Mutation$setAutobackupQuotas$backup<TRes> {
 
 class _CopyWithImpl$Mutation$setAutobackupQuotas$backup<TRes>
     implements CopyWith$Mutation$setAutobackupQuotas$backup<TRes> {
-  _CopyWithImpl$Mutation$setAutobackupQuotas$backup(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$setAutobackupQuotas$backup(this._instance, this._then);
 
   final Mutation$setAutobackupQuotas$backup _instance;
 
@@ -5218,21 +4617,24 @@ class _CopyWithImpl$Mutation$setAutobackupQuotas$backup<TRes>
   TRes call({
     Object? setAutobackupQuotas = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$setAutobackupQuotas$backup(
-        setAutobackupQuotas:
-            setAutobackupQuotas == _undefined || setAutobackupQuotas == null
-                ? _instance.setAutobackupQuotas
-                : (setAutobackupQuotas as Fragment$genericBackupConfigReturn),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$setAutobackupQuotas$backup(
+      setAutobackupQuotas:
+          setAutobackupQuotas == _undefined || setAutobackupQuotas == null
+          ? _instance.setAutobackupQuotas
+          : (setAutobackupQuotas as Fragment$genericBackupConfigReturn),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Fragment$genericBackupConfigReturn<TRes> get setAutobackupQuotas {
     final local$setAutobackupQuotas = _instance.setAutobackupQuotas;
     return CopyWith$Fragment$genericBackupConfigReturn(
-        local$setAutobackupQuotas, (e) => call(setAutobackupQuotas: e));
+      local$setAutobackupQuotas,
+      (e) => call(setAutobackupQuotas: e),
+    );
   }
 }
 
@@ -5245,8 +4647,7 @@ class _CopyWithStubImpl$Mutation$setAutobackupQuotas$backup<TRes>
   call({
     Fragment$genericBackupConfigReturn? setAutobackupQuotas,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Fragment$genericBackupConfigReturn<TRes> get setAutobackupQuotas =>
       CopyWith$Fragment$genericBackupConfigReturn.stub(_res);
@@ -5263,7 +4664,8 @@ class Mutation$RemoveRepository {
     final l$$__typename = json['__typename'];
     return Mutation$RemoveRepository(
       backup: Mutation$RemoveRepository$backup.fromJson(
-          (l$backup as Map<String, dynamic>)),
+        (l$backup as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -5285,10 +4687,7 @@ class Mutation$RemoveRepository {
   int get hashCode {
     final l$backup = backup;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$backup,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$backup, l$$__typename]);
   }
 
   @override
@@ -5317,10 +4716,7 @@ class Mutation$RemoveRepository {
 extension UtilityExtension$Mutation$RemoveRepository
     on Mutation$RemoveRepository {
   CopyWith$Mutation$RemoveRepository<Mutation$RemoveRepository> get copyWith =>
-      CopyWith$Mutation$RemoveRepository(
-        this,
-        (i) => i,
-      );
+      CopyWith$Mutation$RemoveRepository(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$RemoveRepository<TRes> {
@@ -5332,19 +4728,13 @@ abstract class CopyWith$Mutation$RemoveRepository<TRes> {
   factory CopyWith$Mutation$RemoveRepository.stub(TRes res) =
       _CopyWithStubImpl$Mutation$RemoveRepository;
 
-  TRes call({
-    Mutation$RemoveRepository$backup? backup,
-    String? $__typename,
-  });
+  TRes call({Mutation$RemoveRepository$backup? backup, String? $__typename});
   CopyWith$Mutation$RemoveRepository$backup<TRes> get backup;
 }
 
 class _CopyWithImpl$Mutation$RemoveRepository<TRes>
     implements CopyWith$Mutation$RemoveRepository<TRes> {
-  _CopyWithImpl$Mutation$RemoveRepository(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$RemoveRepository(this._instance, this._then);
 
   final Mutation$RemoveRepository _instance;
 
@@ -5352,23 +4742,24 @@ class _CopyWithImpl$Mutation$RemoveRepository<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? backup = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$RemoveRepository(
-        backup: backup == _undefined || backup == null
-            ? _instance.backup
-            : (backup as Mutation$RemoveRepository$backup),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? backup = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$RemoveRepository(
+          backup: backup == _undefined || backup == null
+              ? _instance.backup
+              : (backup as Mutation$RemoveRepository$backup),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$RemoveRepository$backup<TRes> get backup {
     final local$backup = _instance.backup;
     return CopyWith$Mutation$RemoveRepository$backup(
-        local$backup, (e) => call(backup: e));
+      local$backup,
+      (e) => call(backup: e),
+    );
   }
 }
 
@@ -5378,47 +4769,58 @@ class _CopyWithStubImpl$Mutation$RemoveRepository<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$RemoveRepository$backup? backup,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Mutation$RemoveRepository$backup? backup, String? $__typename}) => _res;
 
   CopyWith$Mutation$RemoveRepository$backup<TRes> get backup =>
       CopyWith$Mutation$RemoveRepository$backup.stub(_res);
 }
 
-const documentNodeMutationRemoveRepository = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'RemoveRepository'),
-    variableDefinitions: [],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'backup'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+const documentNodeMutationRemoveRepository = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'RemoveRepository'),
+      variableDefinitions: [],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'removeRepository'),
+            name: NameNode(value: 'backup'),
             alias: null,
             arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'genericBackupConfigReturn'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'removeRepository'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'genericBackupConfigReturn'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -5427,26 +4829,19 @@ const documentNodeMutationRemoveRepository = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitiongenericBackupConfigReturn,
-]);
-Mutation$RemoveRepository _parserFn$Mutation$RemoveRepository(
-        Map<String, dynamic> data) =>
-    Mutation$RemoveRepository.fromJson(data);
-typedef OnMutationCompleted$Mutation$RemoveRepository = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Mutation$RemoveRepository?,
+    ),
+    fragmentDefinitiongenericBackupConfigReturn,
+    fragmentDefinitionbasicMutationReturnFields,
+    fragmentDefinitionbackupConfigurationFields,
+  ],
 );
+Mutation$RemoveRepository _parserFn$Mutation$RemoveRepository(
+  Map<String, dynamic> data,
+) => Mutation$RemoveRepository.fromJson(data);
+typedef OnMutationCompleted$Mutation$RemoveRepository =
+    FutureOr<void> Function(Map<String, dynamic>?, Mutation$RemoveRepository?);
 
 class Options$Mutation$RemoveRepository
     extends graphql.MutationOptions<Mutation$RemoveRepository> {
@@ -5461,37 +4856,37 @@ class Options$Mutation$RemoveRepository
     OnMutationCompleted$Mutation$RemoveRepository? onCompleted,
     graphql.OnMutationUpdate<Mutation$RemoveRepository>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null
-                        ? null
-                        : _parserFn$Mutation$RemoveRepository(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationRemoveRepository,
-          parserFn: _parserFn$Mutation$RemoveRepository,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$RemoveRepository(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationRemoveRepository,
+         parserFn: _parserFn$Mutation$RemoveRepository,
+       );
 
   final OnMutationCompleted$Mutation$RemoveRepository? onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$RemoveRepository
@@ -5509,30 +4904,30 @@ class WatchOptions$Mutation$RemoveRepository
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationRemoveRepository,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$RemoveRepository,
-        );
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationRemoveRepository,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$RemoveRepository,
+       );
 }
 
 extension ClientExtension$Mutation$RemoveRepository on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$RemoveRepository>>
-      mutate$RemoveRepository(
-              [Options$Mutation$RemoveRepository? options]) async =>
-          await this.mutate(options ?? Options$Mutation$RemoveRepository());
-  graphql.ObservableQuery<
-      Mutation$RemoveRepository> watchMutation$RemoveRepository(
-          [WatchOptions$Mutation$RemoveRepository? options]) =>
-      this.watchMutation(options ?? WatchOptions$Mutation$RemoveRepository());
+  mutate$RemoveRepository([Options$Mutation$RemoveRepository? options]) async =>
+      await this.mutate(options ?? Options$Mutation$RemoveRepository());
+
+  graphql.ObservableQuery<Mutation$RemoveRepository>
+  watchMutation$RemoveRepository([
+    WatchOptions$Mutation$RemoveRepository? options,
+  ]) => this.watchMutation(options ?? WatchOptions$Mutation$RemoveRepository());
 }
 
 class Mutation$RemoveRepository$backup {
@@ -5546,7 +4941,8 @@ class Mutation$RemoveRepository$backup {
     final l$$__typename = json['__typename'];
     return Mutation$RemoveRepository$backup(
       removeRepository: Fragment$genericBackupConfigReturn.fromJson(
-          (l$removeRepository as Map<String, dynamic>)),
+        (l$removeRepository as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -5568,10 +4964,7 @@ class Mutation$RemoveRepository$backup {
   int get hashCode {
     final l$removeRepository = removeRepository;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$removeRepository,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$removeRepository, l$$__typename]);
   }
 
   @override
@@ -5600,10 +4993,7 @@ class Mutation$RemoveRepository$backup {
 extension UtilityExtension$Mutation$RemoveRepository$backup
     on Mutation$RemoveRepository$backup {
   CopyWith$Mutation$RemoveRepository$backup<Mutation$RemoveRepository$backup>
-      get copyWith => CopyWith$Mutation$RemoveRepository$backup(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Mutation$RemoveRepository$backup(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$RemoveRepository$backup<TRes> {
@@ -5624,10 +5014,7 @@ abstract class CopyWith$Mutation$RemoveRepository$backup<TRes> {
 
 class _CopyWithImpl$Mutation$RemoveRepository$backup<TRes>
     implements CopyWith$Mutation$RemoveRepository$backup<TRes> {
-  _CopyWithImpl$Mutation$RemoveRepository$backup(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$RemoveRepository$backup(this._instance, this._then);
 
   final Mutation$RemoveRepository$backup _instance;
 
@@ -5638,21 +5025,24 @@ class _CopyWithImpl$Mutation$RemoveRepository$backup<TRes>
   TRes call({
     Object? removeRepository = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$RemoveRepository$backup(
-        removeRepository:
-            removeRepository == _undefined || removeRepository == null
-                ? _instance.removeRepository
-                : (removeRepository as Fragment$genericBackupConfigReturn),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$RemoveRepository$backup(
+      removeRepository:
+          removeRepository == _undefined || removeRepository == null
+          ? _instance.removeRepository
+          : (removeRepository as Fragment$genericBackupConfigReturn),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Fragment$genericBackupConfigReturn<TRes> get removeRepository {
     final local$removeRepository = _instance.removeRepository;
     return CopyWith$Fragment$genericBackupConfigReturn(
-        local$removeRepository, (e) => call(removeRepository: e));
+      local$removeRepository,
+      (e) => call(removeRepository: e),
+    );
   }
 }
 
@@ -5665,28 +5055,27 @@ class _CopyWithStubImpl$Mutation$RemoveRepository$backup<TRes>
   call({
     Fragment$genericBackupConfigReturn? removeRepository,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Fragment$genericBackupConfigReturn<TRes> get removeRepository =>
       CopyWith$Fragment$genericBackupConfigReturn.stub(_res);
 }
 
 class Variables$Mutation$InitializeRepository {
-  factory Variables$Mutation$InitializeRepository(
-          {required Input$InitializeRepositoryInput repository}) =>
-      Variables$Mutation$InitializeRepository._({
-        r'repository': repository,
-      });
+  factory Variables$Mutation$InitializeRepository({
+    required Input$InitializeRepositoryInput repository,
+  }) => Variables$Mutation$InitializeRepository._({r'repository': repository});
 
   Variables$Mutation$InitializeRepository._(this._$data);
 
   factory Variables$Mutation$InitializeRepository.fromJson(
-      Map<String, dynamic> data) {
+    Map<String, dynamic> data,
+  ) {
     final result$data = <String, dynamic>{};
     final l$repository = data['repository'];
     result$data['repository'] = Input$InitializeRepositoryInput.fromJson(
-        (l$repository as Map<String, dynamic>));
+      (l$repository as Map<String, dynamic>),
+    );
     return Variables$Mutation$InitializeRepository._(result$data);
   }
 
@@ -5703,11 +5092,10 @@ class Variables$Mutation$InitializeRepository {
   }
 
   CopyWith$Variables$Mutation$InitializeRepository<
-          Variables$Mutation$InitializeRepository>
-      get copyWith => CopyWith$Variables$Mutation$InitializeRepository(
-            this,
-            (i) => i,
-          );
+    Variables$Mutation$InitializeRepository
+  >
+  get copyWith =>
+      CopyWith$Variables$Mutation$InitializeRepository(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -5758,12 +5146,13 @@ class _CopyWithImpl$Variables$Mutation$InitializeRepository<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({Object? repository = _undefined}) =>
-      _then(Variables$Mutation$InitializeRepository._({
-        ..._instance._$data,
-        if (repository != _undefined && repository != null)
-          'repository': (repository as Input$InitializeRepositoryInput),
-      }));
+  TRes call({Object? repository = _undefined}) => _then(
+    Variables$Mutation$InitializeRepository._({
+      ..._instance._$data,
+      if (repository != _undefined && repository != null)
+        'repository': (repository as Input$InitializeRepositoryInput),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Variables$Mutation$InitializeRepository<TRes>
@@ -5786,7 +5175,8 @@ class Mutation$InitializeRepository {
     final l$$__typename = json['__typename'];
     return Mutation$InitializeRepository(
       backup: Mutation$InitializeRepository$backup.fromJson(
-          (l$backup as Map<String, dynamic>)),
+        (l$backup as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -5808,10 +5198,7 @@ class Mutation$InitializeRepository {
   int get hashCode {
     final l$backup = backup;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$backup,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$backup, l$$__typename]);
   }
 
   @override
@@ -5840,10 +5227,7 @@ class Mutation$InitializeRepository {
 extension UtilityExtension$Mutation$InitializeRepository
     on Mutation$InitializeRepository {
   CopyWith$Mutation$InitializeRepository<Mutation$InitializeRepository>
-      get copyWith => CopyWith$Mutation$InitializeRepository(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Mutation$InitializeRepository(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$InitializeRepository<TRes> {
@@ -5864,10 +5248,7 @@ abstract class CopyWith$Mutation$InitializeRepository<TRes> {
 
 class _CopyWithImpl$Mutation$InitializeRepository<TRes>
     implements CopyWith$Mutation$InitializeRepository<TRes> {
-  _CopyWithImpl$Mutation$InitializeRepository(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$InitializeRepository(this._instance, this._then);
 
   final Mutation$InitializeRepository _instance;
 
@@ -5875,23 +5256,24 @@ class _CopyWithImpl$Mutation$InitializeRepository<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? backup = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$InitializeRepository(
-        backup: backup == _undefined || backup == null
-            ? _instance.backup
-            : (backup as Mutation$InitializeRepository$backup),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? backup = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$InitializeRepository(
+          backup: backup == _undefined || backup == null
+              ? _instance.backup
+              : (backup as Mutation$InitializeRepository$backup),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$InitializeRepository$backup<TRes> get backup {
     final local$backup = _instance.backup;
     return CopyWith$Mutation$InitializeRepository$backup(
-        local$backup, (e) => call(backup: e));
+      local$backup,
+      (e) => call(backup: e),
+    );
   }
 }
 
@@ -5901,62 +5283,74 @@ class _CopyWithStubImpl$Mutation$InitializeRepository<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$InitializeRepository$backup? backup,
-    String? $__typename,
-  }) =>
+  call({Mutation$InitializeRepository$backup? backup, String? $__typename}) =>
       _res;
 
   CopyWith$Mutation$InitializeRepository$backup<TRes> get backup =>
       CopyWith$Mutation$InitializeRepository$backup.stub(_res);
 }
 
-const documentNodeMutationInitializeRepository = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'InitializeRepository'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'repository')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'InitializeRepositoryInput'),
-          isNonNull: true,
+const documentNodeMutationInitializeRepository = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'InitializeRepository'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'repository')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'InitializeRepositoryInput'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      )
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'backup'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'initializeRepository'),
+            name: NameNode(value: 'backup'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'repository'),
-                value: VariableNode(name: NameNode(value: 'repository')),
-              )
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'genericBackupConfigReturn'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'initializeRepository'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'repository'),
+                      value: VariableNode(name: NameNode(value: 'repository')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'genericBackupConfigReturn'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -5965,27 +5359,22 @@ const documentNodeMutationInitializeRepository = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitiongenericBackupConfigReturn,
-]);
-Mutation$InitializeRepository _parserFn$Mutation$InitializeRepository(
-        Map<String, dynamic> data) =>
-    Mutation$InitializeRepository.fromJson(data);
-typedef OnMutationCompleted$Mutation$InitializeRepository = FutureOr<void>
-    Function(
-  Map<String, dynamic>?,
-  Mutation$InitializeRepository?,
+    ),
+    fragmentDefinitiongenericBackupConfigReturn,
+    fragmentDefinitionbasicMutationReturnFields,
+    fragmentDefinitionbackupConfigurationFields,
+  ],
 );
+Mutation$InitializeRepository _parserFn$Mutation$InitializeRepository(
+  Map<String, dynamic> data,
+) => Mutation$InitializeRepository.fromJson(data);
+typedef OnMutationCompleted$Mutation$InitializeRepository =
+    FutureOr<void> Function(
+      Map<String, dynamic>?,
+      Mutation$InitializeRepository?,
+    );
 
 class Options$Mutation$InitializeRepository
     extends graphql.MutationOptions<Mutation$InitializeRepository> {
@@ -6001,39 +5390,39 @@ class Options$Mutation$InitializeRepository
     OnMutationCompleted$Mutation$InitializeRepository? onCompleted,
     graphql.OnMutationUpdate<Mutation$InitializeRepository>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null
-                        ? null
-                        : _parserFn$Mutation$InitializeRepository(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationInitializeRepository,
-          parserFn: _parserFn$Mutation$InitializeRepository,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Mutation$InitializeRepository(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationInitializeRepository,
+         parserFn: _parserFn$Mutation$InitializeRepository,
+       );
 
   final OnMutationCompleted$Mutation$InitializeRepository?
-      onCompletedWithParsed;
+  onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$InitializeRepository
@@ -6052,32 +5441,33 @@ class WatchOptions$Mutation$InitializeRepository
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationInitializeRepository,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$InitializeRepository,
-        );
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationInitializeRepository,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$InitializeRepository,
+       );
 }
 
 extension ClientExtension$Mutation$InitializeRepository
     on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$InitializeRepository>>
-      mutate$InitializeRepository(
-              Options$Mutation$InitializeRepository options) async =>
-          await this.mutate(options);
+  mutate$InitializeRepository(
+    Options$Mutation$InitializeRepository options,
+  ) async => await this.mutate(options);
+
   graphql.ObservableQuery<Mutation$InitializeRepository>
-      watchMutation$InitializeRepository(
-              WatchOptions$Mutation$InitializeRepository options) =>
-          this.watchMutation(options);
+  watchMutation$InitializeRepository(
+    WatchOptions$Mutation$InitializeRepository options,
+  ) => this.watchMutation(options);
 }
 
 class Mutation$InitializeRepository$backup {
@@ -6087,12 +5477,14 @@ class Mutation$InitializeRepository$backup {
   });
 
   factory Mutation$InitializeRepository$backup.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$initializeRepository = json['initializeRepository'];
     final l$$__typename = json['__typename'];
     return Mutation$InitializeRepository$backup(
       initializeRepository: Fragment$genericBackupConfigReturn.fromJson(
-          (l$initializeRepository as Map<String, dynamic>)),
+        (l$initializeRepository as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -6114,10 +5506,7 @@ class Mutation$InitializeRepository$backup {
   int get hashCode {
     final l$initializeRepository = initializeRepository;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$initializeRepository,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$initializeRepository, l$$__typename]);
   }
 
   @override
@@ -6146,11 +5535,9 @@ class Mutation$InitializeRepository$backup {
 extension UtilityExtension$Mutation$InitializeRepository$backup
     on Mutation$InitializeRepository$backup {
   CopyWith$Mutation$InitializeRepository$backup<
-          Mutation$InitializeRepository$backup>
-      get copyWith => CopyWith$Mutation$InitializeRepository$backup(
-            this,
-            (i) => i,
-          );
+    Mutation$InitializeRepository$backup
+  >
+  get copyWith => CopyWith$Mutation$InitializeRepository$backup(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$InitializeRepository$backup<TRes> {
@@ -6185,21 +5572,24 @@ class _CopyWithImpl$Mutation$InitializeRepository$backup<TRes>
   TRes call({
     Object? initializeRepository = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$InitializeRepository$backup(
-        initializeRepository:
-            initializeRepository == _undefined || initializeRepository == null
-                ? _instance.initializeRepository
-                : (initializeRepository as Fragment$genericBackupConfigReturn),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$InitializeRepository$backup(
+      initializeRepository:
+          initializeRepository == _undefined || initializeRepository == null
+          ? _instance.initializeRepository
+          : (initializeRepository as Fragment$genericBackupConfigReturn),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Fragment$genericBackupConfigReturn<TRes> get initializeRepository {
     final local$initializeRepository = _instance.initializeRepository;
     return CopyWith$Fragment$genericBackupConfigReturn(
-        local$initializeRepository, (e) => call(initializeRepository: e));
+      local$initializeRepository,
+      (e) => call(initializeRepository: e),
+    );
   }
 }
 
@@ -6212,8 +5602,7 @@ class _CopyWithStubImpl$Mutation$InitializeRepository$backup<TRes>
   call({
     Fragment$genericBackupConfigReturn? initializeRepository,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Fragment$genericBackupConfigReturn<TRes> get initializeRepository =>
       CopyWith$Fragment$genericBackupConfigReturn.stub(_res);
@@ -6223,11 +5612,10 @@ class Variables$Mutation$RestoreBackup {
   factory Variables$Mutation$RestoreBackup({
     required String snapshotId,
     Enum$RestoreStrategy? strategy,
-  }) =>
-      Variables$Mutation$RestoreBackup._({
-        r'snapshotId': snapshotId,
-        if (strategy != null) r'strategy': strategy,
-      });
+  }) => Variables$Mutation$RestoreBackup._({
+    r'snapshotId': snapshotId,
+    if (strategy != null) r'strategy': strategy,
+  });
 
   Variables$Mutation$RestoreBackup._(this._$data);
 
@@ -6237,8 +5625,9 @@ class Variables$Mutation$RestoreBackup {
     result$data['snapshotId'] = (l$snapshotId as String);
     if (data.containsKey('strategy')) {
       final l$strategy = data['strategy'];
-      result$data['strategy'] =
-          fromJson$Enum$RestoreStrategy((l$strategy as String));
+      result$data['strategy'] = fromJson$Enum$RestoreStrategy(
+        (l$strategy as String),
+      );
     }
     return Variables$Mutation$RestoreBackup._(result$data);
   }
@@ -6256,17 +5645,15 @@ class Variables$Mutation$RestoreBackup {
     result$data['snapshotId'] = l$snapshotId;
     if (_$data.containsKey('strategy')) {
       final l$strategy = strategy;
-      result$data['strategy'] =
-          toJson$Enum$RestoreStrategy((l$strategy as Enum$RestoreStrategy));
+      result$data['strategy'] = toJson$Enum$RestoreStrategy(
+        (l$strategy as Enum$RestoreStrategy),
+      );
     }
     return result$data;
   }
 
   CopyWith$Variables$Mutation$RestoreBackup<Variables$Mutation$RestoreBackup>
-      get copyWith => CopyWith$Variables$Mutation$RestoreBackup(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Variables$Mutation$RestoreBackup(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -6314,18 +5701,12 @@ abstract class CopyWith$Variables$Mutation$RestoreBackup<TRes> {
   factory CopyWith$Variables$Mutation$RestoreBackup.stub(TRes res) =
       _CopyWithStubImpl$Variables$Mutation$RestoreBackup;
 
-  TRes call({
-    String? snapshotId,
-    Enum$RestoreStrategy? strategy,
-  });
+  TRes call({String? snapshotId, Enum$RestoreStrategy? strategy});
 }
 
 class _CopyWithImpl$Variables$Mutation$RestoreBackup<TRes>
     implements CopyWith$Variables$Mutation$RestoreBackup<TRes> {
-  _CopyWithImpl$Variables$Mutation$RestoreBackup(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Variables$Mutation$RestoreBackup(this._instance, this._then);
 
   final Variables$Mutation$RestoreBackup _instance;
 
@@ -6333,17 +5714,16 @@ class _CopyWithImpl$Variables$Mutation$RestoreBackup<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? snapshotId = _undefined,
-    Object? strategy = _undefined,
-  }) =>
-      _then(Variables$Mutation$RestoreBackup._({
-        ..._instance._$data,
-        if (snapshotId != _undefined && snapshotId != null)
-          'snapshotId': (snapshotId as String),
-        if (strategy != _undefined && strategy != null)
-          'strategy': (strategy as Enum$RestoreStrategy),
-      }));
+  TRes call({Object? snapshotId = _undefined, Object? strategy = _undefined}) =>
+      _then(
+        Variables$Mutation$RestoreBackup._({
+          ..._instance._$data,
+          if (snapshotId != _undefined && snapshotId != null)
+            'snapshotId': (snapshotId as String),
+          if (strategy != _undefined && strategy != null)
+            'strategy': (strategy as Enum$RestoreStrategy),
+        }),
+      );
 }
 
 class _CopyWithStubImpl$Variables$Mutation$RestoreBackup<TRes>
@@ -6352,25 +5732,19 @@ class _CopyWithStubImpl$Variables$Mutation$RestoreBackup<TRes>
 
   TRes _res;
 
-  call({
-    String? snapshotId,
-    Enum$RestoreStrategy? strategy,
-  }) =>
-      _res;
+  call({String? snapshotId, Enum$RestoreStrategy? strategy}) => _res;
 }
 
 class Mutation$RestoreBackup {
-  Mutation$RestoreBackup({
-    required this.backup,
-    this.$__typename = 'Mutation',
-  });
+  Mutation$RestoreBackup({required this.backup, this.$__typename = 'Mutation'});
 
   factory Mutation$RestoreBackup.fromJson(Map<String, dynamic> json) {
     final l$backup = json['backup'];
     final l$$__typename = json['__typename'];
     return Mutation$RestoreBackup(
       backup: Mutation$RestoreBackup$backup.fromJson(
-          (l$backup as Map<String, dynamic>)),
+        (l$backup as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -6392,10 +5766,7 @@ class Mutation$RestoreBackup {
   int get hashCode {
     final l$backup = backup;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$backup,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$backup, l$$__typename]);
   }
 
   @override
@@ -6422,10 +5793,7 @@ class Mutation$RestoreBackup {
 
 extension UtilityExtension$Mutation$RestoreBackup on Mutation$RestoreBackup {
   CopyWith$Mutation$RestoreBackup<Mutation$RestoreBackup> get copyWith =>
-      CopyWith$Mutation$RestoreBackup(
-        this,
-        (i) => i,
-      );
+      CopyWith$Mutation$RestoreBackup(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$RestoreBackup<TRes> {
@@ -6437,19 +5805,13 @@ abstract class CopyWith$Mutation$RestoreBackup<TRes> {
   factory CopyWith$Mutation$RestoreBackup.stub(TRes res) =
       _CopyWithStubImpl$Mutation$RestoreBackup;
 
-  TRes call({
-    Mutation$RestoreBackup$backup? backup,
-    String? $__typename,
-  });
+  TRes call({Mutation$RestoreBackup$backup? backup, String? $__typename});
   CopyWith$Mutation$RestoreBackup$backup<TRes> get backup;
 }
 
 class _CopyWithImpl$Mutation$RestoreBackup<TRes>
     implements CopyWith$Mutation$RestoreBackup<TRes> {
-  _CopyWithImpl$Mutation$RestoreBackup(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$RestoreBackup(this._instance, this._then);
 
   final Mutation$RestoreBackup _instance;
 
@@ -6457,23 +5819,24 @@ class _CopyWithImpl$Mutation$RestoreBackup<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? backup = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$RestoreBackup(
-        backup: backup == _undefined || backup == null
-            ? _instance.backup
-            : (backup as Mutation$RestoreBackup$backup),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? backup = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$RestoreBackup(
+          backup: backup == _undefined || backup == null
+              ? _instance.backup
+              : (backup as Mutation$RestoreBackup$backup),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$RestoreBackup$backup<TRes> get backup {
     final local$backup = _instance.backup;
     return CopyWith$Mutation$RestoreBackup$backup(
-        local$backup, (e) => call(backup: e));
+      local$backup,
+      (e) => call(backup: e),
+    );
   }
 }
 
@@ -6483,96 +5846,108 @@ class _CopyWithStubImpl$Mutation$RestoreBackup<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$RestoreBackup$backup? backup,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Mutation$RestoreBackup$backup? backup, String? $__typename}) => _res;
 
   CopyWith$Mutation$RestoreBackup$backup<TRes> get backup =>
       CopyWith$Mutation$RestoreBackup$backup.stub(_res);
 }
 
-const documentNodeMutationRestoreBackup = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'RestoreBackup'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'snapshotId')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'String'),
-          isNonNull: true,
+const documentNodeMutationRestoreBackup = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'RestoreBackup'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'snapshotId')),
+          type: NamedTypeNode(name: NameNode(value: 'String'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      ),
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'strategy')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'RestoreStrategy'),
-          isNonNull: true,
-        ),
-        defaultValue: DefaultValueNode(
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'strategy')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'RestoreStrategy'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(
             value: EnumValueNode(
-                name: NameNode(value: 'DOWNLOAD_VERIFY_OVERWRITE'))),
-        directives: [],
-      ),
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'backup'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+              name: NameNode(value: 'DOWNLOAD_VERIFY_OVERWRITE'),
+            ),
+          ),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'restoreBackup'),
+            name: NameNode(value: 'backup'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'snapshotId'),
-                value: VariableNode(name: NameNode(value: 'snapshotId')),
-              ),
-              ArgumentNode(
-                name: NameNode(value: 'strategy'),
-                value: VariableNode(name: NameNode(value: 'strategy')),
-              ),
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'basicMutationReturnFields'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: 'job'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: SelectionSetNode(selections: [
-                  FragmentSpreadNode(
-                    name: NameNode(value: 'basicApiJobsFields'),
-                    directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'restoreBackup'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'snapshotId'),
+                      value: VariableNode(name: NameNode(value: 'snapshotId')),
+                    ),
+                    ArgumentNode(
+                      name: NameNode(value: 'strategy'),
+                      value: VariableNode(name: NameNode(value: 'strategy')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'basicMutationReturnFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: 'job'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: SelectionSetNode(
+                          selections: [
+                            FragmentSpreadNode(
+                              name: NameNode(value: 'basicApiJobsFields'),
+                              directives: [],
+                            ),
+                            FieldNode(
+                              name: NameNode(value: '__typename'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                          ],
+                        ),
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
                   ),
-                  FieldNode(
-                    name: NameNode(value: '__typename'),
-                    alias: null,
-                    arguments: [],
-                    directives: [],
-                    selectionSet: null,
-                  ),
-                ]),
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -6581,27 +5956,18 @@ const documentNodeMutationRestoreBackup = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitionbasicMutationReturnFields,
-  fragmentDefinitionbasicApiJobsFields,
-]);
-Mutation$RestoreBackup _parserFn$Mutation$RestoreBackup(
-        Map<String, dynamic> data) =>
-    Mutation$RestoreBackup.fromJson(data);
-typedef OnMutationCompleted$Mutation$RestoreBackup = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Mutation$RestoreBackup?,
+    ),
+    fragmentDefinitionbasicMutationReturnFields,
+    fragmentDefinitionbasicApiJobsFields,
+  ],
 );
+Mutation$RestoreBackup _parserFn$Mutation$RestoreBackup(
+  Map<String, dynamic> data,
+) => Mutation$RestoreBackup.fromJson(data);
+typedef OnMutationCompleted$Mutation$RestoreBackup =
+    FutureOr<void> Function(Map<String, dynamic>?, Mutation$RestoreBackup?);
 
 class Options$Mutation$RestoreBackup
     extends graphql.MutationOptions<Mutation$RestoreBackup> {
@@ -6617,38 +5983,36 @@ class Options$Mutation$RestoreBackup
     OnMutationCompleted$Mutation$RestoreBackup? onCompleted,
     graphql.OnMutationUpdate<Mutation$RestoreBackup>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null
-                        ? null
-                        : _parserFn$Mutation$RestoreBackup(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationRestoreBackup,
-          parserFn: _parserFn$Mutation$RestoreBackup,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$RestoreBackup(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationRestoreBackup,
+         parserFn: _parserFn$Mutation$RestoreBackup,
+       );
 
   final OnMutationCompleted$Mutation$RestoreBackup? onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$RestoreBackup
@@ -6667,29 +6031,30 @@ class WatchOptions$Mutation$RestoreBackup
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationRestoreBackup,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$RestoreBackup,
-        );
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationRestoreBackup,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$RestoreBackup,
+       );
 }
 
 extension ClientExtension$Mutation$RestoreBackup on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$RestoreBackup>> mutate$RestoreBackup(
-          Options$Mutation$RestoreBackup options) async =>
-      await this.mutate(options);
+    Options$Mutation$RestoreBackup options,
+  ) async => await this.mutate(options);
+
   graphql.ObservableQuery<Mutation$RestoreBackup> watchMutation$RestoreBackup(
-          WatchOptions$Mutation$RestoreBackup options) =>
-      this.watchMutation(options);
+    WatchOptions$Mutation$RestoreBackup options,
+  ) => this.watchMutation(options);
 }
 
 class Mutation$RestoreBackup$backup {
@@ -6703,7 +6068,8 @@ class Mutation$RestoreBackup$backup {
     final l$$__typename = json['__typename'];
     return Mutation$RestoreBackup$backup(
       restoreBackup: Mutation$RestoreBackup$backup$restoreBackup.fromJson(
-          (l$restoreBackup as Map<String, dynamic>)),
+        (l$restoreBackup as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -6725,10 +6091,7 @@ class Mutation$RestoreBackup$backup {
   int get hashCode {
     final l$restoreBackup = restoreBackup;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$restoreBackup,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$restoreBackup, l$$__typename]);
   }
 
   @override
@@ -6757,10 +6120,7 @@ class Mutation$RestoreBackup$backup {
 extension UtilityExtension$Mutation$RestoreBackup$backup
     on Mutation$RestoreBackup$backup {
   CopyWith$Mutation$RestoreBackup$backup<Mutation$RestoreBackup$backup>
-      get copyWith => CopyWith$Mutation$RestoreBackup$backup(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Mutation$RestoreBackup$backup(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$RestoreBackup$backup<TRes> {
@@ -6781,10 +6141,7 @@ abstract class CopyWith$Mutation$RestoreBackup$backup<TRes> {
 
 class _CopyWithImpl$Mutation$RestoreBackup$backup<TRes>
     implements CopyWith$Mutation$RestoreBackup$backup<TRes> {
-  _CopyWithImpl$Mutation$RestoreBackup$backup(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$RestoreBackup$backup(this._instance, this._then);
 
   final Mutation$RestoreBackup$backup _instance;
 
@@ -6795,20 +6152,23 @@ class _CopyWithImpl$Mutation$RestoreBackup$backup<TRes>
   TRes call({
     Object? restoreBackup = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$RestoreBackup$backup(
-        restoreBackup: restoreBackup == _undefined || restoreBackup == null
-            ? _instance.restoreBackup
-            : (restoreBackup as Mutation$RestoreBackup$backup$restoreBackup),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$RestoreBackup$backup(
+      restoreBackup: restoreBackup == _undefined || restoreBackup == null
+          ? _instance.restoreBackup
+          : (restoreBackup as Mutation$RestoreBackup$backup$restoreBackup),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Mutation$RestoreBackup$backup$restoreBackup<TRes> get restoreBackup {
     final local$restoreBackup = _instance.restoreBackup;
     return CopyWith$Mutation$RestoreBackup$backup$restoreBackup(
-        local$restoreBackup, (e) => call(restoreBackup: e));
+      local$restoreBackup,
+      (e) => call(restoreBackup: e),
+    );
   }
 }
 
@@ -6821,12 +6181,11 @@ class _CopyWithStubImpl$Mutation$RestoreBackup$backup<TRes>
   call({
     Mutation$RestoreBackup$backup$restoreBackup? restoreBackup,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Mutation$RestoreBackup$backup$restoreBackup<TRes>
-      get restoreBackup =>
-          CopyWith$Mutation$RestoreBackup$backup$restoreBackup.stub(_res);
+  get restoreBackup =>
+      CopyWith$Mutation$RestoreBackup$backup$restoreBackup.stub(_res);
 }
 
 class Mutation$RestoreBackup$backup$restoreBackup
@@ -6840,7 +6199,8 @@ class Mutation$RestoreBackup$backup$restoreBackup
   });
 
   factory Mutation$RestoreBackup$backup$restoreBackup.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$code = json['code'];
     final l$message = json['message'];
     final l$success = json['success'];
@@ -6854,7 +6214,8 @@ class Mutation$RestoreBackup$backup$restoreBackup
       job: l$job == null
           ? null
           : Fragment$basicApiJobsFields.fromJson(
-              (l$job as Map<String, dynamic>)),
+              (l$job as Map<String, dynamic>),
+            ),
     );
   }
 
@@ -6890,13 +6251,7 @@ class Mutation$RestoreBackup$backup$restoreBackup
     final l$success = success;
     final l$$__typename = $__typename;
     final l$job = job;
-    return Object.hashAll([
-      l$code,
-      l$message,
-      l$success,
-      l$$__typename,
-      l$job,
-    ]);
+    return Object.hashAll([l$code, l$message, l$success, l$$__typename, l$job]);
   }
 
   @override
@@ -6940,11 +6295,10 @@ class Mutation$RestoreBackup$backup$restoreBackup
 extension UtilityExtension$Mutation$RestoreBackup$backup$restoreBackup
     on Mutation$RestoreBackup$backup$restoreBackup {
   CopyWith$Mutation$RestoreBackup$backup$restoreBackup<
-          Mutation$RestoreBackup$backup$restoreBackup>
-      get copyWith => CopyWith$Mutation$RestoreBackup$backup$restoreBackup(
-            this,
-            (i) => i,
-          );
+    Mutation$RestoreBackup$backup$restoreBackup
+  >
+  get copyWith =>
+      CopyWith$Mutation$RestoreBackup$backup$restoreBackup(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$RestoreBackup$backup$restoreBackup<TRes> {
@@ -6985,23 +6339,23 @@ class _CopyWithImpl$Mutation$RestoreBackup$backup$restoreBackup<TRes>
     Object? success = _undefined,
     Object? $__typename = _undefined,
     Object? job = _undefined,
-  }) =>
-      _then(Mutation$RestoreBackup$backup$restoreBackup(
-        code:
-            code == _undefined || code == null ? _instance.code : (code as int),
-        message: message == _undefined || message == null
-            ? _instance.message
-            : (message as String),
-        success: success == _undefined || success == null
-            ? _instance.success
-            : (success as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-        job: job == _undefined
-            ? _instance.job
-            : (job as Fragment$basicApiJobsFields?),
-      ));
+  }) => _then(
+    Mutation$RestoreBackup$backup$restoreBackup(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+      job: job == _undefined
+          ? _instance.job
+          : (job as Fragment$basicApiJobsFields?),
+    ),
+  );
 
   CopyWith$Fragment$basicApiJobsFields<TRes> get job {
     final local$job = _instance.job;
@@ -7023,8 +6377,7 @@ class _CopyWithStubImpl$Mutation$RestoreBackup$backup$restoreBackup<TRes>
     bool? success,
     String? $__typename,
     Fragment$basicApiJobsFields? job,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Fragment$basicApiJobsFields<TRes> get job =>
       CopyWith$Fragment$basicApiJobsFields.stub(_res);
@@ -7032,14 +6385,13 @@ class _CopyWithStubImpl$Mutation$RestoreBackup$backup$restoreBackup<TRes>
 
 class Variables$Mutation$ForgetSnapshot {
   factory Variables$Mutation$ForgetSnapshot({required String snapshotId}) =>
-      Variables$Mutation$ForgetSnapshot._({
-        r'snapshotId': snapshotId,
-      });
+      Variables$Mutation$ForgetSnapshot._({r'snapshotId': snapshotId});
 
   Variables$Mutation$ForgetSnapshot._(this._$data);
 
   factory Variables$Mutation$ForgetSnapshot.fromJson(
-      Map<String, dynamic> data) {
+    Map<String, dynamic> data,
+  ) {
     final result$data = <String, dynamic>{};
     final l$snapshotId = data['snapshotId'];
     result$data['snapshotId'] = (l$snapshotId as String);
@@ -7058,10 +6410,7 @@ class Variables$Mutation$ForgetSnapshot {
   }
 
   CopyWith$Variables$Mutation$ForgetSnapshot<Variables$Mutation$ForgetSnapshot>
-      get copyWith => CopyWith$Variables$Mutation$ForgetSnapshot(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Variables$Mutation$ForgetSnapshot(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -7101,10 +6450,7 @@ abstract class CopyWith$Variables$Mutation$ForgetSnapshot<TRes> {
 
 class _CopyWithImpl$Variables$Mutation$ForgetSnapshot<TRes>
     implements CopyWith$Variables$Mutation$ForgetSnapshot<TRes> {
-  _CopyWithImpl$Variables$Mutation$ForgetSnapshot(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Variables$Mutation$ForgetSnapshot(this._instance, this._then);
 
   final Variables$Mutation$ForgetSnapshot _instance;
 
@@ -7112,12 +6458,13 @@ class _CopyWithImpl$Variables$Mutation$ForgetSnapshot<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({Object? snapshotId = _undefined}) =>
-      _then(Variables$Mutation$ForgetSnapshot._({
-        ..._instance._$data,
-        if (snapshotId != _undefined && snapshotId != null)
-          'snapshotId': (snapshotId as String),
-      }));
+  TRes call({Object? snapshotId = _undefined}) => _then(
+    Variables$Mutation$ForgetSnapshot._({
+      ..._instance._$data,
+      if (snapshotId != _undefined && snapshotId != null)
+        'snapshotId': (snapshotId as String),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Variables$Mutation$ForgetSnapshot<TRes>
@@ -7140,7 +6487,8 @@ class Mutation$ForgetSnapshot {
     final l$$__typename = json['__typename'];
     return Mutation$ForgetSnapshot(
       backup: Mutation$ForgetSnapshot$backup.fromJson(
-          (l$backup as Map<String, dynamic>)),
+        (l$backup as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -7162,10 +6510,7 @@ class Mutation$ForgetSnapshot {
   int get hashCode {
     final l$backup = backup;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$backup,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$backup, l$$__typename]);
   }
 
   @override
@@ -7192,10 +6537,7 @@ class Mutation$ForgetSnapshot {
 
 extension UtilityExtension$Mutation$ForgetSnapshot on Mutation$ForgetSnapshot {
   CopyWith$Mutation$ForgetSnapshot<Mutation$ForgetSnapshot> get copyWith =>
-      CopyWith$Mutation$ForgetSnapshot(
-        this,
-        (i) => i,
-      );
+      CopyWith$Mutation$ForgetSnapshot(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$ForgetSnapshot<TRes> {
@@ -7207,19 +6549,13 @@ abstract class CopyWith$Mutation$ForgetSnapshot<TRes> {
   factory CopyWith$Mutation$ForgetSnapshot.stub(TRes res) =
       _CopyWithStubImpl$Mutation$ForgetSnapshot;
 
-  TRes call({
-    Mutation$ForgetSnapshot$backup? backup,
-    String? $__typename,
-  });
+  TRes call({Mutation$ForgetSnapshot$backup? backup, String? $__typename});
   CopyWith$Mutation$ForgetSnapshot$backup<TRes> get backup;
 }
 
 class _CopyWithImpl$Mutation$ForgetSnapshot<TRes>
     implements CopyWith$Mutation$ForgetSnapshot<TRes> {
-  _CopyWithImpl$Mutation$ForgetSnapshot(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$ForgetSnapshot(this._instance, this._then);
 
   final Mutation$ForgetSnapshot _instance;
 
@@ -7227,23 +6563,24 @@ class _CopyWithImpl$Mutation$ForgetSnapshot<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? backup = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$ForgetSnapshot(
-        backup: backup == _undefined || backup == null
-            ? _instance.backup
-            : (backup as Mutation$ForgetSnapshot$backup),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  TRes call({Object? backup = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$ForgetSnapshot(
+          backup: backup == _undefined || backup == null
+              ? _instance.backup
+              : (backup as Mutation$ForgetSnapshot$backup),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
 
   CopyWith$Mutation$ForgetSnapshot$backup<TRes> get backup {
     final local$backup = _instance.backup;
     return CopyWith$Mutation$ForgetSnapshot$backup(
-        local$backup, (e) => call(backup: e));
+      local$backup,
+      (e) => call(backup: e),
+    );
   }
 }
 
@@ -7253,62 +6590,70 @@ class _CopyWithStubImpl$Mutation$ForgetSnapshot<TRes>
 
   TRes _res;
 
-  call({
-    Mutation$ForgetSnapshot$backup? backup,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Mutation$ForgetSnapshot$backup? backup, String? $__typename}) => _res;
 
   CopyWith$Mutation$ForgetSnapshot$backup<TRes> get backup =>
       CopyWith$Mutation$ForgetSnapshot$backup.stub(_res);
 }
 
-const documentNodeMutationForgetSnapshot = DocumentNode(definitions: [
-  OperationDefinitionNode(
-    type: OperationType.mutation,
-    name: NameNode(value: 'ForgetSnapshot'),
-    variableDefinitions: [
-      VariableDefinitionNode(
-        variable: VariableNode(name: NameNode(value: 'snapshotId')),
-        type: NamedTypeNode(
-          name: NameNode(value: 'String'),
-          isNonNull: true,
+const documentNodeMutationForgetSnapshot = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'ForgetSnapshot'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'snapshotId')),
+          type: NamedTypeNode(name: NameNode(value: 'String'), isNonNull: true),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
-        defaultValue: DefaultValueNode(value: null),
-        directives: [],
-      )
-    ],
-    directives: [],
-    selectionSet: SelectionSetNode(selections: [
-      FieldNode(
-        name: NameNode(value: 'backup'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: SelectionSetNode(selections: [
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
           FieldNode(
-            name: NameNode(value: 'forgetSnapshot'),
+            name: NameNode(value: 'backup'),
             alias: null,
-            arguments: [
-              ArgumentNode(
-                name: NameNode(value: 'snapshotId'),
-                value: VariableNode(name: NameNode(value: 'snapshotId')),
-              )
-            ],
+            arguments: [],
             directives: [],
-            selectionSet: SelectionSetNode(selections: [
-              FragmentSpreadNode(
-                name: NameNode(value: 'basicMutationReturnFields'),
-                directives: [],
-              ),
-              FieldNode(
-                name: NameNode(value: '__typename'),
-                alias: null,
-                arguments: [],
-                directives: [],
-                selectionSet: null,
-              ),
-            ]),
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'forgetSnapshot'),
+                  alias: null,
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'snapshotId'),
+                      value: VariableNode(name: NameNode(value: 'snapshotId')),
+                    ),
+                  ],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FragmentSpreadNode(
+                        name: NameNode(value: 'basicMutationReturnFields'),
+                        directives: [],
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
@@ -7317,26 +6662,17 @@ const documentNodeMutationForgetSnapshot = DocumentNode(definitions: [
             directives: [],
             selectionSet: null,
           ),
-        ]),
+        ],
       ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
-    ]),
-  ),
-  fragmentDefinitionbasicMutationReturnFields,
-]);
-Mutation$ForgetSnapshot _parserFn$Mutation$ForgetSnapshot(
-        Map<String, dynamic> data) =>
-    Mutation$ForgetSnapshot.fromJson(data);
-typedef OnMutationCompleted$Mutation$ForgetSnapshot = FutureOr<void> Function(
-  Map<String, dynamic>?,
-  Mutation$ForgetSnapshot?,
+    ),
+    fragmentDefinitionbasicMutationReturnFields,
+  ],
 );
+Mutation$ForgetSnapshot _parserFn$Mutation$ForgetSnapshot(
+  Map<String, dynamic> data,
+) => Mutation$ForgetSnapshot.fromJson(data);
+typedef OnMutationCompleted$Mutation$ForgetSnapshot =
+    FutureOr<void> Function(Map<String, dynamic>?, Mutation$ForgetSnapshot?);
 
 class Options$Mutation$ForgetSnapshot
     extends graphql.MutationOptions<Mutation$ForgetSnapshot> {
@@ -7352,38 +6688,36 @@ class Options$Mutation$ForgetSnapshot
     OnMutationCompleted$Mutation$ForgetSnapshot? onCompleted,
     graphql.OnMutationUpdate<Mutation$ForgetSnapshot>? update,
     graphql.OnError? onError,
-  })  : onCompletedWithParsed = onCompleted,
-        super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          onCompleted: onCompleted == null
-              ? null
-              : (data) => onCompleted(
-                    data,
-                    data == null
-                        ? null
-                        : _parserFn$Mutation$ForgetSnapshot(data),
-                  ),
-          update: update,
-          onError: onError,
-          document: documentNodeMutationForgetSnapshot,
-          parserFn: _parserFn$Mutation$ForgetSnapshot,
-        );
+  }) : onCompletedWithParsed = onCompleted,
+       super(
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         onCompleted: onCompleted == null
+             ? null
+             : (data) => onCompleted(
+                 data,
+                 data == null ? null : _parserFn$Mutation$ForgetSnapshot(data),
+               ),
+         update: update,
+         onError: onError,
+         document: documentNodeMutationForgetSnapshot,
+         parserFn: _parserFn$Mutation$ForgetSnapshot,
+       );
 
   final OnMutationCompleted$Mutation$ForgetSnapshot? onCompletedWithParsed;
 
   @override
   List<Object?> get properties => [
-        ...super.onCompleted == null
-            ? super.properties
-            : super.properties.where((property) => property != onCompleted),
-        onCompletedWithParsed,
-      ];
+    ...super.onCompleted == null
+        ? super.properties
+        : super.properties.where((property) => property != onCompleted),
+    onCompletedWithParsed,
+  ];
 }
 
 class WatchOptions$Mutation$ForgetSnapshot
@@ -7402,29 +6736,30 @@ class WatchOptions$Mutation$ForgetSnapshot
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
-          variables: variables.toJson(),
-          operationName: operationName,
-          fetchPolicy: fetchPolicy,
-          errorPolicy: errorPolicy,
-          cacheRereadPolicy: cacheRereadPolicy,
-          optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
-          context: context,
-          document: documentNodeMutationForgetSnapshot,
-          pollInterval: pollInterval,
-          eagerlyFetchResults: eagerlyFetchResults,
-          carryForwardDataOnException: carryForwardDataOnException,
-          fetchResults: fetchResults,
-          parserFn: _parserFn$Mutation$ForgetSnapshot,
-        );
+         variables: variables.toJson(),
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeMutationForgetSnapshot,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Mutation$ForgetSnapshot,
+       );
 }
 
 extension ClientExtension$Mutation$ForgetSnapshot on graphql.GraphQLClient {
   Future<graphql.QueryResult<Mutation$ForgetSnapshot>> mutate$ForgetSnapshot(
-          Options$Mutation$ForgetSnapshot options) async =>
-      await this.mutate(options);
+    Options$Mutation$ForgetSnapshot options,
+  ) async => await this.mutate(options);
+
   graphql.ObservableQuery<Mutation$ForgetSnapshot> watchMutation$ForgetSnapshot(
-          WatchOptions$Mutation$ForgetSnapshot options) =>
-      this.watchMutation(options);
+    WatchOptions$Mutation$ForgetSnapshot options,
+  ) => this.watchMutation(options);
 }
 
 class Mutation$ForgetSnapshot$backup {
@@ -7438,7 +6773,8 @@ class Mutation$ForgetSnapshot$backup {
     final l$$__typename = json['__typename'];
     return Mutation$ForgetSnapshot$backup(
       forgetSnapshot: Mutation$ForgetSnapshot$backup$forgetSnapshot.fromJson(
-          (l$forgetSnapshot as Map<String, dynamic>)),
+        (l$forgetSnapshot as Map<String, dynamic>),
+      ),
       $__typename: (l$$__typename as String),
     );
   }
@@ -7460,10 +6796,7 @@ class Mutation$ForgetSnapshot$backup {
   int get hashCode {
     final l$forgetSnapshot = forgetSnapshot;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$forgetSnapshot,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$forgetSnapshot, l$$__typename]);
   }
 
   @override
@@ -7492,10 +6825,7 @@ class Mutation$ForgetSnapshot$backup {
 extension UtilityExtension$Mutation$ForgetSnapshot$backup
     on Mutation$ForgetSnapshot$backup {
   CopyWith$Mutation$ForgetSnapshot$backup<Mutation$ForgetSnapshot$backup>
-      get copyWith => CopyWith$Mutation$ForgetSnapshot$backup(
-            this,
-            (i) => i,
-          );
+  get copyWith => CopyWith$Mutation$ForgetSnapshot$backup(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$ForgetSnapshot$backup<TRes> {
@@ -7512,15 +6842,12 @@ abstract class CopyWith$Mutation$ForgetSnapshot$backup<TRes> {
     String? $__typename,
   });
   CopyWith$Mutation$ForgetSnapshot$backup$forgetSnapshot<TRes>
-      get forgetSnapshot;
+  get forgetSnapshot;
 }
 
 class _CopyWithImpl$Mutation$ForgetSnapshot$backup<TRes>
     implements CopyWith$Mutation$ForgetSnapshot$backup<TRes> {
-  _CopyWithImpl$Mutation$ForgetSnapshot$backup(
-    this._instance,
-    this._then,
-  );
+  _CopyWithImpl$Mutation$ForgetSnapshot$backup(this._instance, this._then);
 
   final Mutation$ForgetSnapshot$backup _instance;
 
@@ -7531,21 +6858,24 @@ class _CopyWithImpl$Mutation$ForgetSnapshot$backup<TRes>
   TRes call({
     Object? forgetSnapshot = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$ForgetSnapshot$backup(
-        forgetSnapshot: forgetSnapshot == _undefined || forgetSnapshot == null
-            ? _instance.forgetSnapshot
-            : (forgetSnapshot as Mutation$ForgetSnapshot$backup$forgetSnapshot),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$ForgetSnapshot$backup(
+      forgetSnapshot: forgetSnapshot == _undefined || forgetSnapshot == null
+          ? _instance.forgetSnapshot
+          : (forgetSnapshot as Mutation$ForgetSnapshot$backup$forgetSnapshot),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Mutation$ForgetSnapshot$backup$forgetSnapshot<TRes>
-      get forgetSnapshot {
+  get forgetSnapshot {
     final local$forgetSnapshot = _instance.forgetSnapshot;
     return CopyWith$Mutation$ForgetSnapshot$backup$forgetSnapshot(
-        local$forgetSnapshot, (e) => call(forgetSnapshot: e));
+      local$forgetSnapshot,
+      (e) => call(forgetSnapshot: e),
+    );
   }
 }
 
@@ -7558,12 +6888,11 @@ class _CopyWithStubImpl$Mutation$ForgetSnapshot$backup<TRes>
   call({
     Mutation$ForgetSnapshot$backup$forgetSnapshot? forgetSnapshot,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Mutation$ForgetSnapshot$backup$forgetSnapshot<TRes>
-      get forgetSnapshot =>
-          CopyWith$Mutation$ForgetSnapshot$backup$forgetSnapshot.stub(_res);
+  get forgetSnapshot =>
+      CopyWith$Mutation$ForgetSnapshot$backup$forgetSnapshot.stub(_res);
 }
 
 class Mutation$ForgetSnapshot$backup$forgetSnapshot
@@ -7576,7 +6905,8 @@ class Mutation$ForgetSnapshot$backup$forgetSnapshot
   });
 
   factory Mutation$ForgetSnapshot$backup$forgetSnapshot.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     final l$code = json['code'];
     final l$message = json['message'];
     final l$success = json['success'];
@@ -7616,12 +6946,7 @@ class Mutation$ForgetSnapshot$backup$forgetSnapshot
     final l$message = message;
     final l$success = success;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$code,
-      l$message,
-      l$success,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$code, l$message, l$success, l$$__typename]);
   }
 
   @override
@@ -7660,11 +6985,10 @@ class Mutation$ForgetSnapshot$backup$forgetSnapshot
 extension UtilityExtension$Mutation$ForgetSnapshot$backup$forgetSnapshot
     on Mutation$ForgetSnapshot$backup$forgetSnapshot {
   CopyWith$Mutation$ForgetSnapshot$backup$forgetSnapshot<
-          Mutation$ForgetSnapshot$backup$forgetSnapshot>
-      get copyWith => CopyWith$Mutation$ForgetSnapshot$backup$forgetSnapshot(
-            this,
-            (i) => i,
-          );
+    Mutation$ForgetSnapshot$backup$forgetSnapshot
+  >
+  get copyWith =>
+      CopyWith$Mutation$ForgetSnapshot$backup$forgetSnapshot(this, (i) => i);
 }
 
 abstract class CopyWith$Mutation$ForgetSnapshot$backup$forgetSnapshot<TRes> {
@@ -7674,15 +6998,10 @@ abstract class CopyWith$Mutation$ForgetSnapshot$backup$forgetSnapshot<TRes> {
   ) = _CopyWithImpl$Mutation$ForgetSnapshot$backup$forgetSnapshot;
 
   factory CopyWith$Mutation$ForgetSnapshot$backup$forgetSnapshot.stub(
-          TRes res) =
-      _CopyWithStubImpl$Mutation$ForgetSnapshot$backup$forgetSnapshot;
+    TRes res,
+  ) = _CopyWithStubImpl$Mutation$ForgetSnapshot$backup$forgetSnapshot;
 
-  TRes call({
-    int? code,
-    String? message,
-    bool? success,
-    String? $__typename,
-  });
+  TRes call({int? code, String? message, bool? success, String? $__typename});
 }
 
 class _CopyWithImpl$Mutation$ForgetSnapshot$backup$forgetSnapshot<TRes>
@@ -7703,20 +7022,20 @@ class _CopyWithImpl$Mutation$ForgetSnapshot$backup$forgetSnapshot<TRes>
     Object? message = _undefined,
     Object? success = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(Mutation$ForgetSnapshot$backup$forgetSnapshot(
-        code:
-            code == _undefined || code == null ? _instance.code : (code as int),
-        message: message == _undefined || message == null
-            ? _instance.message
-            : (message as String),
-        success: success == _undefined || success == null
-            ? _instance.success
-            : (success as bool),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+  }) => _then(
+    Mutation$ForgetSnapshot$backup$forgetSnapshot(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 }
 
 class _CopyWithStubImpl$Mutation$ForgetSnapshot$backup$forgetSnapshot<TRes>
@@ -7725,11 +7044,6 @@ class _CopyWithStubImpl$Mutation$ForgetSnapshot$backup$forgetSnapshot<TRes>
 
   TRes _res;
 
-  call({
-    int? code,
-    String? message,
-    bool? success,
-    String? $__typename,
-  }) =>
+  call({int? code, String? message, bool? success, String? $__typename}) =>
       _res;
 }

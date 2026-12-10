@@ -49,33 +49,33 @@ class _ServerLogsPageState extends State<ServerLogsPage> {
     }
   }
 
-  Widget _buildDrawer(final List<String> systemdUnits) => Drawer(
+  Widget _buildDrawer(
+    final BuildContext context,
+    final List<String> systemdUnits,
+  ) => Drawer(
     child: ListView(
       padding: EdgeInsets.zero,
       children: [
-        DrawerHeader(child: Text('server.filter_by_systemd_unit'.tr())),
-        // a tile to reset filter
-        RadioListTile(
-          title: Text('server.all_units'.tr()),
-          value: null,
+        DrawerHeader(child: Text(context.tr('server.filter_by_systemd_unit'))),
+        RadioGroup<String?>(
           groupValue: _selectedSystemdUnit,
           onChanged: (final value) {
             setState(() {
               _selectedSystemdUnit = value;
             });
           },
-        ),
-        for (final unit in systemdUnits.sorted())
-          RadioListTile(
-            title: Text(unit),
-            value: unit,
-            groupValue: _selectedSystemdUnit,
-            onChanged: (final value) {
-              setState(() {
-                _selectedSystemdUnit = value;
-              });
-            },
+          child: Column(
+            children: [
+              // a tile to reset filter
+              RadioListTile<String?>(
+                title: Text(context.tr('server.all_units')),
+                value: null,
+              ),
+              for (final unit in systemdUnits.sorted())
+                RadioListTile<String?>(title: Text(unit), value: unit),
+            ],
           ),
+        ),
       ],
     ),
   );
@@ -87,14 +87,14 @@ class _ServerLogsPageState extends State<ServerLogsPage> {
       appBar: AppBar(
         title: Text(
           widget.serviceId == null
-              ? 'server.logs'.tr()
-              : 'service_page.logs'.tr(),
+              ? context.tr('server.logs')
+              : context.tr('service_page.logs'),
         ),
       ),
       endDrawer: BlocBuilder<ServerLogsBloc, ServerLogsState>(
         builder: (final context, final state) {
           if (state is ServerLogsLoaded) {
-            return _buildDrawer(state.systemdUnits);
+            return _buildDrawer(context, state.systemdUnits);
           }
           // Return an empty drawer if the state is not loaded
           return const Drawer(child: SizedBox());
@@ -108,16 +108,16 @@ class _ServerLogsPageState extends State<ServerLogsPage> {
           } else if (state is ServerLogsLoaded) {
             final List<ServerLogEntry> filteredNewLogs =
                 _selectedSystemdUnit == null
-                    ? state.newEntries
-                    : state.newEntriesForUnit(_selectedSystemdUnit!);
+                ? state.newEntries
+                : state.newEntriesForUnit(_selectedSystemdUnit!);
             final List<ServerLogEntry> filteredOldLogs =
                 _selectedSystemdUnit == null
-                    ? state.oldEntries
-                    : state.oldEntriesForUnit(_selectedSystemdUnit!);
+                ? state.oldEntries
+                : state.oldEntriesForUnit(_selectedSystemdUnit!);
             if (filteredOldLogs.isEmpty && filteredNewLogs.isEmpty) {
               return Center(
                 child: EmptyPagePlaceholder(
-                  title: 'server.logs_empty'.tr(),
+                  title: context.tr('server.logs_empty'),
                   iconData: Icons.info_outline,
                 ),
               );
@@ -165,13 +165,13 @@ class _ServerLogsPageState extends State<ServerLogsPage> {
           } else if (state is ServerLogsError) {
             return Center(
               child: EmptyPagePlaceholder(
-                title: 'basis.error'.tr(),
+                title: context.tr('basis.error'),
                 iconData: Icons.error_outline,
                 description: state.error.toString(),
               ),
             );
           }
-          return Center(child: Text('server.logs_empty'.tr()));
+          return Center(child: Text(context.tr('server.logs_empty')));
         },
       ),
     );
@@ -185,12 +185,11 @@ class LogEntryWidget extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) {
-    final Color color =
-        logEntry.priority == 4
-            ? Theme.of(context).colorScheme.primary
-            : logEntry.priority != null && logEntry.priority! <= 3
-            ? Theme.of(context).colorScheme.error
-            : Theme.of(context).colorScheme.onSurface;
+    final Color color = logEntry.priority == 4
+        ? Theme.of(context).colorScheme.primary
+        : logEntry.priority != null && logEntry.priority! <= 3
+        ? Theme.of(context).colorScheme.error
+        : Theme.of(context).colorScheme.onSurface;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: ListTile(
@@ -218,13 +217,12 @@ class LogEntryWidget extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           maxLines: 6,
         ),
-        onTap:
-            () => showDialog(
-              context: context,
-              builder:
-                  (final BuildContext context) =>
-                      ServerLogEntryDialog(log: logEntry),
-            ),
+        onTap: () => showDialog(
+          useRootNavigator: false,
+          context: context,
+          builder: (final BuildContext context) =>
+              ServerLogEntryDialog(log: logEntry),
+        ),
       ),
     );
   }
@@ -246,27 +244,30 @@ class ServerLogEntryDialog extends StatelessWidget {
       children: [
         const Divider(),
         _KeyValueRow(
-          'console_page.logged_at'.tr(),
+          context.tr('console_page.logged_at'),
           '${log.localTimeString} (${log.localDateString(context.locale.languageCode)})',
         ),
         _KeyValueRow('UTC', log.fullUTCString),
         const Divider(),
-        _SectionRow('server.log_dialog.metadata'.tr()),
-        _KeyValueRow('server.log_dialog.cursor'.tr(), log.cursor),
+        _SectionRow(context.tr('server.log_dialog.metadata')),
+        _KeyValueRow(context.tr('server.log_dialog.cursor'), log.cursor),
         if (log.priority != null)
           _KeyValueRow(
-            'server.log_dialog.priority'.tr(),
+            context.tr('server.log_dialog.priority'),
             log.priority?.toString(),
           ),
         if (log.systemdSlice != null)
           _KeyValueRow(
-            'server.log_dialog.systemd_slice'.tr(),
+            context.tr('server.log_dialog.systemd_slice'),
             log.systemdSlice,
           ),
         if (log.systemdUnit != null)
-          _KeyValueRow('server.log_dialog.systemd_unit'.tr(), log.systemdUnit),
+          _KeyValueRow(
+            context.tr('server.log_dialog.systemd_unit'),
+            log.systemdUnit,
+          ),
         const Divider(),
-        _SectionRow('server.log_dialog.message'.tr()),
+        _SectionRow(context.tr('server.log_dialog.message')),
         _DataRow(log.message),
       ],
     ),
@@ -275,12 +276,12 @@ class ServerLogEntryDialog extends StatelessWidget {
       if (log.message.isNotEmpty)
         TextButton(
           onPressed: () => PlatformAdapter.setClipboard(log.message),
-          child: Text('console_page.copy'.tr()),
+          child: Text(context.tr('console_page.copy')),
         ),
       // close dialog
       TextButton(
         onPressed: () => Navigator.of(context).pop(),
-        child: Text('basis.close'.tr()),
+        child: Text(context.tr('basis.close')),
       ),
     ],
   );
@@ -304,7 +305,7 @@ class _SectionRow extends StatelessWidget {
         ),
       ),
       child: SelectableText(
-        title.tr(),
+        title.tr(context: context),
         style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 20),
       ),
     ),

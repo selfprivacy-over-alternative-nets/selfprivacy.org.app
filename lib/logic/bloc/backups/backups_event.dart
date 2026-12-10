@@ -4,18 +4,11 @@ sealed class BackupsEvent extends Equatable {
   const BackupsEvent();
 }
 
-class BackupsServerLoaded extends BackupsEvent {
-  const BackupsServerLoaded();
-
+class _BackupsObserved extends BackupsEvent {
+  const _BackupsObserved(this.observation);
+  final BackupsSnapshot? observation;
   @override
-  List<Object?> get props => [];
-}
-
-class BackupsServerReset extends BackupsEvent {
-  const BackupsServerReset();
-
-  @override
-  List<Object?> get props => [];
+  List<Object?> get props => [observation];
 }
 
 class InitializeBackupsRepository extends BackupsEvent {
@@ -25,16 +18,6 @@ class InitializeBackupsRepository extends BackupsEvent {
 
   @override
   List<Object?> get props => [];
-}
-
-class BackupsStateChanged extends BackupsEvent {
-  const BackupsStateChanged(this.backups, this.backupConfiguration);
-
-  final List<Backup> backups;
-  final BackupConfiguration? backupConfiguration;
-
-  @override
-  List<Object?> get props => [backups, backupConfiguration];
 }
 
 class ForceSnapshotListUpdate extends BackupsEvent {
@@ -88,4 +71,11 @@ class ForgetSnapshot extends BackupsEvent {
 
   @override
   List<Object?> get props => [backupId];
+}
+
+class RemoveBackupsRepository extends BackupsEvent {
+  const RemoveBackupsRepository();
+
+  @override
+  List<Object?> get props => [];
 }

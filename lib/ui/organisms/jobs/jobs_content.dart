@@ -1,353 +1,309 @@
-import 'package:collection/collection.dart';
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:selfprivacy/config/brand_theme.dart';
 import 'package:selfprivacy/logic/bloc/server_jobs/server_jobs_bloc.dart';
+import 'package:selfprivacy/logic/cubit/app_readiness/app_readiness_cubit.dart';
 import 'package:selfprivacy/logic/cubit/client_jobs/client_jobs_cubit.dart';
-import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
-import 'package:selfprivacy/logic/models/job.dart';
+import 'package:selfprivacy/logic/cubit/client_jobs/operations_cubit.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
-import 'package:selfprivacy/ui/atoms/icons/job_icon.dart';
 import 'package:selfprivacy/ui/helpers/modals.dart';
 import 'package:selfprivacy/ui/molecules/cards/server_job_card.dart';
+import 'package:selfprivacy/ui/organisms/jobs/operation_card.dart';
 
-class JobsContent extends StatelessWidget {
+class JobsContent extends StatefulWidget {
   const JobsContent({required this.controller, super.key});
-
   final ScrollController controller;
 
   @override
+  State<JobsContent> createState() => _JobsContentState();
+}
+
+class _JobsContentState extends State<JobsContent> {
+  final _focusedCard = GlobalKey();
+  int? _focusId;
+  DialogRoute<void>? _rebootConfirmation;
+
+  @override
+  void dispose() {
+    final confirmation = _rebootConfirmation;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (confirmation?.isActive ?? false) {
+        confirmation!.navigator?.removeRoute(confirmation);
+      }
+    });
+    super.dispose();
+  }
+
+  @override
   Widget build(final BuildContext context) {
-    final List<ServerJob> serverJobs =
-        context.watch<ServerJobsBloc>().state.serverJobList;
-
-    final bool hasRemovableJobs =
-        context.watch<ServerJobsBloc>().state.hasRemovableJobs;
-
-    final bool hasBlockingJobs =
-        context.watch<ServerJobsBloc>().state.hasJobsBlockingRebuild;
-
-    return BlocBuilder<JobsCubit, JobsState>(
-      builder: (final context, final state) {
-        late List<Widget> widgets;
-        final ServerInstallationState installationState =
-            context.read<ServerInstallationCubit>().state;
-        if (state is JobsStateEmpty) {
-          widgets = [
-            const Gap(64),
-            const _JobsEmptyContent(),
-            const Gap(64),
-            if (installationState is ServerInstallationFinished)
-              const _JobsEmptyActions(),
-          ];
-        } else if (state is JobsStateLoading) {
-          widgets = [
-            ...state.clientJobList.map(
-              (final j) =>
-                  _ClientJobStatusCard(clientJob: j, key: ValueKey(j.id)),
-            ),
-            if (state.rebuildRequired)
-              Builder(
-                builder: (final context) {
-                  final rebuildJob = serverJobs.firstWhereOrNull(
-                    (final job) => job.uid == state.rebuildJobUid,
-                  );
-                  return _ServerJobStatusCardInClientJobs(
-                    serverJob: rebuildJob,
-                  );
-                },
-              ),
-          ];
-        } else if (state is JobsStateFinished) {
-          widgets = [
-            ...state.clientJobList.map(
-              (final j) => _ClientJobStatusCard(clientJob: j),
-            ),
-            if (state.rebuildRequired)
-              Builder(
-                builder: (final context) {
-                  final rebuildJob = serverJobs.firstWhereOrNull(
-                    (final job) => job.uid == state.rebuildJobUid,
-                  );
-                  if (rebuildJob == null) {
-                    return const SizedBox.shrink();
-                  }
-                  return _ServerJobStatusCardInClientJobs(
-                    serverJob: rebuildJob,
-                  );
-                },
-              ),
-            const Gap(16),
-            BrandButton.filled(
-              onPressed: () => context.read<JobsCubit>().acknowledgeFinished(),
-              title: 'basis.done'.tr(),
-            ),
-          ];
-        } else if (state is JobsStateWithJobs) {
-          widgets = [
-            ...state.clientJobList.map(
-              (final j) =>
-                  _ClientJobStatusCard(clientJob: j, showRemoveButton: true),
-            ),
-            const Gap(16),
-            BrandButton.filled(
-              onPressed:
-                  hasBlockingJobs
-                      ? null
-                      : () => context.read<JobsCubit>().applyAll(),
-              title: 'jobs.start'.tr(),
-            ),
-          ];
+    final jobs = context.watch<ServerJobsBloc>().state;
+    final draft = context.watch<JobsCubit>().state.draft;
+    final history = context.watch<OperationsCubit>().state;
+    if (_focusId != history.focusId) {
+      _focusId = history.focusId;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final target = _focusedCard.currentContext;
+        if (mounted && target != null) {
+          unawaited(Scrollable.ensureVisible(target));
         }
-        return ListView(
-          controller: controller,
-          padding: paddingH16V0,
-          children: [
-            const Gap(16),
-            Center(
-              child: Text(
-                'jobs.title'.tr(),
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
+      });
+    }
+    final operations = history.operations.reversed.toList();
+    final grouped = {for (final operation in operations) ...operation.jobIds};
+    final standalone = jobs.serverJobList.where(
+      (final job) => !grouped.contains(job.uid),
+    );
+    final busy = history.hasPendingConfiguration;
+    Widget inset(final Widget child) =>
+        Padding(padding: paddingH16V0, child: child);
+    return ListView(
+      controller: widget.controller,
+      padding: EdgeInsets.zero,
+      children: [
+        const Gap(16),
+        inset(
+          Center(
+            child: Text(
+              context.tr('jobs.title'),
+              style: Theme.of(context).textTheme.headlineSmall,
             ),
-            const Gap(16),
-            ...widgets,
-            const Gap(16),
-            const Divider(height: 0),
-            const Gap(16),
-            if (serverJobs.isNotEmpty)
-              _ServerJobsListTitle(hasRemovableJobs: hasRemovableJobs),
-            ...serverJobs
-                .whereNot((final job) => job.uid == state.rebuildJobUid)
-                .map(
-                  (final job) => Dismissible(
-                    key: ValueKey(job.uid),
-                    direction:
-                        job.status == JobStatusEnum.finished ||
-                                job.status == JobStatusEnum.error
-                            ? DismissDirection.horizontal
-                            : DismissDirection.none,
-                    child: ServerJobCard(serverJob: job),
-                    onDismissed: (final direction) {
-                      context.read<ServerJobsBloc>().add(
-                        RemoveServerJob(job.uid),
-                      );
-                    },
+          ),
+        ),
+        if (draft.isNotEmpty) ...[
+          const Gap(16),
+          Padding(
+            padding: paddingH16V0.add(const EdgeInsets.all(8)),
+            child: Text(
+              context.tr('operations.drafts'),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          for (final job in draft)
+            inset(
+              Card(
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                  title: Text(job.title),
+                  trailing: IconButton(
+                    tooltip: context.tr('basis.remove'),
+                    icon: const Icon(Icons.close),
+                    onPressed: () =>
+                        context.read<JobsCubit>().removeJob(job.id),
                   ),
                 ),
-            const Gap(24),
-          ],
-        );
-      },
+              ),
+            ),
+          const Gap(16),
+          inset(
+            BrandButton.filled(
+              title: context.tr('jobs.start'),
+              onPressed: busy || jobs.hasJobsBlockingRebuild
+                  ? null
+                  : () => context.read<JobsCubit>().applyAll(),
+            ),
+          ),
+        ],
+        if (operations.isNotEmpty) ...[
+          const Gap(16),
+          Padding(
+            padding: paddingH16V0.add(const EdgeInsets.all(8)),
+            child: Text(
+              context.tr('operations.title'),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          for (final operation in operations)
+            _DismissibleHistoryCard(
+              key: ValueKey(operation.id),
+              enabled:
+                  !operation.status.isPending &&
+                  !history.removing.contains(operation.id),
+              remove: () =>
+                  context.read<OperationsCubit>().remove(operation.id),
+              child: KeyedSubtree(
+                key: history.focusId == operation.id ? _focusedCard : null,
+                child: OperationCard(
+                  key: ValueKey(
+                    '${operation.id}/${history.focusId == operation.id}',
+                  ),
+                  operation: operation,
+                  expanded: history.focusId == operation.id,
+                  removing: history.removing.contains(operation.id),
+                  jobs: jobs.serverJobList
+                      .where((final job) => operation.jobIds.contains(job.uid))
+                      .toList(),
+                  onCancel: () =>
+                      context.read<OperationsCubit>().cancel(operation.id),
+                  onRemove: () =>
+                      context.read<OperationsCubit>().remove(operation.id),
+                ),
+              ),
+            ),
+        ],
+        if (standalone.isNotEmpty) ...[
+          const Gap(16),
+          Padding(
+            padding: paddingH16V0.add(const EdgeInsets.all(8)),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    context.tr('jobs.server_jobs'),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                IconButton(
+                  tooltip: context.tr('operations.remove_finished_jobs'),
+                  icon: const Icon(Icons.clear_all),
+                  onPressed: standalone.any(_finished)
+                      ? () {
+                          for (final job in standalone.where(_finished)) {
+                            unawaited(
+                              context.read<ServerJobsBloc>().remove(job.uid),
+                            );
+                          }
+                        }
+                      : null,
+                ),
+              ],
+            ),
+          ),
+          for (final job in standalone)
+            _DismissibleHistoryCard(
+              key: ValueKey(job.uid),
+              enabled: _finished(job),
+              remove: () => context.read<ServerJobsBloc>().remove(job.uid),
+              child: ServerJobCard(
+                serverJob: job,
+                onRemove: _finished(job)
+                    ? () => context.read<ServerJobsBloc>().remove(job.uid)
+                    : null,
+              ),
+            ),
+        ],
+        if (draft.isEmpty && operations.isEmpty && standalone.isEmpty) ...[
+          const Gap(64),
+          inset(Center(child: Text(context.tr('jobs.empty')))),
+          const Gap(64),
+        ],
+        if (draft.isEmpty &&
+            !busy &&
+            context.watch<AppReadinessCubit>().state is ServerConfigured) ...[
+          const Gap(16),
+          inset(
+            BrandButton.filled(
+              onPressed: () => context.read<JobsCubit>().upgradeServer(),
+              title: context.tr('jobs.upgrade_server'),
+            ),
+          ),
+          const Gap(8),
+          inset(
+            BrandButton.text(
+              title: context.tr('jobs.reboot_server'),
+              onPressed: () => _rebootConfirmation = showPopUpAlert(
+                context: context,
+                alertTitle: 'jobs.reboot_server'.tr(),
+                description: 'modals.are_you_sure'.tr(),
+                actionButtonTitle: 'modals.reboot'.tr(),
+                actionButtonOnPressed: () =>
+                    context.read<JobsCubit>().rebootServer(),
+              ),
+            ),
+          ),
+        ],
+        const Gap(24),
+      ],
     );
   }
 }
 
-class _JobsEmptyContent extends StatelessWidget {
-  const _JobsEmptyContent();
-
-  @override
-  Widget build(final BuildContext context) => Center(
-    child: Text(
-      'jobs.empty'.tr(),
-      style: Theme.of(context).textTheme.bodyLarge,
-    ),
-  );
-}
-
-class _JobsEmptyActions extends StatelessWidget {
-  const _JobsEmptyActions();
-
-  @override
-  Widget build(final BuildContext context) => Column(
-    children: [
-      BrandButton.filled(
-        onPressed: () => context.read<JobsCubit>().upgradeServer(),
-        title: 'jobs.upgrade_server'.tr(),
-      ),
-      const Gap(8),
-      BrandButton.text(
-        title: 'jobs.reboot_server'.tr(),
-        onPressed: () {
-          showPopUpAlert(
-            alertTitle: 'jobs.reboot_server'.tr(),
-            description: 'modals.are_you_sure'.tr(),
-            actionButtonTitle: 'modals.reboot'.tr(),
-            actionButtonOnPressed:
-                () => {context.read<JobsCubit>().rebootServer()},
-          );
-        },
-      ),
-    ],
-  );
-}
-
-class _ClientJobStatusCard extends StatelessWidget {
-  const _ClientJobStatusCard({
-    required this.clientJob,
-    this.showRemoveButton = false,
-    super.key,
+class _DismissibleHistoryCard extends StatefulWidget {
+  const _DismissibleHistoryCard({
+    required this.enabled,
+    required this.remove,
+    required this.child,
+    required super.key,
   });
 
-  final ClientJob clientJob;
-  final bool showRemoveButton;
+  final bool enabled;
+  final Future<bool> Function() remove;
+  final Widget child;
 
   @override
-  Widget build(final BuildContext context) => Row(
-    children: [
-      if (!showRemoveButton)
-        Padding(
-          padding: const EdgeInsets.all(8),
-          child: Icon(
-            getJobIcon(clientJob.status),
-            color: getJobColor(clientJob.status, context),
-          ),
-        ),
-      Expanded(
-        child: Card(
-          color: Theme.of(context).colorScheme.surfaceContainerLow,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  clientJob.title,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-                if (clientJob.message != null)
-                  Text(
-                    clientJob.message!,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
-      if (showRemoveButton) const Gap(8),
-      if (showRemoveButton)
-        ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Theme.of(context).colorScheme.errorContainer,
-          ),
-          onPressed: () => context.read<JobsCubit>().removeJob(clientJob.id),
-          child: Text(
-            'basis.remove'.tr(),
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onErrorContainer,
-            ),
-          ),
-        ),
-    ],
-  );
+  State<_DismissibleHistoryCard> createState() =>
+      _DismissibleHistoryCardState();
 }
 
-class _ServerJobStatusCardInClientJobs extends StatelessWidget {
-  const _ServerJobStatusCardInClientJobs({this.serverJob});
-
-  final ServerJob? serverJob;
-
-  @override
-  Widget build(final BuildContext context) => Row(
-    children: [
-      Padding(
-        padding: const EdgeInsets.all(8),
-        child: Icon(
-          getJobIcon(serverJob?.status ?? JobStatusEnum.created),
-          color: getJobColor(
-            serverJob?.status ?? JobStatusEnum.created,
-            context,
-          ),
-        ),
-      ),
-      Expanded(
-        child: Card(
-          color: Theme.of(context).colorScheme.surfaceContainerLow,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  serverJob?.name ?? 'jobs.rebuild_system'.tr(),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-                if (serverJob?.description != null)
-                  Text(
-                    serverJob!.description,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                const Gap(8),
-                LinearProgressIndicator(
-                  value:
-                      serverJob?.progress == null
-                          ? 0.0
-                          : ((serverJob?.progress ?? 0) < 1)
-                          ? null
-                          : serverJob!.progress! / 100.0,
-                  color: getJobColor(
-                    serverJob?.status ?? JobStatusEnum.created,
-                    context,
-                  ),
-                  backgroundColor:
-                      Theme.of(context).colorScheme.surfaceContainerHighest,
-                  minHeight: 8,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                const Gap(8),
-                if (serverJob?.error != null ||
-                    serverJob?.result != null ||
-                    serverJob?.statusText != null)
-                  Text(
-                    serverJob?.error ??
-                        serverJob?.result ??
-                        serverJob?.statusText ??
-                        '',
-                    style: Theme.of(context).textTheme.labelSmall,
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    ],
-  );
-}
-
-class _ServerJobsListTitle extends StatelessWidget {
-  const _ServerJobsListTitle({required this.hasRemovableJobs});
-
-  final bool hasRemovableJobs;
+class _DismissibleHistoryCardState extends State<_DismissibleHistoryCard>
+    with AutomaticKeepAliveClientMixin {
+  bool _dismissed = false;
+  DismissUpdateDetails? _swipe;
 
   @override
-  Widget build(final BuildContext context) => Padding(
-    padding: const EdgeInsets.all(8),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  bool get wantKeepAlive => _dismissed;
+
+  Future<void> _dismiss() async {
+    setState(() {
+      _dismissed = true;
+      _swipe = null;
+    });
+    updateKeepAlive();
+    final removed = await widget.remove();
+    if (mounted && !removed) {
+      setState(() => _dismissed = false);
+      updateKeepAlive();
+    }
+  }
+
+  @override
+  Widget build(final BuildContext context) {
+    super.build(context);
+    if (_dismissed) {
+      return const SizedBox.shrink();
+    }
+    final swipe = _swipe;
+    final reveal = Curves.easeOut.transform(swipe?.progress ?? 0);
+
+    return Stack(
       children: [
-        Text(
-          'jobs.server_jobs'.tr(),
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        IconButton(
-          onPressed:
-              hasRemovableJobs
-                  ? () => context.read<ServerJobsBloc>().add(
-                    RemoveAllFinishedJobs(),
-                  )
-                  : null,
-          icon: const Icon(Icons.clear_all),
-          color: Theme.of(context).colorScheme.onSurface,
+        if (swipe != null && reveal > 0)
+          Positioned.fill(
+            child: ColoredBox(
+              color: Theme.of(
+                context,
+              ).colorScheme.errorContainer.withValues(alpha: reveal),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Align(
+                  alignment: swipe.direction == DismissDirection.startToEnd
+                      ? AlignmentDirectional.centerStart
+                      : AlignmentDirectional.centerEnd,
+                  child: Icon(
+                    Icons.delete_outline,
+                    color: Theme.of(context).colorScheme.onErrorContainer,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        Dismissible(
+          key: widget.key!,
+          direction: widget.enabled
+              ? DismissDirection.horizontal
+              : DismissDirection.none,
+          onUpdate: (final details) => setState(() => _swipe = details),
+          onDismissed: (_) => unawaited(_dismiss()),
+          child: Padding(padding: paddingH16V0, child: widget.child),
         ),
       ],
-    ),
-  );
+    );
+  }
 }
+
+bool _finished(final ServerJob job) =>
+    job.status == JobStatusEnum.finished || job.status == JobStatusEnum.error;

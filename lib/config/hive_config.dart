@@ -1,28 +1,32 @@
+import 'package:flutter/services.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:selfprivacy/logic/models/hive/backblaze_bucket.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
+import 'package:selfprivacy/logic/models/hive/provider_credentials.dart';
 import 'package:selfprivacy/logic/models/hive/server.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/hive/server_provider_credential.dart';
 import 'package:selfprivacy/logic/models/hive/user.dart';
 import 'package:selfprivacy/logic/models/hive/wizards_data/server_installation_wizard_data.dart';
-import 'package:selfprivacy/utils/app_logger.dart';
 import 'package:selfprivacy/utils/platform_adapter.dart';
 import 'package:selfprivacy/utils/secure_storage.dart';
+import 'package:uuid/uuid.dart';
 
 class HiveConfig {
-  static final logger = const AppLogger(name: 'hive_config').log;
-
   /// bump on schema changes
-  static const version = 2;
+  static const version = 5;
 
   static Future<void> init() async {
     final String? storagePath = PlatformAdapter.storagePath;
-    logger('set custom storage path to: "$storagePath"');
 
-    await Hive.initFlutter(storagePath);
+    // Use a custom path if available, let Flutter to decide automatically if not
+    if (storagePath != null) {
+      Hive.init(storagePath);
+    } else {
+      await Hive.initFlutter();
+    }
 
     registerAdapters();
     await decryptBoxes();
@@ -30,103 +34,89 @@ class HiveConfig {
   }
 
   static void registerAdapters() {
-    try {
-      Hive
-        ..registerAdapter(UserAdapter())
-        ..registerAdapter(ServerHostingDetailsAdapter())
-        ..registerAdapter(ServerDomainAdapter())
-        ..registerAdapter(BackupsCredentialAdapter())
-        ..registerAdapter(ServerProviderVolumeAdapter())
-        ..registerAdapter(BackblazeBucketAdapter())
-        ..registerAdapter(ServerProviderCredentialAdapter())
-        ..registerAdapter(DnsProviderCredentialAdapter())
-        ..registerAdapter(ServerAdapter())
-        ..registerAdapter(DnsProviderTypeAdapter())
-        ..registerAdapter(ServerProviderTypeAdapter())
-        ..registerAdapter(UserTypeAdapter())
-        ..registerAdapter(BackupsProviderTypeAdapter())
-        ..registerAdapter(ServerInstallationWizardDataAdapter());
-      logger('successfully registered every adapter');
-    } catch (error, stackTrace) {
-      logger(
-        'error registering adapters',
-        error: error,
-        stackTrace: stackTrace,
-      );
-      rethrow;
-    }
+    Hive
+      ..registerAdapter(UserAdapter())
+      ..registerAdapter(ServerHostingDetailsAdapter())
+      ..registerAdapter(ServerDomainAdapter())
+      ..registerAdapter(BackupsCredentialAdapter())
+      ..registerAdapter(ServerProviderVolumeAdapter())
+      ..registerAdapter(BackblazeBucketAdapter())
+      ..registerAdapter(BearerTokenCredentialAdapter())
+      ..registerAdapter(ServerProviderCredentialAdapter())
+      ..registerAdapter(DnsProviderCredentialAdapter())
+      ..registerAdapter(ServerAdapter())
+      ..registerAdapter(DnsProviderTypeAdapter())
+      ..registerAdapter(ServerProviderTypeAdapter())
+      ..registerAdapter(UserTypeAdapter())
+      ..registerAdapter(BackupsProviderTypeAdapter())
+      ..registerAdapter(ServerInstallationWizardDataAdapter());
   }
 
   static Future<HiveAesCipher> getCipher() async {
     List<int>? key = await SecureStorage.getKey();
     if (key == null) {
+      if (await _encryptedBoxesExist()) {
+        throw PlatformException(
+          code: 'hive_key_missing_with_data',
+          message:
+              "The device's secure storage lost the encryption key that "
+              'protects this app’s data. The data is still on disk but can '
+              'no longer be decrypted.',
+        );
+      }
       key = Hive.generateSecureKey();
       await SecureStorage.setKey(key);
     }
     return HiveAesCipher(key);
   }
 
-  static Future<void> decryptBoxes() async {
-    try {
-      // load encrypted boxes into memory
-      final HiveAesCipher cipher = await getCipher();
+  static Future<bool> _encryptedBoxesExist() async =>
+      await Hive.boxExists(BNames.serverInstallationBox) ||
+      await Hive.boxExists(BNames.resourcesBox) ||
+      await Hive.boxExists(BNames.wizardDataBox) ||
+      await Hive.boxExists(BNames.wizardRunsBox);
 
-      await Hive.openBox(
-        BNames.serverInstallationBox,
-        encryptionCipher: cipher,
-      );
-      await Hive.openBox(BNames.resourcesBox, encryptionCipher: cipher);
-      await Hive.openBox(BNames.wizardDataBox, encryptionCipher: cipher);
-      logger('successfully decrypted boxes');
-    } catch (error, stackTrace) {
-      logger(
-        'error initializing encrypted boxes',
-        error: error,
-        stackTrace: stackTrace,
-      );
-      rethrow;
-    }
+  static Future<void> decryptBoxes() async {
+    // load encrypted boxes into memory
+    final HiveAesCipher cipher = await getCipher();
+
+    await Hive.openBox(BNames.serverInstallationBox, encryptionCipher: cipher);
+    await Hive.openBox(BNames.resourcesBox, encryptionCipher: cipher);
+    await Hive.openBox(BNames.wizardDataBox, encryptionCipher: cipher);
+    await Hive.openBox(BNames.wizardRunsBox, encryptionCipher: cipher);
   }
 
   // migrations
 
   static Future<void> performMigrations() async {
-    try {
-      // perform migration check
-      final localSettingsBox = await Hive.openBox(BNames.appSettingsBox);
+    // perform migration check
+    final localSettingsBox = await Hive.openBox(BNames.appSettingsBox);
 
-      // if it is an initial app launch, we do not need to perform any migrations
-      final int
-      savedVersion =
-          localSettingsBox.isEmpty
-              ? version
-              // if box was initialized, but database version was not introduced in
-              // it yet, it means that we have initial value
-              : await localSettingsBox.get(
-                BNames.databaseVersion,
-                defaultValue: 1,
-              );
+    // if it is an initial app launch, we do not need to perform any migrations
+    final int savedVersion = localSettingsBox.isEmpty
+        ? version
+        // if box was initialized, but database version was not introduced in
+        // it yet, it means that we have initial value
+        : await localSettingsBox.get(BNames.databaseVersion, defaultValue: 1);
 
-      /// launch migrations based on version
-      if (savedVersion < version) {
-        if (savedVersion < 2) {
-          await migrateFrom1To2();
-        }
-
-        /// add new migrations here, like:
-        /// if (version < 3) {...}, etc.
+    /// launch migrations based on version
+    if (savedVersion < version) {
+      if (savedVersion < 2) {
+        await migrateFrom1To2();
       }
-
-      /// update saved version after successfull migrations
-      await localSettingsBox.put(BNames.databaseVersion, version);
-    } catch (error, stackTrace) {
-      logger(
-        'error running db migrations',
-        error: error,
-        stackTrace: stackTrace,
-      );
-      rethrow;
+      if (savedVersion < 3) {
+        await migrateFrom2To3(localSettingsBox);
+      }
+      if (savedVersion < 4) {
+        await migrateFrom3To4();
+      }
+      if (savedVersion < 5) {
+        await migrateFrom4To5();
+      }
     }
+
+    /// update saved version after successfull migrations
+    await localSettingsBox.put(BNames.databaseVersion, version);
   }
 
   /// introduce and populate resourcesBox
@@ -150,12 +140,14 @@ class HiveConfig {
 
       if (serverProviderKey != null && serverProvider.isSpecified) {
         final ServerProviderCredential serverProviderCredential =
-            ServerProviderCredential(
+            ServerProviderCredential.create(
               tokenId: null,
-              token: serverProviderKey,
+              credentials: BearerTokenCredential(token: serverProviderKey),
               provider: serverProvider!,
-              associatedServerIds: [
-                if (serverDetails != null) serverDetails.id,
+              associatedServerUuids: [],
+              legacyAssociatedServerIds: [
+                if (serverDetails?.legacyProviderId != null)
+                  serverDetails!.legacyProviderId!,
               ],
             );
 
@@ -176,7 +168,7 @@ class HiveConfig {
 
       if (serverDetails != null && serverDomain != null) {
         await resourcesBox.put(BNames.servers, [
-          Server(
+          Server.create(
             domain: serverDomain,
             hostingDetails: serverDetails.copyWith(
               serverLocation: serverLocation,
@@ -196,8 +188,7 @@ class HiveConfig {
 
       if (dnsProviderKey != null && dnsProvider.isSpecified) {
         final DnsProviderCredential dnsProviderCredential =
-            DnsProviderCredential(
-              tokenId: null,
+            DnsProviderCredential.create(
               token: dnsProviderKey,
               provider: dnsProvider!,
               associatedDomainNames: [
@@ -228,7 +219,218 @@ class HiveConfig {
         await resourcesBox.put(BNames.backblazeBucket, backblazeBucket);
       }
     }
-    logger('successfully migrated db from 1 to 2 version');
+  }
+
+  static Future<void> migrateFrom4To5() async {
+    ServerHostingDetails migrateDetails(final ServerHostingDetails details) {
+      final volume = details.volume;
+      final String? id =
+          volume.id ??
+          switch (details.provider) {
+            ServerProviderType.hetzner => switch (volume.legacyId) {
+              final id? when id > 0 => id.toString(),
+              _ => null,
+            },
+            ServerProviderType.digitalOcean => switch (volume.legacyUuid) {
+              final uuid? when uuid.trim().isNotEmpty => uuid,
+              _ => null,
+            },
+            ServerProviderType.unknown => null,
+          };
+      return details.copyWith(
+        volume: ServerProviderVolume(
+          id: id,
+          legacyId: volume.legacyId,
+          legacyUuid: volume.legacyUuid,
+          name: volume.name,
+          sizeByte: volume.sizeByte,
+          serverId: volume.serverId,
+          legacyServerId: volume.legacyServerId,
+          linuxDevice: volume.linuxDevice,
+          location: volume.location,
+        ),
+      );
+    }
+
+    final resources = Hive.box(BNames.resourcesBox);
+    final servers = List<Server>.from(
+      resources.get(BNames.servers, defaultValue: <Server>[]) as List,
+    );
+    await resources.put(BNames.servers, [
+      for (final server in servers)
+        Server(
+          uuid: server.uuid,
+          domain: server.domain,
+          hostingDetails: migrateDetails(server.hostingDetails),
+        ),
+    ]);
+    final wizard = await Hive.openBox(BNames.wizardDataBox);
+    final draft =
+        wizard.get(BNames.serverInstallationWizardData)
+            as ServerInstallationWizardData?;
+    if (draft?.serverDetails case final details?) {
+      await wizard.put(
+        BNames.serverInstallationWizardData,
+        draft!.copyWith(serverDetails: () => migrateDetails(details)),
+      );
+    }
+    await resources.flush();
+    await wizard.flush();
+  }
+
+  static Future<void> migrateFrom3To4() async {
+    final resources = Hive.box(BNames.resourcesBox);
+    final legacy = resources.get(BNames.backblazeBucket) as BackblazeBucket?;
+    final servers = List<Server>.from(
+      resources.get(BNames.servers, defaultValue: <Server>[]) as List,
+    );
+    if (legacy == null || servers.isEmpty) {
+      return;
+    }
+    final buckets = Map<String, BackblazeBucket>.from(
+      resources.get(
+            BNames.backblazeBuckets,
+            defaultValue: <String, BackblazeBucket>{},
+          )
+          as Map,
+    )..putIfAbsent(servers.first.uuid, () => legacy);
+    await resources.put(BNames.backblazeBuckets, buckets);
+    await resources.flush();
+  }
+
+  static Future<void> migrateFrom2To3(
+    final Box<dynamic> localSettingsBox,
+  ) async {
+    final Box<dynamic> resourcesBox = Hive.box(BNames.resourcesBox);
+    final servers = List<Server>.from(
+      resourcesBox.get(BNames.servers, defaultValue: <Server>[])
+          as List<dynamic>,
+    );
+    final legacyServerUuids = <int, String>{};
+    final migratedServers = servers.map((final server) {
+      final serverUuid = server.uuid.isEmpty ? const Uuid().v4() : server.uuid;
+      final hostingDetails = server.hostingDetails;
+      final legacyProviderId =
+          hostingDetails.legacyProviderId ??
+          int.tryParse(hostingDetails.providerId ?? '');
+      if (legacyProviderId != null) {
+        legacyServerUuids[legacyProviderId] = serverUuid;
+      }
+      final volume = hostingDetails.volume;
+      return Server(
+        uuid: serverUuid,
+        domain: server.domain,
+        hostingDetails: ServerHostingDetails(
+          ip4: hostingDetails.ip4,
+          providerId: hostingDetails.providerId ?? legacyProviderId?.toString(),
+          createTime: hostingDetails.createTime,
+          volume: ServerProviderVolume(
+            id: volume.id,
+            legacyId: volume.legacyId,
+            name: volume.name,
+            sizeByte: volume.sizeByte,
+            serverId: volume.serverId ?? volume.legacyServerId?.toString(),
+            linuxDevice: volume.linuxDevice,
+            legacyUuid: volume.legacyUuid,
+            location: volume.location,
+          ),
+          apiToken: hostingDetails.apiToken,
+          provider: hostingDetails.provider,
+          serverLocation: hostingDetails.serverLocation,
+          serverType: hostingDetails.serverType,
+          startTime: hostingDetails.startTime,
+          apiTokenRotatedAt: hostingDetails.apiTokenRotatedAt,
+        ),
+      );
+    }).toList();
+    await resourcesBox.put(BNames.servers, migratedServers);
+
+    final serverCredentials = List<ServerProviderCredential>.from(
+      resourcesBox.get(
+            BNames.serverProviderTokens,
+            defaultValue: <ServerProviderCredential>[],
+          )
+          as List<dynamic>,
+    );
+    final migratedServerCredentials = serverCredentials.map((final credential) {
+      final associatedServerUuids = <String>{
+        ...credential.associatedServerUuids,
+        for (final legacyId in credential.legacyAssociatedServerIds)
+          ?legacyServerUuids[legacyId],
+      }.toList();
+      return ServerProviderCredential(
+        uuid: credential.uuid.isEmpty ? const Uuid().v4() : credential.uuid,
+        tokenId: credential.tokenId,
+        credentials:
+            credential.credentials ??
+            switch (credential.legacyToken) {
+              final token? => BearerTokenCredential(token: token),
+              null => null,
+            },
+        provider: credential.provider,
+        associatedServerUuids: associatedServerUuids,
+      );
+    }).toList();
+    await resourcesBox.put(
+      BNames.serverProviderTokens,
+      migratedServerCredentials,
+    );
+
+    final dnsCredentials = List<DnsProviderCredential>.from(
+      resourcesBox.get(
+            BNames.dnsProviderTokens,
+            defaultValue: <DnsProviderCredential>[],
+          )
+          as List<dynamic>,
+    );
+    await resourcesBox.put(
+      BNames.dnsProviderTokens,
+      dnsCredentials.map((final credential) {
+        if (credential.uuid.isNotEmpty) {
+          return credential;
+        }
+        return DnsProviderCredential(
+          uuid: const Uuid().v4(),
+          token: credential.token,
+          provider: credential.provider,
+          associatedDomainNames: credential.associatedDomainNames,
+          tokenId: credential.tokenId,
+          url: credential.url,
+          tenant: credential.tenant,
+          secondaryToken: credential.secondaryToken,
+        );
+      }).toList(),
+    );
+
+    final backupsCredentials = List<BackupsCredential>.from(
+      resourcesBox.get(
+            BNames.backupsProviderTokens,
+            defaultValue: <BackupsCredential>[],
+          )
+          as List<dynamic>,
+    );
+    await resourcesBox.put(
+      BNames.backupsProviderTokens,
+      backupsCredentials.map((final credential) {
+        if (credential.uuid.isNotEmpty) {
+          return credential;
+        }
+        return BackupsCredential(
+          uuid: const Uuid().v4(),
+          keyId: credential.keyId,
+          applicationKey: credential.applicationKey,
+          provider: credential.provider,
+        );
+      }).toList(),
+    );
+
+    if (localSettingsBox.get(BNames.activeServerUuid) == null &&
+        migratedServers.isNotEmpty) {
+      await localSettingsBox.put(
+        BNames.activeServerUuid,
+        migratedServers.first.uuid,
+      );
+    }
   }
 }
 
@@ -251,6 +453,15 @@ class BNames {
 
   /// A string field
   static String appLocale = 'appLocale';
+
+  /// A boolean field of [appSettingsBox] box.
+  static String stagingAcme = 'stagingAcme';
+
+  /// A boolean field of [appSettingsBox] box.
+  static String automaticGraphqlTokenRefresh = 'automaticGraphqlTokenRefresh';
+
+  /// A server UUID field of [appSettingsBox] box.
+  static String activeServerUuid = 'activeServerUuid';
 
   /// Server installation box. Contains server details and provider tokens.
   static String serverInstallationBox = 'appConfig';
@@ -296,15 +507,10 @@ class BNames {
 
   /// A [BackblazeBucket] field of [serverInstallationBox] box.
   static String backblazeBucket = 'backblazeBucket';
+  static String backblazeBuckets = 'backblazeBuckets';
 
   /// A boolean field of [serverInstallationBox] box.
   static String isLoading = 'isLoading';
-
-  /// A boolean field of [serverInstallationBox] box.
-  static String isServerResetedFirstTime = 'isServerResetedFirstTime';
-
-  /// A boolean field of [serverInstallationBox] box.
-  static String isServerResetedSecondTime = 'isServerResetedSecondTime';
 
   /// A boolean field of [serverInstallationBox] box.
   static String isRecoveringServer = 'isRecoveringServer';
@@ -329,4 +535,7 @@ class BNames {
 
   /// Server installation wizard data of [wizardDataBox] box.
   static String serverInstallationWizardData = 'serverInstallationWizardData';
+
+  /// Wizard run scratch data, keyed by run UUID.
+  static String wizardRunsBox = 'wizardRunsBox';
 }

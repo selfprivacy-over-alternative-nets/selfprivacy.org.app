@@ -7,8 +7,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:selfprivacy/logic/bloc/services/services_bloc.dart';
 import 'package:selfprivacy/logic/bloc/volumes/volumes_bloc.dart';
+import 'package:selfprivacy/logic/cubit/app_readiness/app_readiness_cubit.dart';
 import 'package:selfprivacy/logic/cubit/client_jobs/client_jobs_cubit.dart';
-import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/logic/models/disk_status.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 import 'package:selfprivacy/ui/atoms/buttons/outlined_button.dart';
@@ -29,22 +29,36 @@ class _ServerStoragePageState extends State<ServerStoragePage> {
   @override
   Widget build(final BuildContext context) {
     final bool isReady =
-        context.watch<ServerInstallationCubit>().state
-            is ServerInstallationFinished;
+        context.watch<AppReadinessCubit>().state is ServerConfigured;
 
-    final DiskStatus diskStatus = context.watch<VolumesBloc>().state.diskStatus;
+    final volumeState = context.watch<VolumesBloc>().state;
+    final DiskStatus diskStatus = volumeState.diskStatus;
 
     if (!isReady) {
       return BrandHeroScreen(
         hasBackButton: true,
-        heroTitle: 'storage.card_title'.tr(),
+        heroTitle: context.tr('storage.card_title'),
         children: const [],
+      );
+    }
+
+    if (volumeState is VolumesUnavailable) {
+      return BrandHeroScreen(
+        heroTitle: context.tr('storage.card_title'),
+        children: [
+          Text(
+            (volumeState.isUnsupported
+                    ? 'basis.feature_unsupported'
+                    : 'basis.network_error')
+                .tr(context: context),
+          ),
+        ],
       );
     }
 
     return BrandHeroScreen(
       hasBackButton: true,
-      heroTitle: 'storage.card_title'.tr(),
+      heroTitle: context.tr('storage.card_title'),
       bodyPadding: const EdgeInsets.symmetric(vertical: 16),
       hasFlashButton: true,
       children: [
@@ -56,7 +70,7 @@ class _ServerStoragePageState extends State<ServerStoragePage> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: BrandOutlinedButton(
-            title: 'jobs.collect_nix_garbage'.tr(),
+            title: context.tr('jobs.collect_nix_garbage'),
             onPressed: () async {
               unawaited(context.read<JobsCubit>().collectNixGarbage());
               await showModalJobsSheet(context: context);
@@ -87,13 +101,11 @@ class DiskConsumptionOverview extends StatelessWidget {
         ServerStorageSection(
           volume: volume,
           diskStatus: diskStatus,
-          services:
-              services
-                  .where(
-                    (final service) =>
-                        service.storageUsage.volume == volume.name,
-                  )
-                  .toList(),
+          services: services
+              .where(
+                (final service) => service.storageUsage.volume == volume.name,
+              )
+              .toList(),
         ),
         const Gap(16),
         const Divider(),
@@ -124,28 +136,29 @@ class ServerStorageSection extends StatelessWidget {
         child: ServerStorageListItem(volume: volume),
       ),
       const Gap(16),
-      ...services.map(
-        (final service) => ServerConsumptionListTile(
-          service: service,
-          volume: volume,
-          onTap: () async {
-            await context.pushRoute(ServiceRoute(serviceId: service.id));
-          },
-        ),
-      ),
+      ...services
+          .where((final service) => service.isInstalled)
+          .map(
+            (final service) => ServerConsumptionListTile(
+              service: service,
+              volume: volume,
+              onTap: () async {
+                await context.pushRoute(ServiceRoute(serviceId: service.id));
+              },
+            ),
+          ),
       if (volume.isResizable) ...[
         const Gap(16),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: BrandOutlinedButton(
-            title: 'storage.extend_volume_button.title'.tr(),
-            onPressed:
-                () => context.pushRoute(
-                  ExtendingVolumeRoute(
-                    diskVolumeToResize: volume,
-                    diskStatus: diskStatus,
-                  ),
-                ),
+            title: context.tr('storage.extend_volume_button'),
+            onPressed: () => context.pushRoute(
+              ExtendingVolumeRoute(
+                diskVolumeToResize: volume,
+                diskStatus: diskStatus,
+              ),
+            ),
           ),
         ),
       ],
@@ -183,10 +196,9 @@ class ServerConsumptionListTile extends StatelessWidget {
         ),
         rightSideText: service.storageUsage.used.toString(),
         percentage: service.storageUsage.used.byte / volume.sizeTotal.byte,
-        color:
-            volume.root
-                ? Theme.of(context).colorScheme.primary
-                : Theme.of(context).colorScheme.secondary,
+        color: volume.root
+            ? Theme.of(context).colorScheme.primary
+            : Theme.of(context).colorScheme.secondary,
         backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
         dense: true,
       ),

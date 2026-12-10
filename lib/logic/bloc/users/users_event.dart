@@ -4,13 +4,13 @@ sealed class UsersEvent extends Equatable {
   const UsersEvent();
 }
 
-class UsersListChanged extends UsersEvent {
-  const UsersListChanged(this.users);
+class _UsersObserved extends UsersEvent {
+  const _UsersObserved(this.observation);
 
-  final List<User> users;
+  final CachedValue<List<User>>? observation;
 
   @override
-  List<Object> get props => [users];
+  List<Object?> get props => [observation];
 }
 
 class UsersListRefresh extends UsersEvent {
@@ -18,13 +18,4 @@ class UsersListRefresh extends UsersEvent {
 
   @override
   List<Object> get props => [];
-}
-
-class UsersConnectionStatusChanged extends UsersEvent {
-  const UsersConnectionStatusChanged(this.connectionStatus);
-
-  final ConnectionStatus connectionStatus;
-
-  @override
-  List<Object> get props => [connectionStatus];
 }

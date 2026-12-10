@@ -6,6 +6,7 @@ import 'package:gap/gap.dart';
 import 'package:selfprivacy/logic/bloc/tokens/tokens_bloc.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
+import 'package:selfprivacy/logic/models/hive/provider_credentials.dart';
 import 'package:selfprivacy/logic/models/hive/server_provider_credential.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 import 'package:selfprivacy/ui/atoms/list_tiles/list_tile_on_surface_variant.dart';
@@ -20,64 +21,58 @@ class TokensPage extends StatelessWidget {
   Widget build(final BuildContext context) {
     final TokensState state = context.watch<TokensBloc>().state;
     return BrandHeroScreen(
-      heroTitle: 'tokens.title'.tr(),
-      heroSubtitle: 'tokens.description'.tr(),
+      heroTitle: context.tr('tokens.title'),
+      heroSubtitle: context.tr('tokens.description'),
       heroIcon: Icons.token_outlined,
       children: [
         FilledCard(
           child: Column(
             children: [
               ListTileOnSurfaceVariant(
-                title: 'tokens.server_provider_tokens'.tr(),
+                title: context.tr('tokens.server_provider_tokens'),
               ),
               const Divider(height: 0),
               if (state.serverProviderCredentials.isEmpty)
                 ListTileOnSurfaceVariant(
-                  title: 'tokens.no_tokens'.tr(),
+                  title: context.tr('tokens.no_tokens'),
                   leadingIcon: Icons.warning_amber_outlined,
                 ),
               Column(
-                children:
-                    state.serverProviderCredentials
-                        .map(
-                          (final serverProviderCredential) =>
-                              _ServerProviderListItem(
-                                serverProviderCredential:
-                                    serverProviderCredential,
-                              ),
-                        )
-                        .toList(),
+                children: state.serverProviderCredentials
+                    .map(
+                      (final serverProviderCredential) =>
+                          _ServerProviderListItem(
+                            serverProviderCredential: serverProviderCredential,
+                          ),
+                    )
+                    .toList(),
               ),
               if (state.serversWithoutProviderCredentials.isNotEmpty)
                 Column(
                   children: [
                     const Divider(height: 0),
                     Column(
-                      children:
-                          state.serversWithoutProviderCredentials
-                              .map(
-                                (final server) => ListTileOnSurfaceVariant(
-                                  title: 'tokens.server_without_token'.tr(
-                                    namedArgs: {
-                                      'server_domain': server.domain.domainName,
-                                      'provider':
-                                          server
-                                              .hostingDetails
-                                              .provider
-                                              .displayName,
-                                    },
-                                  ),
-                                  subtitle: 'tokens.tap_to_add_token'.tr(),
-                                  leadingIcon: Icons.add_circle_outline,
-                                  onTap:
-                                      () => context.router.push(
-                                        AddServerProviderTokenRoute(
-                                          server: server,
-                                        ),
-                                      ),
-                                ),
-                              )
-                              .toList(),
+                      children: state.serversWithoutProviderCredentials
+                          .map(
+                            (final server) => ListTileOnSurfaceVariant(
+                              title: context.tr(
+                                'tokens.server_without_token',
+                                namedArgs: {
+                                  'server_domain': server.domain.domainName,
+                                  'provider': server
+                                      .hostingDetails
+                                      .provider
+                                      .displayName,
+                                },
+                              ),
+                              subtitle: context.tr('tokens.tap_to_add_token'),
+                              leadingIcon: Icons.add_circle_outline,
+                              onTap: () => context.router.push(
+                                AddServerProviderTokenRoute(server: server),
+                              ),
+                            ),
+                          )
+                          .toList(),
                     ),
                   ],
                 ),
@@ -89,23 +84,22 @@ class TokensPage extends StatelessWidget {
           child: Column(
             children: [
               ListTileOnSurfaceVariant(
-                title: 'tokens.dns_provider_tokens'.tr(),
+                title: context.tr('tokens.dns_provider_tokens'),
               ),
               const Divider(height: 0),
               if (state.dnsProviderCredentials.isEmpty)
                 ListTileOnSurfaceVariant(
-                  title: 'tokens.no_tokens'.tr(),
+                  title: context.tr('tokens.no_tokens'),
                   leadingIcon: Icons.warning_amber_outlined,
                 ),
               Column(
-                children:
-                    state.dnsProviderCredentials
-                        .map(
-                          (final dnsProviderCredential) => _DnsProviderListItem(
-                            dnsProviderCredential: dnsProviderCredential,
-                          ),
-                        )
-                        .toList(),
+                children: state.dnsProviderCredentials
+                    .map(
+                      (final dnsProviderCredential) => _DnsProviderListItem(
+                        dnsProviderCredential: dnsProviderCredential,
+                      ),
+                    )
+                    .toList(),
               ),
             ],
           ),
@@ -115,37 +109,40 @@ class TokensPage extends StatelessWidget {
           child: Column(
             children: [
               ListTileOnSurfaceVariant(
-                title: 'tokens.backup_provider_tokens'.tr(),
+                title: context.tr('tokens.backup_provider_tokens'),
               ),
               const Divider(height: 0),
               if (state.backupsCredentials.isEmpty)
                 ListTileOnSurfaceVariant(
-                  title: 'tokens.no_tokens'.tr(),
+                  title: context.tr('tokens.no_tokens'),
                   leadingIcon: Icons.warning_amber_outlined,
                 ),
               Column(
-                children:
-                    state.backupsCredentials
-                        .map(
-                          (final backupProviderCredential) =>
-                              _BackupProviderListItem(
-                                backupProviderCredential:
-                                    backupProviderCredential,
-                              ),
-                        )
-                        .toList(),
+                children: state.backupsCredentials
+                    .map(
+                      (final backupProviderCredential) =>
+                          _BackupProviderListItem(
+                            backupProviderCredential: backupProviderCredential,
+                          ),
+                    )
+                    .toList(),
               ),
+              if (state.backupsCredentials.isEmpty)
+                ListTileOnSurfaceVariant(
+                  title: context.tr('tokens.tap_to_add_token'),
+                  leadingIcon: Icons.add_circle_outline,
+                  onTap: () =>
+                      context.router.push(const AddBackupsTokenRoute()),
+                ),
             ],
           ),
         ),
         const Gap(16),
         ListTile(
-          title: Text('tokens.check_again'.tr()),
-          onTap:
-              (state is TokensInitial)
-                  ? null
-                  : () =>
-                      context.read<TokensBloc>().add(const RevalidateTokens()),
+          title: Text(context.tr('tokens.check_again')),
+          onTap: (state is TokensInitial)
+              ? null
+              : () => context.read<TokensBloc>().add(const RevalidateTokens()),
           leading: const Icon(Icons.refresh_outlined),
           enabled: state is! TokensInitial,
         ),
@@ -161,23 +158,22 @@ class _ServerProviderListItem extends StatelessWidget {
 
   String getSubtitle(final BuildContext context) {
     String subtitle = '';
-    subtitle += serverProviderCredential.status.statusText;
-    if (serverProviderCredential.data.associatedServerIds.isNotEmpty) {
+    subtitle += serverProviderCredential.status.statusText(context);
+    if (serverProviderCredential.data.associatedServerUuids.isNotEmpty) {
       final String serverDomains = serverProviderCredential
           .data
-          .associatedServerIds
+          .associatedServerUuids
           .map(
-            (final int serverId) =>
-                context
-                    .read<TokensBloc>()
-                    .state
-                    .getServerById(serverId)
-                    .domain
-                    .domainName,
+            (final String serverUuid) => context
+                .read<TokensBloc>()
+                .state
+                .getServerByUuid(serverUuid)
+                .domain
+                .domainName,
           )
           .join(', ');
       subtitle +=
-          '. ${'tokens.used_by'.tr(namedArgs: {'servers': serverDomains})}';
+          '. ${context.tr('tokens.used_by', namedArgs: {'servers': serverDomains})}';
     }
     return subtitle;
   }
@@ -202,14 +198,14 @@ class _DnsProviderListItem extends StatelessWidget {
 
   String getSubtitle(final BuildContext context) {
     String subtitle = '';
-    subtitle += dnsProviderCredential.status.statusText;
+    subtitle += dnsProviderCredential.status.statusText(context);
     if (dnsProviderCredential.data.associatedDomainNames.isNotEmpty) {
       final String serverDomains = dnsProviderCredential
           .data
           .associatedDomainNames
           .join(', ');
       subtitle +=
-          '. ${'tokens.used_by'.tr(namedArgs: {'servers': serverDomains})}';
+          '. ${context.tr('tokens.used_by', namedArgs: {'servers': serverDomains})}';
     }
     return subtitle;
   }
@@ -234,8 +230,64 @@ class _BackupProviderListItem extends StatelessWidget {
 
   String getSubtitle(final BuildContext context) {
     String subtitle = '';
-    return subtitle += backupProviderCredential.status.statusText;
+    return subtitle += backupProviderCredential.status.statusText(context);
   }
+
+  Future _showConfirmationDialog(
+    final BuildContext context,
+    final BackupsCredential credential,
+  ) => showDialog(
+    context: context,
+    builder: (final context) => AlertDialog(
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          const Icon(Icons.link_off_outlined),
+          const SizedBox(height: 16),
+          Text(
+            context.tr('tokens.remove_backup_token_alert.title'),
+            style: Theme.of(context).textTheme.headlineSmall,
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            context.tr(
+              'tokens.remove_backup_token_alert.description',
+              args: [credential.provider.name],
+            ),
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+        ],
+      ),
+      actions: <Widget>[
+        TextButton(
+          child: Text(context.tr('tokens.remove_backup_token_alert.no')),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        ),
+        TextButton(
+          child: Text(
+            context.tr('tokens.remove_backup_token_alert.yes'),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.error,
+            ),
+          ),
+          onPressed: () {
+            context.read<TokensBloc>().add(
+              RemoveBackupsProviderCredential(credential),
+            );
+            Navigator.of(context).pop();
+          },
+        ),
+      ],
+    ),
+  );
 
   @override
   Widget build(final BuildContext context) => Column(
@@ -245,22 +297,24 @@ class _BackupProviderListItem extends StatelessWidget {
             '${backupProviderCredential.data.provider.name} (${backupProviderCredential.data.tokenPrefix})',
         subtitle: getSubtitle(context),
         leadingIcon: backupProviderCredential.status.icon,
+        onTap: () =>
+            _showConfirmationDialog(context, backupProviderCredential.data),
       ),
     ],
   );
 }
 
 extension on TokenStatus {
-  String get statusText {
+  String statusText(final BuildContext context) {
     switch (this) {
       case TokenStatus.valid:
-        return 'tokens.valid'.tr();
+        return context.tr('tokens.valid');
       case TokenStatus.invalid:
-        return 'tokens.invalid'.tr();
+        return context.tr('tokens.invalid');
       case TokenStatus.noAccess:
-        return 'tokens.no_access'.tr();
+        return context.tr('tokens.no_access');
       case TokenStatus.loading:
-        return 'tokens.loading'.tr();
+        return context.tr('tokens.loading');
     }
   }
 
@@ -279,11 +333,20 @@ extension on TokenStatus {
 }
 
 extension on ServerProviderCredential {
-  String get tokenPrefix => tokenId ?? token.substring(0, 8);
+  String get tokenPrefix =>
+      tokenId ??
+      switch (credentials) {
+        BearerTokenCredential(:final token) => token.safeTokenPrefix,
+        null => legacyToken?.safeTokenPrefix ?? '********',
+      };
+}
+
+extension on String {
+  String get safeTokenPrefix => length > 8 ? substring(0, 8) : '********';
 }
 
 extension on DnsProviderCredential {
-  String get tokenPrefix => tokenId ?? token.substring(0, 8);
+  String get tokenPrefix => tokenId ?? token.safeTokenPrefix;
 }
 
 extension on BackupsCredential {

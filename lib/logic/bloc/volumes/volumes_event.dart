@@ -4,27 +4,17 @@ sealed class VolumesEvent extends Equatable {
   const VolumesEvent();
 }
 
-class VolumesServerLoaded extends VolumesEvent {
-  const VolumesServerLoaded();
-
+class _VolumesObserved extends VolumesEvent {
+  const _VolumesObserved(this.observation);
+  final CachedValue<List<ServerDiskVolume>>? observation;
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [observation];
 }
 
-class VolumesServerReset extends VolumesEvent {
-  const VolumesServerReset();
-
+class _LoadProviderVolumes extends VolumesEvent {
+  const _LoadProviderVolumes();
   @override
   List<Object> get props => [];
-}
-
-class VolumesServerStateChanged extends VolumesEvent {
-  const VolumesServerStateChanged(this.volumes);
-
-  final List<ServerDiskVolume> volumes;
-
-  @override
-  List<Object> get props => [volumes];
 }
 
 class VolumeResize extends VolumesEvent {
@@ -32,7 +22,6 @@ class VolumeResize extends VolumesEvent {
 
   final DiskVolume volume;
   final DiskSize newSize;
-
   @override
-  List<Object> get props => [volume, newSize];
+  List<Object?> get props => [volume, newSize];
 }

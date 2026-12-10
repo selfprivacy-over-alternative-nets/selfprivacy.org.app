@@ -6,7 +6,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:selfprivacy/logic/bloc/services/services_bloc.dart';
 import 'package:selfprivacy/logic/cubit/client_jobs/client_jobs_cubit.dart';
-import 'package:selfprivacy/logic/models/job.dart';
+import 'package:selfprivacy/logic/cubit/client_jobs/operations_cubit.dart';
+import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 import 'package:selfprivacy/ui/molecules/config_item_fields/basic_bool_config_item.dart';
@@ -15,7 +16,7 @@ import 'package:selfprivacy/ui/molecules/config_item_fields/basic_string_config_
 import 'package:selfprivacy/ui/molecules/config_item_fields/domain_string_config_item.dart';
 
 @RoutePage()
-class ServiceSettingsPage extends StatefulWidget {
+class ServiceSettingsPage extends StatelessWidget {
   const ServiceSettingsPage({
     required this.serviceId,
     this.isInstalling = false,
@@ -26,10 +27,36 @@ class ServiceSettingsPage extends StatefulWidget {
   final String serviceId;
 
   @override
-  State<ServiceSettingsPage> createState() => _ServiceSettingsPageState();
+  Widget build(final BuildContext context) {
+    final state = context.watch<ServicesBloc>().state;
+    if (state.getServiceById(serviceId) == null) {
+      return const BrandHeroScreen(
+        children: [Center(child: CircularProgressIndicator.adaptive())],
+      );
+    }
+    return _ServiceSettingsEditor(
+      key: ValueKey(serviceId),
+      serviceId: serviceId,
+      isInstalling: isInstalling,
+    );
+  }
 }
 
-class _ServiceSettingsPageState extends State<ServiceSettingsPage> {
+class _ServiceSettingsEditor extends StatefulWidget {
+  const _ServiceSettingsEditor({
+    required this.serviceId,
+    required this.isInstalling,
+    super.key,
+  });
+
+  final String serviceId;
+  final bool isInstalling;
+
+  @override
+  State<_ServiceSettingsEditor> createState() => _ServiceSettingsEditorState();
+}
+
+class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
   Map<String, dynamic> settings = {};
   bool isFormValid = true;
   bool isJobAlreadyExists = false;
@@ -128,14 +155,14 @@ class _ServiceSettingsPageState extends State<ServiceSettingsPage> {
     if (state is JobsStateWithJobs) {
       final ChangeServiceConfiguration? existingJob =
           state.clientJobList.firstWhereOrNull(
-                (final ClientJob job) =>
+                (final JobDraft job) =>
                     job is ChangeServiceConfiguration &&
                     job.serviceId == widget.serviceId,
               )
               as ChangeServiceConfiguration?;
       if (existingJob != null) {
         setState(() {
-          settings = existingJob.settings;
+          settings = Map.of(existingJob.settings);
           isJobAlreadyExists = true;
         });
       }
@@ -155,9 +182,7 @@ class _ServiceSettingsPageState extends State<ServiceSettingsPage> {
       );
     }
 
-    final JobsState state = context.watch<JobsCubit>().state;
-
-    if (state is JobsStateLoading) {
+    if (context.watch<OperationsCubit>().state.hasPendingConfiguration) {
       return BrandHeroScreen(
         hasBackButton: true,
         hasFlashButton: true,
@@ -171,13 +196,13 @@ class _ServiceSettingsPageState extends State<ServiceSettingsPage> {
           ),
         ),
         heroTitle: service.displayName,
-        heroSubtitle: 'service_page.settings'.tr(),
+        heroSubtitle: context.tr('service_page.settings'),
         children: [
           Center(
             child: Column(
               children: [
                 Text(
-                  'service_page.wait_for_jobs'.tr(),
+                  context.tr('service_page.wait_for_jobs'),
                   textAlign: TextAlign.center,
                 ),
                 const Gap(16),
@@ -204,7 +229,7 @@ class _ServiceSettingsPageState extends State<ServiceSettingsPage> {
         ),
       ),
       heroTitle: service.displayName,
-      heroSubtitle: 'service_page.settings'.tr(),
+      heroSubtitle: context.tr('service_page.settings'),
       children: [
         ...service.configuration.map(
           (final ServiceConfigItem configItem) => Padding(
@@ -215,35 +240,31 @@ class _ServiceSettingsPageState extends State<ServiceSettingsPage> {
         Padding(
           padding: const EdgeInsets.only(top: 16),
           child: FilledButton(
-            onPressed:
-                ((widget.isInstalling || isModified) && isFormValid)
-                    ? () async {
-                      if (widget.isInstalling) {
-                        context.read<JobsCubit>().addJob(
-                          ServiceToggleJob(
-                            service: service,
-                            needToTurnOn: true,
-                          ),
-                        );
-                      }
+            onPressed: ((widget.isInstalling || isModified) && isFormValid)
+                ? () async {
+                    if (widget.isInstalling) {
                       context.read<JobsCubit>().addJob(
-                        ChangeServiceConfiguration(
-                          serviceId: service.id,
-                          serviceDisplayName: service.displayName,
-                          settings: settings,
-                        ),
+                        ServiceToggleJob(service: service, needToTurnOn: true),
                       );
-                      if (widget.isInstalling) {
-                        context.router.popUntilRoot();
-                      } else {
-                        await context.router.maybePop();
-                      }
                     }
-                    : null,
+                    context.read<JobsCubit>().addJob(
+                      ChangeServiceConfiguration(
+                        serviceId: service.id,
+                        serviceDisplayName: service.displayName,
+                        settings: settings,
+                      ),
+                    );
+                    if (widget.isInstalling) {
+                      context.router.popUntilRoot();
+                    } else {
+                      await context.router.maybePop();
+                    }
+                  }
+                : null,
             child: Text(
               isJobAlreadyExists
-                  ? 'service_page.update_job'.tr()
-                  : 'service_page.create_job'.tr(),
+                  ? context.tr('service_page.update_job')
+                  : context.tr('service_page.create_job'),
             ),
           ),
         ),

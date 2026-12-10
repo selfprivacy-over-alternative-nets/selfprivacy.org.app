@@ -53,13 +53,12 @@ class BackupConfiguration extends Equatable {
   });
 
   BackupConfiguration.fromGraphQL(
-    final Query$BackupConfiguration$backup$configuration configuration,
+    final Fragment$backupConfigurationFields configuration,
   ) : this(
         // Provided by API as int of minutes
-        autobackupPeriod:
-            configuration.autobackupPeriod != null
-                ? Duration(minutes: configuration.autobackupPeriod!)
-                : null,
+        autobackupPeriod: configuration.autobackupPeriod != null
+            ? Duration(minutes: configuration.autobackupPeriod!)
+            : null,
         encryptionKey: configuration.encryptionKey,
         isInitialized: configuration.isInitialized,
         locationId: configuration.locationId,
@@ -117,8 +116,7 @@ class AutobackupQuotas extends Equatable {
     required this.yearly,
   });
   AutobackupQuotas.fromGraphQL(
-    final Query$BackupConfiguration$backup$configuration$autobackupQuotas
-    autobackupQuotas,
+    final Fragment$backupConfigurationFields$autobackupQuotas autobackupQuotas,
   ) : this(
         last: autobackupQuotas.last,
         daily: autobackupQuotas.daily,

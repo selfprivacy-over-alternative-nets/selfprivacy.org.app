@@ -1,13 +1,15 @@
 part of 'volumes_bloc.dart';
 
 sealed class VolumesState extends Equatable {
-  const VolumesState({
+  VolumesState({
     required this.diskStatus,
     required final serverVolumesHashCode,
-    this.providerVolumes = const [],
-  }) : _serverVolumesHashCode = serverVolumesHashCode;
+    final List<ServerProviderVolume> providerVolumes = const [],
+  }) : providerVolumes = List.unmodifiable(providerVolumes),
+       _serverVolumesHashCode = serverVolumesHashCode;
 
   final DiskStatus diskStatus;
+
   final List<ServerProviderVolume> providerVolumes;
   List<DiskVolume> get volumes => diskStatus.diskVolumes;
   final int? _serverVolumesHashCode;
@@ -17,11 +19,10 @@ sealed class VolumesState extends Equatable {
     orElse: DiskVolume.new,
   );
 
-  String? get location =>
-      volumes
-          .firstWhereOrNull((final volume) => volume.isResizable)
-          ?.providerVolume
-          ?.location;
+  String? get location => volumes
+      .firstWhereOrNull((final volume) => volume.isResizable)
+      ?.providerVolume
+      ?.location;
 
   bool get isProviderVolumesLoaded => providerVolumes.isNotEmpty;
 
@@ -45,6 +46,26 @@ class VolumesInitial extends VolumesState {
     final DiskStatus? diskStatus,
     final List<ServerProviderVolume>? providerVolumes,
   }) => VolumesInitial();
+}
+
+class VolumesUnavailable extends VolumesState {
+  VolumesUnavailable({required this.isUnsupported, super.providerVolumes})
+    : super(diskStatus: DiskStatus(), serverVolumesHashCode: null);
+
+  final bool isUnsupported;
+
+  @override
+  List<Object?> get props => [isUnsupported, providerVolumes];
+
+  @override
+  VolumesUnavailable copyWith({
+    required final int? serverVolumesHashCode,
+    final DiskStatus? diskStatus,
+    final List<ServerProviderVolume>? providerVolumes,
+  }) => VolumesUnavailable(
+    isUnsupported: isUnsupported,
+    providerVolumes: providerVolumes ?? this.providerVolumes,
+  );
 }
 
 class VolumesLoading extends VolumesState {
@@ -73,7 +94,7 @@ class VolumesLoading extends VolumesState {
 }
 
 class VolumesLoaded extends VolumesState {
-  const VolumesLoaded({
+  VolumesLoaded({
     required super.serverVolumesHashCode,
     required super.diskStatus,
     final List<ServerProviderVolume>? providerVolumes,
@@ -95,7 +116,7 @@ class VolumesLoaded extends VolumesState {
 }
 
 class VolumesResizing extends VolumesState {
-  const VolumesResizing({
+  VolumesResizing({
     required super.serverVolumesHashCode,
     required super.diskStatus,
     final List<ServerProviderVolume>? providerVolumes,

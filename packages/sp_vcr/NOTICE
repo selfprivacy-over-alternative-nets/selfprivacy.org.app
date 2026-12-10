@@ -1,0 +1,13 @@
+sp_vcr is a fork of dartvcr <https://codeberg.org/nwithan8/dartvcr> by Nicholas
+Withan, licensed under the GNU General Public License version 3. The fork point
+is upstream commit f76a01a9 (2023-12-22).
+
+dartvcr is itself a Dart port of EasyVCR
+<https://github.com/EasyPost/easyvcr-csharp>.
+
+Files adapted from dartvcr carry this header:
+
+    // Adapted from dartvcr (GPL-3.0); see NOTICE.
+
+SelfPrivacy distributes sp_vcr under the same license. See LICENSE for the full
+text.

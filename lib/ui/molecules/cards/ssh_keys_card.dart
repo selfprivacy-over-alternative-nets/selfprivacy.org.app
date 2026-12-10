@@ -2,10 +2,10 @@ import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:selfprivacy/logic/bloc/server_settings/server_settings_bloc.dart';
 import 'package:selfprivacy/logic/cubit/client_jobs/client_jobs_cubit.dart';
-import 'package:selfprivacy/logic/cubit/server_detailed_info/server_detailed_info_cubit.dart';
 import 'package:selfprivacy/logic/models/hive/user.dart';
-import 'package:selfprivacy/logic/models/job.dart';
+import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 import 'package:selfprivacy/ui/atoms/list_tiles/list_tile_on_surface_variant.dart';
 import 'package:selfprivacy/ui/molecules/info_box/info_box.dart';
@@ -18,9 +18,8 @@ class SshKeysCard extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) {
-    final serverDetailsState = context.watch<ServerDetailsCubit>().state;
-    final bool sshDisabled =
-        serverDetailsState is Loaded && !serverDetailsState.sshSettings.enable;
+    final settings = context.watch<ServerSettingsBloc>().state.settings.data;
+    final bool sshDisabled = settings != null && !settings.sshSettings.enable;
 
     return FilledCard(
       child: Column(
@@ -29,7 +28,7 @@ class SshKeysCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              'ssh.title'.tr(),
+              context.tr('ssh.title'),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -37,61 +36,58 @@ class SshKeysCard extends StatelessWidget {
           ),
           const Divider(height: 0),
           ListTileOnSurfaceVariant(
-            title: 'ssh.create'.tr(),
+            title: context.tr('ssh.create'),
             leadingIcon: Icons.add_circle_outline,
             onTap: () async {
               await showModalBottomSheet(
                 context: context,
                 isScrollControlled: true,
-                useRootNavigator: true,
-                builder:
-                    (final BuildContext context) => DraggableScrollableSheet(
+                useRootNavigator: false,
+                builder: (final BuildContext context) =>
+                    DraggableScrollableSheet(
                       expand: false,
                       maxChildSize: 0.9,
                       minChildSize: 0.3,
                       initialChildSize: 0.5,
-                      builder:
-                          (final context, final scrollController) =>
-                              NewSshKeyModal(
-                                user: user,
-                                scrollController: scrollController,
-                              ),
+                      builder: (final context, final scrollController) =>
+                          NewSshKeyModal(
+                            user: user,
+                            scrollController: scrollController,
+                          ),
                     ),
               );
             },
           ),
           Column(
-            children:
-                user.sshKeys.map((final String fullKey) {
-                  final keyParts = fullKey.split(' ');
-                  final keyType = keyParts[0];
-                  final publicKey = keyParts.length > 1 ? keyParts[1] : fullKey;
-                  final keyName =
-                      keyParts.length > 2
-                          ? keyParts[2]
-                          : 'ssh.no_key_name'.tr();
+            children: user.sshKeys.map((final String fullKey) {
+              final keyParts = fullKey.split(' ');
+              final keyType = keyParts[0];
+              final publicKey = keyParts.length > 1 ? keyParts[1] : fullKey;
+              final keyName = keyParts.length > 2
+                  ? keyParts[2]
+                  : context.tr('ssh.no_key_name');
 
-                  return ListTileOnSurfaceVariant(
-                    title: '$keyName ($keyType)',
-                    disableSubtitleOverflow: true,
-                    // do not overflow text
-                    subtitle: publicKey,
-                    onTap: () async {
-                      await showDialog(
-                        context: context,
-                        builder:
-                            (final BuildContext context) =>
-                                _DeleteSshKeyConfirmationDialog(
-                                  fullKey: fullKey,
-                                  keyType: keyType,
-                                  publicKey: publicKey,
-                                  keyName: keyName,
-                                  user: user,
-                                ),
-                      );
-                    },
+              return ListTileOnSurfaceVariant(
+                title: '$keyName ($keyType)',
+                disableSubtitleOverflow: true,
+                // do not overflow text
+                subtitle: publicKey,
+                onTap: () async {
+                  await showDialog(
+                    useRootNavigator: false,
+                    context: context,
+                    builder: (final BuildContext context) =>
+                        _DeleteSshKeyConfirmationDialog(
+                          fullKey: fullKey,
+                          keyType: keyType,
+                          publicKey: publicKey,
+                          keyName: keyName,
+                          user: user,
+                        ),
                   );
-                }).toList(),
+                },
+              );
+            }).toList(),
           ),
           if (sshDisabled)
             Column(
@@ -100,7 +96,7 @@ class SshKeysCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.all(8),
                   child: InfoBox(
-                    text: 'ssh.ssh_disabled_warning'.tr(),
+                    text: context.tr('ssh.ssh_disabled_warning'),
                     isWarning: true,
                   ),
                 ),
@@ -135,7 +131,7 @@ class _DeleteSshKeyConfirmationDialog extends StatelessWidget {
         const Icon(Icons.link_off_outlined),
         const SizedBox(height: 16),
         Text(
-          'ssh.delete'.tr(),
+          context.tr('ssh.delete'),
           style: Theme.of(context).textTheme.headlineSmall,
           textAlign: TextAlign.center,
         ),
@@ -145,7 +141,7 @@ class _DeleteSshKeyConfirmationDialog extends StatelessWidget {
       child: ListBody(
         children: <Widget>[
           Text(
-            'ssh.delete_confirm_question'.tr(),
+            context.tr('ssh.delete_confirm_question'),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const Gap(8),
@@ -161,14 +157,14 @@ class _DeleteSshKeyConfirmationDialog extends StatelessWidget {
     ),
     actions: <Widget>[
       TextButton(
-        child: Text('basis.cancel'.tr()),
+        child: Text(context.tr('basis.cancel')),
         onPressed: () {
           Navigator.of(context).pop();
         },
       ),
       TextButton(
         child: Text(
-          'basis.delete'.tr(),
+          context.tr('basis.delete'),
           style: Theme.of(context).textTheme.labelLarge?.copyWith(
             color: Theme.of(context).colorScheme.error,
           ),

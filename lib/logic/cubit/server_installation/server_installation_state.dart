@@ -4,14 +4,12 @@ abstract class ServerInstallationState extends Equatable {
   const ServerInstallationState({
     required this.providerApiToken,
     required this.serverTypeIdentificator,
-    required this.dnsApiToken,
-    required this.backblazeCredential,
+    required this.dnsApiCredential,
     required this.serverDomain,
-    required this.rootUser,
     required this.serverDetails,
     required this.isServerStarted,
-    required this.isServerResetedFirstTime,
-    required this.isServerResetedSecondTime,
+    required this.isCertificateVerified,
+    required this.isServerRebooted,
     required this.installationDialoguePopUp,
     required this.serverLocation,
   });
@@ -20,36 +18,31 @@ abstract class ServerInstallationState extends Equatable {
   List<Object?> get props => [
     providerApiToken,
     serverTypeIdentificator,
-    dnsApiToken,
-    backblazeCredential,
+    dnsApiCredential,
     serverDomain,
-    rootUser,
     serverDetails,
     isServerStarted,
-    isServerResetedFirstTime,
+    isCertificateVerified,
+    isServerRebooted,
     installationDialoguePopUp,
     serverLocation,
   ];
 
   final String? providerApiToken;
-  final String? dnsApiToken;
+  final DnsProviderCredential? dnsApiCredential;
   final String? serverTypeIdentificator;
   final String? serverLocation;
-  final BackupsCredential? backblazeCredential;
   final ServerDomain? serverDomain;
-  final User? rootUser;
   final ServerHostingDetails? serverDetails;
   final bool isServerStarted;
-  final bool isServerResetedFirstTime;
-  final bool isServerResetedSecondTime;
+  final bool isCertificateVerified;
+  final bool isServerRebooted;
   final CallbackDialogueBranching? installationDialoguePopUp;
 
   bool get isServerProviderApiKeyFilled => providerApiToken != null;
   bool get isServerTypeFilled => serverTypeIdentificator != null;
-  bool get isDnsProviderFilled => dnsApiToken != null;
-  bool get isBackupsProviderFilled => backblazeCredential != null;
+  bool get isDnsProviderFilled => dnsApiCredential != null;
   bool get isDomainSelected => serverDomain != null;
-  bool get isPrimaryUserFilled => rootUser != null;
   bool get isServerCreated => serverDetails != null;
 
   bool get isFullyInitialized =>
@@ -60,12 +53,12 @@ abstract class ServerInstallationState extends Equatable {
           .length];
 
   int get progressBar {
-    if (progress.index < 6) {
+    if (progress.index < 5) {
       return progress.index;
-    } else if (progress.index < 10) {
-      return 6;
+    } else if (progress.index < 8) {
+      return 5;
     } else {
-      return 7;
+      return 6;
     }
   }
 
@@ -74,13 +67,11 @@ abstract class ServerInstallationState extends Equatable {
       isServerProviderApiKeyFilled,
       isServerTypeFilled,
       isDnsProviderFilled,
-      isBackupsProviderFilled,
       isDomainSelected,
-      isPrimaryUserFilled,
       isServerCreated,
       isServerStarted,
-      isServerResetedFirstTime,
-      isServerResetedSecondTime,
+      isCertificateVerified,
+      isServerRebooted,
     ];
 
     return res;
@@ -97,17 +88,17 @@ class TimerState extends ServerInstallationNotFinished {
          providerApiToken: dataState.providerApiToken,
          serverTypeIdentificator: dataState.serverTypeIdentificator,
          serverLocation: dataState.serverLocation,
-         dnsApiToken: dataState.dnsApiToken,
-         backblazeCredential: dataState.backblazeCredential,
+         dnsApiCredential: dataState.dnsApiCredential,
          serverDomain: dataState.serverDomain,
-         rootUser: dataState.rootUser,
          serverDetails: dataState.serverDetails,
          isServerStarted: dataState.isServerStarted,
-         isServerResetedFirstTime: dataState.isServerResetedFirstTime,
-         isServerResetedSecondTime: dataState.isServerResetedSecondTime,
+         isCertificateVerified: dataState.isCertificateVerified,
+         isServerRebooted: dataState.isServerRebooted,
          dnsMatches: dataState.dnsMatches,
          installationDialoguePopUp: dataState.installationDialoguePopUp,
          customSshKey: dataState.customSshKey,
+         isWaitingForCertificate: dataState.isWaitingForCertificate,
+         certificateAttempts: dataState.certificateAttempts,
        );
 
   final ServerInstallationNotFinished dataState;
@@ -123,30 +114,28 @@ enum ServerSetupProgress {
   serverProviderFilled,
   serverTypeFilled,
   dnsProviderFilled,
-  backblazeFilled,
   domainFilled,
-  userFilled,
   serverCreated,
   serverStarted,
-  serverResetedFirstTime,
-  serverResetedSecondTime,
+  certificateVerified,
+  serverRebooted,
 }
 
 class ServerInstallationNotFinished extends ServerInstallationState {
   const ServerInstallationNotFinished({
     required super.isServerStarted,
-    required super.isServerResetedFirstTime,
-    required super.isServerResetedSecondTime,
+    required super.isCertificateVerified,
+    required super.isServerRebooted,
     required this.isLoading,
     required this.dnsMatches,
     required this.customSshKey,
+    this.isWaitingForCertificate = false,
+    this.certificateAttempts = 0,
     super.providerApiToken,
     super.serverLocation,
     super.serverTypeIdentificator,
-    super.dnsApiToken,
-    super.backblazeCredential,
+    super.dnsApiCredential,
     super.serverDomain,
-    super.rootUser,
     super.serverDetails,
     super.installationDialoguePopUp,
   });
@@ -155,16 +144,14 @@ class ServerInstallationNotFinished extends ServerInstallationState {
     final ServerInstallationWizardData data,
   ) : this(
         providerApiToken: data.serverProviderKey,
-        dnsApiToken: data.dnsProviderKey,
+        dnsApiCredential: data.dnsProviderCredential,
         serverDomain: data.serverDomain,
         serverTypeIdentificator: data.serverTypeIdentifier,
         serverLocation: data.serverLocation,
-        backblazeCredential: data.backupsCredential,
         serverDetails: data.serverDetails,
-        rootUser: data.rootUser,
         isServerStarted: data.isServerStarted,
-        isServerResetedFirstTime: data.isServerResetedFirstTime,
-        isServerResetedSecondTime: data.isServerResetedSecondTime,
+        isCertificateVerified: data.isCertificateVerified,
+        isServerRebooted: data.isServerRebooted,
         isLoading: data.isLoading,
         dnsMatches: null,
         customSshKey: null,
@@ -175,18 +162,28 @@ class ServerInstallationNotFinished extends ServerInstallationState {
   final Map<String, DnsRecordStatus>? dnsMatches;
   final String? customSshKey;
 
+  final bool isWaitingForCertificate;
+
+  final int certificateAttempts;
+
+  bool get isCertificateStalled =>
+      isWaitingForCertificate &&
+      certificateAttempts >=
+          ServerInstallationCubit.certificateAttemptsBeforePrompt;
+
   @override
   List<Object?> get props => [
     providerApiToken,
     serverTypeIdentificator,
     serverLocation,
-    dnsApiToken,
-    backblazeCredential,
+    dnsApiCredential,
     serverDomain,
-    rootUser,
     serverDetails,
     isServerStarted,
-    isServerResetedFirstTime,
+    isCertificateVerified,
+    isServerRebooted,
+    isWaitingForCertificate,
+    certificateAttempts,
     isLoading,
     dnsMatches,
     customSshKey,
@@ -197,46 +194,51 @@ class ServerInstallationNotFinished extends ServerInstallationState {
     final String? providerApiToken,
     final String? serverLocation,
     final String? serverTypeIdentificator,
-    final String? dnsApiToken,
-    final BackupsCredential? backblazeCredential,
+    final DnsProviderCredential? dnsApiCredential,
     final ServerDomain? serverDomain,
-    final User? rootUser,
     final ServerHostingDetails? serverDetails,
-    final bool? isServerStarted,
-    final bool? isServerResetedFirstTime,
-    final bool? isServerResetedSecondTime,
-    final bool? isLoading,
+    final ValueGetter<bool>? isServerStarted,
+    final ValueGetter<bool>? isCertificateVerified,
+    final ValueGetter<bool>? isServerRebooted,
+    final ValueGetter<bool>? isLoading,
     final Map<String, DnsRecordStatus>? dnsMatches,
     final CallbackDialogueBranching? installationDialoguePopUp,
     final String? customSshKey,
+    final ValueGetter<bool>? isWaitingForCertificate,
+    final int? certificateAttempts,
   }) => ServerInstallationNotFinished(
     providerApiToken: providerApiToken ?? this.providerApiToken,
     serverLocation: serverLocation ?? this.serverLocation,
     serverTypeIdentificator:
         serverTypeIdentificator ?? this.serverTypeIdentificator,
-    dnsApiToken: dnsApiToken ?? this.dnsApiToken,
-    backblazeCredential: backblazeCredential ?? this.backblazeCredential,
+    dnsApiCredential: dnsApiCredential ?? this.dnsApiCredential,
     serverDomain: serverDomain ?? this.serverDomain,
-    rootUser: rootUser ?? this.rootUser,
     serverDetails: serverDetails ?? this.serverDetails,
-    isServerStarted: isServerStarted ?? this.isServerStarted,
-    isServerResetedFirstTime:
-        isServerResetedFirstTime ?? this.isServerResetedFirstTime,
-    isServerResetedSecondTime:
-        isServerResetedSecondTime ?? this.isServerResetedSecondTime,
-    isLoading: isLoading ?? this.isLoading,
+    isServerStarted: isServerStarted != null
+        ? isServerStarted()
+        : this.isServerStarted,
+    isCertificateVerified: isCertificateVerified != null
+        ? isCertificateVerified()
+        : this.isCertificateVerified,
+    isServerRebooted: isServerRebooted != null
+        ? isServerRebooted()
+        : this.isServerRebooted,
+    isLoading: isLoading != null ? isLoading() : this.isLoading,
     dnsMatches: dnsMatches ?? this.dnsMatches,
     installationDialoguePopUp:
         installationDialoguePopUp ?? this.installationDialoguePopUp,
     customSshKey: customSshKey ?? this.customSshKey,
+    isWaitingForCertificate: isWaitingForCertificate != null
+        ? isWaitingForCertificate()
+        : this.isWaitingForCertificate,
+    certificateAttempts: certificateAttempts ?? this.certificateAttempts,
   );
 
   ServerInstallationFinished finish() => ServerInstallationFinished(
     providerApiToken: providerApiToken,
     serverLocation: serverLocation,
     serverTypeIdentificator: serverTypeIdentificator,
-    dnsApiToken: dnsApiToken ?? '',  // Empty string for .onion domains without DNS provider
-    backblazeCredential: backblazeCredential!,
+    dnsApiCredential: dnsApiCredential,
     serverDomain: serverDomain!,
     serverDetails: serverDetails!,
   );
@@ -248,14 +250,12 @@ class ServerInstallationEmpty extends ServerInstallationNotFinished {
         providerApiToken: null,
         serverLocation: null,
         serverTypeIdentificator: null,
-        dnsApiToken: null,
-        backblazeCredential: null,
+        dnsApiCredential: null,
         serverDomain: null,
-        rootUser: null,
         serverDetails: null,
         isServerStarted: false,
-        isServerResetedFirstTime: false,
-        isServerResetedSecondTime: false,
+        isCertificateVerified: false,
+        isServerRebooted: false,
         isLoading: false,
         dnsMatches: null,
         installationDialoguePopUp: null,
@@ -265,18 +265,17 @@ class ServerInstallationEmpty extends ServerInstallationNotFinished {
 
 class ServerInstallationFinished extends ServerInstallationState {
   const ServerInstallationFinished({
-    required String super.dnsApiToken,
-    required BackupsCredential super.backblazeCredential,
+    // This fork: null for a server the app reaches without a DNS provider of its own (.onion, a tunnel).
+    required super.dnsApiCredential,
     required ServerDomain super.serverDomain,
     required ServerHostingDetails super.serverDetails,
     super.providerApiToken,
     super.serverTypeIdentificator,
     super.serverLocation,
   }) : super(
-         rootUser: null,
          isServerStarted: true,
-         isServerResetedFirstTime: true,
-         isServerResetedSecondTime: true,
+         isCertificateVerified: true,
+         isServerRebooted: true,
          installationDialoguePopUp: null,
        );
 
@@ -285,13 +284,11 @@ class ServerInstallationFinished extends ServerInstallationState {
     providerApiToken,
     serverTypeIdentificator,
     serverLocation,
-    dnsApiToken,
-    backblazeCredential,
+    dnsApiCredential,
     serverDomain,
-    rootUser,
     serverDetails,
     isServerStarted,
-    isServerResetedFirstTime,
+    isCertificateVerified,
     installationDialoguePopUp,
   ];
 }
@@ -304,7 +301,6 @@ enum RecoveryStep {
   serverProviderToken,
   serverSelection,
   dnsProviderToken,
-  backblazeToken,
 }
 
 enum ServerRecoveryCapabilities { none, legacy, loginTokens }
@@ -318,15 +314,13 @@ class ServerInstallationRecovery extends ServerInstallationState {
     super.providerApiToken,
     super.serverTypeIdentificator,
     super.serverLocation,
-    super.dnsApiToken,
-    super.backblazeCredential,
+    super.dnsApiCredential,
     super.serverDomain,
     super.serverDetails,
   }) : super(
-         rootUser: null,
          isServerStarted: true,
-         isServerResetedFirstTime: true,
-         isServerResetedSecondTime: true,
+         isCertificateVerified: true,
+         isServerRebooted: true,
          installationDialoguePopUp: null,
        );
   final RecoveryStep currentStep;
@@ -337,13 +331,11 @@ class ServerInstallationRecovery extends ServerInstallationState {
     providerApiToken,
     serverTypeIdentificator,
     serverLocation,
-    dnsApiToken,
-    backblazeCredential,
+    dnsApiCredential,
     serverDomain,
-    rootUser,
     serverDetails,
     isServerStarted,
-    isServerResetedFirstTime,
+    isCertificateVerified,
     currentStep,
     installationDialoguePopUp,
   ];
@@ -352,8 +344,7 @@ class ServerInstallationRecovery extends ServerInstallationState {
     final String? providerApiToken,
     final String? serverLocation,
     final String? serverTypeIdentificator,
-    final String? dnsApiToken,
-    final BackupsCredential? backblazeCredential,
+    final DnsProviderCredential? dnsApiCredential,
     final ServerDomain? serverDomain,
     final ServerHostingDetails? serverDetails,
     final RecoveryStep? currentStep,
@@ -363,8 +354,7 @@ class ServerInstallationRecovery extends ServerInstallationState {
     serverLocation: serverLocation ?? this.serverLocation,
     serverTypeIdentificator:
         serverTypeIdentificator ?? this.serverTypeIdentificator,
-    dnsApiToken: dnsApiToken ?? this.dnsApiToken,
-    backblazeCredential: backblazeCredential ?? this.backblazeCredential,
+    dnsApiCredential: dnsApiCredential ?? this.dnsApiCredential,
     serverDomain: serverDomain ?? this.serverDomain,
     serverDetails: serverDetails ?? this.serverDetails,
     currentStep: currentStep ?? this.currentStep,
@@ -375,8 +365,7 @@ class ServerInstallationRecovery extends ServerInstallationState {
     providerApiToken: providerApiToken,
     serverLocation: serverLocation,
     serverTypeIdentificator: serverTypeIdentificator,
-    dnsApiToken: dnsApiToken ?? '',  // Empty string for .onion domains without DNS provider
-    backblazeCredential: backblazeCredential!,
+    dnsApiCredential: dnsApiCredential,
     serverDomain: serverDomain!,
     serverDetails: serverDetails!,
   );

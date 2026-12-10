@@ -1,23 +1,42 @@
 import 'package:selfprivacy/logic/api_maps/rest_maps/dns_providers/desec/desec_api.dart';
+import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
+import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
-import 'package:selfprivacy/logic/models/json/dns_providers/desec_dns_info.dart';
+import 'package:selfprivacy/logic/models/json/dns_providers/desec/desec_dns_info.dart';
 import 'package:selfprivacy/logic/models/json/dns_records.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
 class ApiAdapter {
-  ApiAdapter({final bool isWithToken = true, final String? token})
-    : _api = DesecApi(isWithToken: isWithToken, token: token ?? '');
+  ApiAdapter({
+    final bool isWithToken = true,
+    final String? token,
+    this.clientFactory,
+  }) : _api = DesecApi(
+         isWithToken: isWithToken,
+         token: token ?? '',
+         clientFactory: clientFactory,
+       );
 
-  DesecApi api({final bool getInitialized = true}) =>
-      getInitialized ? _api : DesecApi(isWithToken: false);
+  DesecApi api({final bool getInitialized = true}) => getInitialized
+      ? _api
+      : DesecApi(isWithToken: false, clientFactory: clientFactory);
 
   final DesecApi _api;
+  final RestApiClientFactory? clientFactory;
 }
 
 class DesecDnsProvider extends DnsProvider {
-  DesecDnsProvider() : _adapter = ApiAdapter(isWithToken: false);
-  DesecDnsProvider.load({required final bool isAuthorized, final String? token})
-    : _adapter = ApiAdapter(isWithToken: isAuthorized, token: token);
+  DesecDnsProvider({final RestApiClientFactory? clientFactory})
+    : _adapter = ApiAdapter(isWithToken: false, clientFactory: clientFactory);
+  DesecDnsProvider.load({
+    required final bool isAuthorized,
+    final String? token,
+    final RestApiClientFactory? clientFactory,
+  }) : _adapter = ApiAdapter(
+         isWithToken: isAuthorized,
+         token: token,
+         clientFactory: clientFactory,
+       );
 
   final ApiAdapter _adapter;
 
@@ -31,13 +50,11 @@ class DesecDnsProvider extends DnsProvider {
   String get howToRegister => 'how_fix_domain_desec';
 
   @override
-  Future<GenericResult<bool>> tryInitApiByToken(final String token) async {
+  Future<GenericResult<bool>> tryInitApiByToken(
+    final DnsProviderCredential credential,
+  ) {
     final api = _adapter.api(getInitialized: false);
-    final result = await api.isApiTokenValid(token);
-    if (!result.data || !result.success) {
-      return result;
-    }
-    return result;
+    return api.isApiTokenValid(credential.token);
   }
 
   @override
@@ -53,10 +70,9 @@ class DesecDnsProvider extends DnsProvider {
       );
     }
 
-    domains =
-        result.data
-            .map<ServerDomain>((final el) => el.toServerDomain())
-            .toList();
+    domains = result.data
+        .map<ServerDomain>((final el) => el.toServerDomain())
+        .toList();
 
     return GenericResult(success: true, data: domains);
   }
@@ -114,7 +130,13 @@ class DesecDnsProvider extends DnsProvider {
     final List<DnsRecord>? oldRecords,
   }) async {
     if (oldRecords != null) {
-      await removeDomainRecords(records: oldRecords, domain: domain);
+      final removed = await removeDomainRecords(
+        records: oldRecords,
+        domain: domain,
+      );
+      if (!removed.success) {
+        return removed;
+      }
     }
 
     final List<DesecDnsRecord> bulkRecords = [];
