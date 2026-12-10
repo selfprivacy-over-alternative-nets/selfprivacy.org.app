@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   copy:
-    if: github.repository == 'selfprivacy-over-alternative-nets/SelfPrivacy-Flutter-Ubuntu-and-Android-App-Over-Alternative-Nets'
+    if: github.repository == 'selfprivacy-over-alternative-nets/selfprivacy.org.app'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
