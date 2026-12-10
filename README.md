@@ -11,8 +11,9 @@ builds the server and this app together and includes this repository as a git su
 ## Compared with upstream
 
 The branch [`upstream-master`](https://github.com/selfprivacy-over-alternative-nets/selfprivacy.org.app/tree/upstream-master)
-holds SelfPrivacy's `master`. A [daily workflow](.github/workflows/upstream-master.yml) copies it from their GitHub mirror,
-[SelfPrivacy/selfprivacy](https://github.com/SelfPrivacy/selfprivacy).
+holds SelfPrivacy's `master`. A [workflow](.github/workflows/upstream-master.yml) copies it from their GitHub mirror,
+[SelfPrivacy/selfprivacy](https://github.com/SelfPrivacy/selfprivacy), on every push to `main`, once a week, and on demand
+(Actions → upstream-master → Run workflow).
 
 - [Our commits and file changes](https://github.com/selfprivacy-over-alternative-nets/selfprivacy.org.app/compare/upstream-master...main):
   everything on `main` since upstream commit `8b0aa795` (0.13.3), where this fork starts.
@@ -32,6 +33,6 @@ git log --oneline upstream/master..main                    # our commits
 git diff --stat upstream/master...main                     # our file changes
 ```
 
-If the daily copy fails, the run says why. For example, upstream rewrote its history, or it changed a workflow file, which
+If the copy fails, the run says why. For example, upstream rewrote its history, or it changed a workflow file, which
 the workflow's token may not push. Then update the branch by hand:
 `git fetch upstream && git push origin upstream/master:upstream-master`.
