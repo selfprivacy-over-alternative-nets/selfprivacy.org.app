@@ -286,7 +286,7 @@ class GraphQLTransport {
     );
 
     // This fork: a cold Tor circuit fails now and then; retry those, and give a query 30 s (fork_transport.dart).
-    final bool isOnion = ForkTransport.isOnion(domain);
+    final bool isOnion = ForkTransport.isOnion(_host);
     final Link transportLink = isOnion
         ? ForkTransport.onionRetryLink().concat(httpLink)
         : httpLink;

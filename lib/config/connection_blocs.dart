@@ -230,6 +230,7 @@ JobsCubit createJobsCubit(
           updateChannels: owner.updateChannels,
           credentialPolicy: owner.credentialPolicy,
           telemetry: owner.telemetry,
+          tor: owner.tor,
           services: owner.services,
           jobs: owner.jobs,
           volumes: owner.volumes,
@@ -246,6 +247,7 @@ JobsCubit createJobsCubit(
     connection.updateChannels.reconcileDraft();
     connection.credentialPolicy.reconcileDraft();
     connection.telemetry.reconcileDraft();
+    connection.tor.reconcileDraft();
   }
 
   return JobsCubit(
@@ -253,6 +255,7 @@ JobsCubit createJobsCubit(
     stageChange: (final change) => switch (change) {
       ServerSettingsJob() => connection.settings.stageChange(change),
       ChangeTelemetrySettingsJob() => connection.telemetry.stageChange(change),
+      ChangeTorSettingsJob() => connection.tor.stageChange(change),
       ChangeUpdateChannelJob() => connection.updateChannels.stageChange(change),
       ChangeCredentialPolicyJob() => connection.credentialPolicy.stageChange(
         change,

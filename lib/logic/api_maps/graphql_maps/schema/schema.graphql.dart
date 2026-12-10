@@ -1862,6 +1862,95 @@ class _CopyWithStubImpl$Input$SshMutationInput<TRes>
   call({String? username, String? sshKey}) => _res;
 }
 
+class Input$TorSettingsInput {
+  factory Input$TorSettingsInput({required bool enable}) =>
+      Input$TorSettingsInput._({r'enable': enable});
+
+  Input$TorSettingsInput._(this._$data);
+
+  factory Input$TorSettingsInput.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$enable = data['enable'];
+    result$data['enable'] = (l$enable as bool);
+    return Input$TorSettingsInput._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  bool get enable => (_$data['enable'] as bool);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$enable = enable;
+    result$data['enable'] = l$enable;
+    return result$data;
+  }
+
+  CopyWith$Input$TorSettingsInput<Input$TorSettingsInput> get copyWith =>
+      CopyWith$Input$TorSettingsInput(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Input$TorSettingsInput || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$enable = enable;
+    final lOther$enable = other.enable;
+    if (l$enable != lOther$enable) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$enable = enable;
+    return Object.hashAll([l$enable]);
+  }
+}
+
+abstract class CopyWith$Input$TorSettingsInput<TRes> {
+  factory CopyWith$Input$TorSettingsInput(
+    Input$TorSettingsInput instance,
+    TRes Function(Input$TorSettingsInput) then,
+  ) = _CopyWithImpl$Input$TorSettingsInput;
+
+  factory CopyWith$Input$TorSettingsInput.stub(TRes res) =
+      _CopyWithStubImpl$Input$TorSettingsInput;
+
+  TRes call({bool? enable});
+}
+
+class _CopyWithImpl$Input$TorSettingsInput<TRes>
+    implements CopyWith$Input$TorSettingsInput<TRes> {
+  _CopyWithImpl$Input$TorSettingsInput(this._instance, this._then);
+
+  final Input$TorSettingsInput _instance;
+
+  final TRes Function(Input$TorSettingsInput) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? enable = _undefined}) => _then(
+    Input$TorSettingsInput._({
+      ..._instance._$data,
+      if (enable != _undefined && enable != null) 'enable': (enable as bool),
+    }),
+  );
+}
+
+class _CopyWithStubImpl$Input$TorSettingsInput<TRes>
+    implements CopyWith$Input$TorSettingsInput<TRes> {
+  _CopyWithStubImpl$Input$TorSettingsInput(this._res);
+
+  TRes _res;
+
+  call({bool? enable}) => _res;
+}
+
 class Input$UseNewDeviceKeyInput {
   factory Input$UseNewDeviceKeyInput({
     required String key,
@@ -2900,6 +2989,7 @@ const possibleTypesMap = <String, Set<String>>{
     'SSHSettingsMutationReturn',
     'ServiceJobMutationReturn',
     'ServiceMutationReturn',
+    'TorSettingsMutationReturn',
     'TimezoneMutationReturn',
     'UserMutationReturn',
   },

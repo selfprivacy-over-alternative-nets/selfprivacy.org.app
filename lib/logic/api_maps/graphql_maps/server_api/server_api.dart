@@ -12,6 +12,7 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/schema.graphql.da
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/server_api.graphql.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/server_settings.graphql.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/services.graphql.dart';
+import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/tor.graphql.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/users.graphql.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/decode_server_mutation.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/require_server_api_data.dart';
@@ -36,6 +37,7 @@ import 'package:selfprivacy/logic/models/service.dart';
 import 'package:selfprivacy/logic/models/ssh_settings.dart';
 import 'package:selfprivacy/logic/models/system_settings.dart';
 import 'package:selfprivacy/logic/models/telemetry_settings.dart';
+import 'package:selfprivacy/logic/models/tor_settings.dart';
 import 'package:selfprivacy/logic/models/update_channels.dart';
 
 export 'package:selfprivacy/logic/api_maps/generic_result.dart';
@@ -48,6 +50,7 @@ part 'users_api.dart';
 part 'volume_api.dart';
 part 'logs_api.dart';
 part 'monitoring_api.dart';
+part 'tor_api.dart';
 
 enum ServerProbeResult { unreachable, untrustedCertificate, reachable }
 
@@ -60,7 +63,8 @@ class ServerApi extends GraphQLApiMap
         UsersApi,
         BackupsApi,
         LogsApi,
-        MonitoringApi {
+        MonitoringApi,
+        TorApi {
   ServerApi({required final GraphQLTransport transport}) : super(transport);
 
   bool get isWithToken => transport.isAuthenticated;

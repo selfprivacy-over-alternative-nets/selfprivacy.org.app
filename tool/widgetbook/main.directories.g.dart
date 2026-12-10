@@ -94,6 +94,8 @@ import 'use_cases/molecules/buttons/brand_fab.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_molecules_buttons_brand_fab;
 import 'use_cases/molecules/buttons/period_selector.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_molecules_buttons_period_selector;
+import 'use_cases/molecules/buttons/route_choice_button.dart'
+    as _asset_selfprivacy_tool_widgetbook_use_cases_molecules_buttons_route_choice_button;
 import 'use_cases/molecules/cards/animated_hidden_content_card.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_animated_hidden_content_card;
 import 'use_cases/molecules/cards/chart_card.dart'
@@ -204,6 +206,8 @@ import 'use_cases/organisms/modals/new_ssh_key_modal.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_new_ssh_key_modal;
 import 'use_cases/organisms/modals/qr_modal.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_qr_modal;
+import 'use_cases/organisms/modals/route_choice_sheet.dart'
+    as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_route_choice_sheet;
 import 'use_cases/organisms/storage_list_items/consumption_list_item.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_storage_list_items_consumption_list_item;
 import 'use_cases/organisms/storage_list_items/server_storage_list_item.dart'
@@ -1544,6 +1548,23 @@ final directories = <_widgetbook.WidgetbookNode>[
                 builder:
                     _asset_selfprivacy_tool_widgetbook_use_cases_molecules_buttons_period_selector
                         .periodSelectorMonth,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'RouteChoiceButton',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Internet',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_buttons_route_choice_button
+                        .routeChoiceButtonInternet,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Tor',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_buttons_route_choice_button
+                        .routeChoiceButtonTor,
               ),
             ],
           ),
@@ -2951,6 +2972,23 @@ final directories = <_widgetbook.WidgetbookNode>[
                 builder:
                     _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_qr_modal
                         .qrModalDefault,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'RouteChoiceSheet',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Internet',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_route_choice_sheet
+                        .routeChoiceSheetInternet,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Tor',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_route_choice_sheet
+                        .routeChoiceSheetTor,
               ),
             ],
           ),

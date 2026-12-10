@@ -6,6 +6,7 @@ import 'package:selfprivacy/logic/connection/repositories/jobs_repository.dart';
 import 'package:selfprivacy/logic/connection/repositories/services_repository.dart';
 import 'package:selfprivacy/logic/connection/repositories/settings_repository.dart';
 import 'package:selfprivacy/logic/connection/repositories/telemetry_repository.dart';
+import 'package:selfprivacy/logic/connection/repositories/tor_repository.dart';
 import 'package:selfprivacy/logic/connection/repositories/update_channels_repository.dart';
 import 'package:selfprivacy/logic/connection/repositories/users_repository.dart';
 import 'package:selfprivacy/logic/connection/repositories/volumes_repository.dart';
@@ -34,6 +35,7 @@ OperationStep configurationStep(
     ChangeCredentialPolicyJob() => 'jobs.change_credential_policy',
     ChangeTelemetrySettingsJob() => 'jobs.change_telemetry_settings',
     ChangeSshSettingsJob() => 'jobs.change_ssh_settings',
+    ChangeTorSettingsJob() => 'jobs.change_tor_settings',
     ChangeAutoUpgradeSettingsJob() => 'jobs.change_auto_upgrade_settings',
     ChangeServiceConfiguration() => 'jobs.change_service_settings',
     ServiceToggleJob(:final needToTurnOn) =>
@@ -103,6 +105,7 @@ class ApplyChangesOperation {
     required final UpdateChannelsRepository updateChannels,
     required final CredentialPolicyRepository credentialPolicy,
     required final TelemetryRepository telemetry,
+    required final TorRepository tor,
     required final ServicesRepository services,
     required final JobsRepository jobs,
     required final VolumesRepository volumes,
@@ -114,6 +117,7 @@ class ApplyChangesOperation {
        _updateChannels = updateChannels,
        _credentialPolicy = credentialPolicy,
        _telemetry = telemetry,
+       _tor = tor,
        _services = services,
        _jobs = jobs,
        _volumes = volumes,
@@ -126,6 +130,7 @@ class ApplyChangesOperation {
   final UpdateChannelsRepository _updateChannels;
   final CredentialPolicyRepository _credentialPolicy;
   final TelemetryRepository _telemetry;
+  final TorRepository _tor;
   final ServicesRepository _services;
   final JobsRepository _jobs;
   final VolumesRepository _volumes;
@@ -275,6 +280,7 @@ class ApplyChangesOperation {
       ChangeSshSettingsJob(:final enable) => _settings.setSshSettings(
         enable: enable,
       ),
+      ChangeTorSettingsJob(:final enable) => _tor.setEnabled(enable: enable),
       ChangeServiceConfiguration(:final serviceId, :final settings) =>
         _services.setConfiguration(serviceId, settings),
       CollectNixGarbageJob() => _jobs.collectNixGarbage(),

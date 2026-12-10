@@ -13,6 +13,12 @@ class SshSettingChanged extends ServerSettingsEvent {
   final bool enabled;
 }
 
+/// This fork: Tor on the server (lib/logic/models/tor_settings.dart).
+class TorSettingChanged extends ServerSettingsEvent {
+  const TorSettingChanged({required this.enabled});
+  final bool enabled;
+}
+
 class AutoUpgradeChanged extends ServerSettingsEvent {
   const AutoUpgradeChanged({required this.enabled});
   final bool enabled;

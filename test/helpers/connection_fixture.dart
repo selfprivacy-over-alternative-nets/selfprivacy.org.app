@@ -19,6 +19,7 @@ ApplyChangesOperation configurationOperation(
   updateChannels: connection.updateChannels,
   credentialPolicy: connection.credentialPolicy,
   telemetry: connection.telemetry,
+  tor: connection.tor,
   services: connection.services,
   jobs: connection.jobs,
   volumes: connection.volumes,

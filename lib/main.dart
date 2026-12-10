@@ -13,6 +13,7 @@ import 'package:selfprivacy/config/licenses.dart';
 import 'package:selfprivacy/config/localization.dart';
 import 'package:selfprivacy/config/preferences_repository/datasources/preferences_hive_datasource.dart';
 import 'package:selfprivacy/config/preferences_repository/inherited_preferences_repository.dart';
+import 'package:selfprivacy/logic/api_maps/fork_routes.dart';
 import 'package:selfprivacy/logic/connection/server_connection_hub.dart';
 import 'package:selfprivacy/ui/pages/errors/failed_to_init_secure_storage.dart';
 import 'package:selfprivacy/ui/router/router.dart';
@@ -40,6 +41,8 @@ void main() async {
     // so that its first request goes there and not to a server saved by an earlier build (fork_dev_setup.dart).
     await getItSetup(startConnections: false);
     await ForkDevSetup.run();
+    // This fork: the way to each server this device chose, Internet or Tor, before the first request (fork_routes.dart)
+    ForkRoutes.load();
     getIt<ServerConnectionHub>().start();
   } on PlatformException catch (e) {
     runApp(FailedToInitSecureStorageScreen(e: e));

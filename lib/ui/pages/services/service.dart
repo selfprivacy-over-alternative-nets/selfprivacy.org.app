@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
+import 'package:selfprivacy/logic/api_maps/fork_routes.dart';
 import 'package:selfprivacy/logic/bloc/services/services_bloc.dart';
 import 'package:selfprivacy/logic/bloc/volumes/volumes_bloc.dart';
+import 'package:selfprivacy/logic/cubit/app_readiness/app_readiness_cubit.dart';
 import 'package:selfprivacy/logic/cubit/client_jobs/client_jobs_cubit.dart';
 import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/logic/models/service.dart';
@@ -50,6 +52,15 @@ class _ServicePageState extends State<ServicePage> {
         .watch<ServicesBloc>()
         .state
         .isServiceLocked(service.id);
+
+    // This fork: over Tor, the service's own onion address where it has one; else its link, "internet only"
+    // (fork_routes.dart)
+    final String domain = context.select(
+      (final AppReadinessCubit cubit) => cubit.state.domain,
+    );
+    final String? onionUrl = ForkRoutes.serviceOnionUrl(domain, service.id);
+    final String? url = onionUrl ?? service.url;
+    final bool internetOnly = ForkRoutes.viaTor(domain) && onionUrl == null;
 
     final bool isRestartingEnabled = !serviceDisabled && !serviceLocked;
     final bool isMovingEnabled =
@@ -99,12 +110,12 @@ class _ServicePageState extends State<ServicePage> {
         if (service.isInstalled) ...[
           ServiceStatusCard(status: service.status),
           const SizedBox(height: 16),
-          if (service.url != null && !serviceDisabled) ...[
+          if (url != null && !serviceDisabled) ...[
             ListTile(
               iconColor: Theme.of(context).colorScheme.onSurface,
-              onTap: () => launchURL(service.url!),
+              onTap: () => launchURL(url),
               onLongPress: () async {
-                await PlatformAdapter.setClipboard(service.url!);
+                await PlatformAdapter.setClipboard(url);
                 getIt<NavigationService>().showSnackBar(
                   'basis.copied_to_clipboard'.tr(),
                 );
@@ -115,7 +126,10 @@ class _ServicePageState extends State<ServicePage> {
                 style: enabledTitleStyle,
               ),
               subtitle: Text(
-                service.url!.replaceAll('https://', ''),
+                url.replaceAll('https://', '') +
+                    (internetOnly
+                        ? ' · ${context.tr('tor_route.internet_only')}'
+                        : ''),
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ),

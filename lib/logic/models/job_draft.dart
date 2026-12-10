@@ -219,6 +219,17 @@ class ChangeSshSettingsJob extends ServerSettingsJob {
   List<Object> get props => [...super.props, enable];
 }
 
+/// This fork: Tor on the server, switched in Server ▸ Settings (lib/logic/models/tor_settings.dart).
+class ChangeTorSettingsJob extends ReplaceableJobDraft {
+  ChangeTorSettingsJob({required this.enable, super.id})
+    : super(title: 'jobs.change_tor_settings'.tr());
+
+  final bool enable;
+
+  @override
+  List<Object> get props => [...super.props, enable];
+}
+
 class ChangeServiceConfiguration extends ReplaceableJobDraft {
   ChangeServiceConfiguration({
     required this.serviceId,

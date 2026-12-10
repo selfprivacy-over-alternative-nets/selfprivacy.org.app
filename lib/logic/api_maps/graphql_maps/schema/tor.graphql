@@ -1,0 +1,30 @@
+# This fork (selfprivacy-over-alternative-nets): Tor, the second way to a server (lib/logic/api_maps/fork_routes.dart).
+# A query of its own, not a field of upstream's SystemSettings or AllServices: an API without Tor (upstream's, or an older
+# one of ours) refuses only this query, and the app then shows nothing of Tor.
+
+query TorSettings {
+  system {
+    settings {
+      tor {
+        enable
+        onionAddress
+      }
+    }
+  }
+  services {
+    allServices {
+      id
+      onionUrl
+    }
+  }
+}
+
+mutation ChangeTorSettings($settings: TorSettingsInput!) {
+  system {
+    changeTorSettings(settings: $settings) {
+      ...basicMutationReturnFields
+      enable
+      onionAddress
+    }
+  }
+}

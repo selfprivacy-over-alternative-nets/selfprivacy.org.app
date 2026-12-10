@@ -6,6 +6,7 @@ class BrandHeader extends StatelessWidget implements PreferredSizeWidget {
     this.title = '',
     this.hasBackButton = false,
     this.onBackButtonPressed,
+    this.actions,
   });
 
   @override
@@ -14,6 +15,7 @@ class BrandHeader extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final bool hasBackButton;
   final VoidCallback? onBackButtonPressed;
+  final List<Widget>? actions;
 
   @override
   Widget build(final BuildContext context) => AppBar(
@@ -25,5 +27,6 @@ class BrandHeader extends StatelessWidget implements PreferredSizeWidget {
             onPressed: onBackButtonPressed ?? () => Navigator.of(context).pop(),
           )
         : null,
+    actions: actions,
   );
 }

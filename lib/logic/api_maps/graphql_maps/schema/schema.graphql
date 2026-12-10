@@ -522,6 +522,9 @@ type Service {
   backupDescription: String!
   status: ServiceStatusEnum!
   url: String
+
+  """The service over Tor: its own onion address, while Tor is on and its `onion` setting is on."""
+  onionUrl: String
   license: [LicenseType!]!
   homepage: String
   sourcePage: String
@@ -699,6 +702,9 @@ type SystemMutations {
   changeAutoUpgradeSettings(settings: AutoUpgradeSettingsInput!): AutoUpgradeSettingsMutationReturn!
   changeOpenTelemetrySettings(settings: OpenTelemetrySettingsInput!): OpenTelemetrySettingsMutationReturn!
   changeSshSettings(settings: SSHSettingsInput!): SSHSettingsMutationReturn!
+
+  """Make the server reachable over Tor too, or not. Takes effect with the next system rebuild."""
+  changeTorSettings(settings: TorSettingsInput!): TorSettingsMutationReturn!
   runSystemRebuild: GenericJobMutationReturn!
   runSystemRollback: GenericMutationReturn!
   runSystemUpgrade: GenericJobMutationReturn!
@@ -719,11 +725,34 @@ type SystemSettings {
   openTelemetry: OpenTelemetrySettings!
   ssh: SshSettings!
   timezone: String!
+  tor: TorSettings!
 }
 
 type SystemUpdatesInfo {
   currentChannel: UpdateChannel!
   channels: [UpdateChannel!]!
+}
+
+"""Tor: whether the server is reachable over Tor too, and the API's onion address"""
+type TorSettings {
+  enable: Boolean!
+
+  """The API's onion address while Tor is on and Tor has made it; null otherwise."""
+  onionAddress: String
+}
+
+"""Input type for Tor settings"""
+input TorSettingsInput {
+  enable: Boolean!
+}
+
+"""A return type for after changing Tor settings"""
+type TorSettingsMutationReturn implements MutationReturnInterface {
+  success: Boolean!
+  message: String!
+  code: Int!
+  enable: Boolean!
+  onionAddress: String
 }
 
 type TimezoneMutationReturn implements MutationReturnInterface {

@@ -98,6 +98,7 @@ void main() {
       'AllBackupSnapshots',
       'GetServerDiskVolumes',
       'AllServices',
+      'TorSettings',
     });
     expect(
       state.users.value.data!.map((final user) => user.login),
@@ -233,6 +234,7 @@ void main() {
       'updateChannels': 600,
       'credentialPolicy': 600,
       'telemetry': 600,
+      'tor': 600,
     };
     expect(state.stores.map((final store) => store.name), intervals.keys);
     for (final store in state.stores) {

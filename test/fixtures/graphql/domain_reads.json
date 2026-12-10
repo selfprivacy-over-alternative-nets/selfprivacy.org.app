@@ -588,5 +588,29 @@
         }
       ]
     }
+  },
+  "TorSettings": {
+    "__typename": "Query",
+    "system": {
+      "__typename": "System",
+      "settings": {
+        "__typename": "SystemSettings",
+        "tor": {
+          "__typename": "TorSettings",
+          "enable": true,
+          "onionAddress": "exampleexampleexampleexampleexampleexampleexampleexample.onion"
+        }
+      }
+    },
+    "services": {
+      "__typename": "Services",
+      "allServices": [
+        {
+          "__typename": "Service",
+          "id": "example-app",
+          "onionUrl": null
+        }
+      ]
+    }
   }
 }

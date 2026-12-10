@@ -10,6 +10,7 @@ import 'package:selfprivacy/logic/models/credential_policy.dart';
 import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/logic/models/system_settings.dart';
 import 'package:selfprivacy/logic/models/telemetry_settings.dart';
+import 'package:selfprivacy/logic/models/tor_settings.dart';
 import 'package:selfprivacy/logic/models/update_channels.dart';
 
 part 'server_settings_event.dart';
@@ -38,6 +39,7 @@ class ServerSettingsBloc
       connection.telemetry.changes.listen(
         (_) => add(const _SettingsObserved()),
       ),
+      connection.tor.changes.listen((_) => add(const _SettingsObserved())),
       connection.changeDraft.changes.listen(
         (_) => add(const _SettingsObserved()),
       ),
@@ -62,6 +64,8 @@ class ServerSettingsBloc
     final JobDraft? change = switch (event) {
       SshSettingChanged(:final enabled) when current.canEditSettings =>
         ChangeSshSettingsJob(enable: enabled),
+      TorSettingChanged(:final enabled) when current.canEditTor =>
+        ChangeTorSettingsJob(enable: enabled),
       AutoUpgradeChanged(:final enabled) when current.canEditSettings =>
         ChangeAutoUpgradeSettingsJob(
           enable: enabled,
@@ -89,6 +93,7 @@ class ServerSettingsBloc
     final staged = switch (change) {
       ServerSettingsJob() => _connection.settings.stageChange(change),
       ChangeTelemetrySettingsJob() => _connection.telemetry.stageChange(change),
+      ChangeTorSettingsJob() => _connection.tor.stageChange(change),
       ChangeUpdateChannelJob() => _connection.updateChannels.stageChange(
         change,
       ),
@@ -117,6 +122,7 @@ class ServerSettingsBloc
       _connection.updateChannels.refresh(force: true),
       _connection.credentialPolicy.refresh(force: true),
       _connection.telemetry.refresh(force: true),
+      _connection.tor.refresh(force: true),
     ]);
   }
 

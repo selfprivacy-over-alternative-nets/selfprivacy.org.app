@@ -15,6 +15,7 @@ import 'package:selfprivacy/logic/models/json/server_job.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 import 'package:selfprivacy/logic/models/system_settings.dart';
 import 'package:selfprivacy/logic/models/telemetry_settings.dart';
+import 'package:selfprivacy/logic/models/tor_settings.dart';
 import 'package:selfprivacy/logic/models/update_channels.dart';
 
 /// Owns the stores for one server, but does not own its API transport.
@@ -121,6 +122,14 @@ class ServerStateCache {
       refreshSeconds: 600,
       requiredApiVersion: '>=3.9.0',
     );
+    // This fork: Tor. Our API has it from 3.9.2; an API of that age without Tor (upstream's) answers
+    // TorSettings.unsupported(), so the switch and the top-right icon stay away there.
+    tor = domain(
+      name: 'tor',
+      fetch: () => api().getTorSettings(),
+      refreshSeconds: 600,
+      requiredApiVersion: '>=3.9.0',
+    );
     stores = List.unmodifiable([apiVersion, ..._constraints.keys]);
     final names = stores.map((final store) => store.name).toSet();
     final unknownOverrides = staleAfterOverrides.keys.toSet().difference(names);
@@ -144,6 +153,7 @@ class ServerStateCache {
   late final DomainStore<UpdateChannels> updateChannels;
   late final DomainStore<CredentialPolicy> credentialPolicy;
   late final DomainStore<TelemetrySettings> telemetry;
+  late final DomainStore<TorSettings> tor;
 
   /// Read-only registry for refresh, invalidation and lifecycle operations.
   /// Supply pushed data through the typed domain fields.

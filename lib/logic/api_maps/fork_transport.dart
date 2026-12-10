@@ -4,6 +4,7 @@
 import 'dart:io';
 
 import 'package:graphql_flutter/graphql_flutter.dart';
+import 'package:selfprivacy/logic/api_maps/fork_routes.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:socks5_proxy/socks_client.dart';
 
@@ -12,7 +13,8 @@ import 'package:socks5_proxy/socks_client.dart';
 /// lines only.
 ///
 /// * **Tor**: a `.onion` domain is dialled as is (no `api.` prefix) through the local SOCKS5 proxy (Tor on Linux, Orbot
-///   on Android; port 9050, or `--dart-define=SOCKS_PORT=<port>`). Its certificate is self-signed: the onion address
+///   on Android; port 9050, or `--dart-define=SOCKS_PORT=<port>`) — and so is the onion address a server with a public
+///   name told the app, when this device chose Tor for it ([ForkRoutes]). Its certificate is self-signed: the onion address
 ///   itself authenticates the server. One warm client per onion address, so later requests reuse the slow-to-build
 ///   circuit; queries get 30 s instead of 5 s and transient network failures are retried ([onionRetryLink]).
 /// * **A developer build for one server** (`--dart-define=HTTPS_DOMAIN=<domain>`, made by dev-dashboard's `./dash app`,
@@ -44,8 +46,13 @@ abstract final class ForkTransport {
       (domain.provider == DnsProviderType.unknown ||
           isOnion(domain.domainName));
 
-  /// The host that serves the API of the server at [domain].
+  /// The host that serves the API of the server at [domain]: its onion address when this device goes there over Tor
+  /// ([ForkRoutes]), else the domain itself (a .onion server, HTTPS_APEX) or upstream's `api.<domain>`.
   static String apiHost(final String? domain) =>
+      ForkRoutes.torHost(domain) ?? internetHost(domain);
+
+  /// The host that serves the API of the server at [domain] the usual way (not over a learnt onion address).
+  static String internetHost(final String? domain) =>
       isOnion(domain) || httpsApex ? '$domain' : 'api.$domain';
 
   static final Map<String, HttpClient> _clients = {};

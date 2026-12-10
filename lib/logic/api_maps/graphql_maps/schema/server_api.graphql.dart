@@ -76,6 +76,11 @@ class Fragment$basicMutationReturnFields {
           json,
         );
 
+      case "TorSettingsMutationReturn":
+        return Fragment$basicMutationReturnFields$$TorSettingsMutationReturn.fromJson(
+          json,
+        );
+
       case "TimezoneMutationReturn":
         return Fragment$basicMutationReturnFields$$TimezoneMutationReturn.fromJson(
           json,
@@ -220,6 +225,10 @@ extension UtilityExtension$Fragment$basicMutationReturnFields
     )
     serviceMutationReturn,
     required _T Function(
+      Fragment$basicMutationReturnFields$$TorSettingsMutationReturn,
+    )
+    torSettingsMutationReturn,
+    required _T Function(
       Fragment$basicMutationReturnFields$$TimezoneMutationReturn,
     )
     timezoneMutationReturn,
@@ -292,6 +301,11 @@ extension UtilityExtension$Fragment$basicMutationReturnFields
           this as Fragment$basicMutationReturnFields$$ServiceMutationReturn,
         );
 
+      case "TorSettingsMutationReturn":
+        return torSettingsMutationReturn(
+          this as Fragment$basicMutationReturnFields$$TorSettingsMutationReturn,
+        );
+
       case "TimezoneMutationReturn":
         return timezoneMutationReturn(
           this as Fragment$basicMutationReturnFields$$TimezoneMutationReturn,
@@ -340,6 +354,8 @@ extension UtilityExtension$Fragment$basicMutationReturnFields
     serviceJobMutationReturn,
     _T Function(Fragment$basicMutationReturnFields$$ServiceMutationReturn)?
     serviceMutationReturn,
+    _T Function(Fragment$basicMutationReturnFields$$TorSettingsMutationReturn)?
+    torSettingsMutationReturn,
     _T Function(Fragment$basicMutationReturnFields$$TimezoneMutationReturn)?
     timezoneMutationReturn,
     _T Function(Fragment$basicMutationReturnFields$$UserMutationReturn)?
@@ -458,6 +474,16 @@ extension UtilityExtension$Fragment$basicMutationReturnFields
         if (serviceMutationReturn != null) {
           return serviceMutationReturn(
             this as Fragment$basicMutationReturnFields$$ServiceMutationReturn,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "TorSettingsMutationReturn":
+        if (torSettingsMutationReturn != null) {
+          return torSettingsMutationReturn(
+            this
+                as Fragment$basicMutationReturnFields$$TorSettingsMutationReturn,
           );
         } else {
           return orElse();
@@ -2720,6 +2746,181 @@ class _CopyWithStubImpl$Fragment$basicMutationReturnFields$$ServiceMutationRetur
           TRes
         > {
   _CopyWithStubImpl$Fragment$basicMutationReturnFields$$ServiceMutationReturn(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({int? code, String? message, bool? success, String? $__typename}) =>
+      _res;
+}
+
+class Fragment$basicMutationReturnFields$$TorSettingsMutationReturn
+    implements Fragment$basicMutationReturnFields {
+  Fragment$basicMutationReturnFields$$TorSettingsMutationReturn({
+    required this.code,
+    required this.message,
+    required this.success,
+    this.$__typename = 'TorSettingsMutationReturn',
+  });
+
+  factory Fragment$basicMutationReturnFields$$TorSettingsMutationReturn.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$code = json['code'];
+    final l$message = json['message'];
+    final l$success = json['success'];
+    final l$$__typename = json['__typename'];
+    return Fragment$basicMutationReturnFields$$TorSettingsMutationReturn(
+      code: (l$code as int),
+      message: (l$message as String),
+      success: (l$success as bool),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int code;
+
+  final String message;
+
+  final bool success;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$code = code;
+    _resultData['code'] = l$code;
+    final l$message = message;
+    _resultData['message'] = l$message;
+    final l$success = success;
+    _resultData['success'] = l$success;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$code = code;
+    final l$message = message;
+    final l$success = success;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$code, l$message, l$success, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Fragment$basicMutationReturnFields$$TorSettingsMutationReturn ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$code = code;
+    final lOther$code = other.code;
+    if (l$code != lOther$code) {
+      return false;
+    }
+    final l$message = message;
+    final lOther$message = other.message;
+    if (l$message != lOther$message) {
+      return false;
+    }
+    final l$success = success;
+    final lOther$success = other.success;
+    if (l$success != lOther$success) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn
+    on Fragment$basicMutationReturnFields$$TorSettingsMutationReturn {
+  CopyWith$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn<
+    Fragment$basicMutationReturnFields$$TorSettingsMutationReturn
+  >
+  get copyWith =>
+      CopyWith$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn<
+  TRes
+> {
+  factory CopyWith$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn(
+    Fragment$basicMutationReturnFields$$TorSettingsMutationReturn instance,
+    TRes Function(Fragment$basicMutationReturnFields$$TorSettingsMutationReturn)
+    then,
+  ) = _CopyWithImpl$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn;
+
+  factory CopyWith$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn;
+
+  TRes call({int? code, String? message, bool? success, String? $__typename});
+}
+
+class _CopyWithImpl$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn<
+  TRes
+>
+    implements
+        CopyWith$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn<
+          TRes
+        > {
+  _CopyWithImpl$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn(
+    this._instance,
+    this._then,
+  );
+
+  final Fragment$basicMutationReturnFields$$TorSettingsMutationReturn _instance;
+
+  final TRes Function(
+    Fragment$basicMutationReturnFields$$TorSettingsMutationReturn,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? code = _undefined,
+    Object? message = _undefined,
+    Object? success = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Fragment$basicMutationReturnFields$$TorSettingsMutationReturn(
+      code: code == _undefined || code == null ? _instance.code : (code as int),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      success: success == _undefined || success == null
+          ? _instance.success
+          : (success as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn<
+  TRes
+>
+    implements
+        CopyWith$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn<
+          TRes
+        > {
+  _CopyWithStubImpl$Fragment$basicMutationReturnFields$$TorSettingsMutationReturn(
     this._res,
   );
 

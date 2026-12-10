@@ -14,6 +14,7 @@ import 'package:selfprivacy/ui/molecules/cards/not_ready_card.dart';
 import 'package:selfprivacy/ui/molecules/cards/providers_page_card.dart';
 import 'package:selfprivacy/ui/molecules/cards/server_outdated_card.dart';
 import 'package:selfprivacy/ui/organisms/headers/brand_header.dart';
+import 'package:selfprivacy/ui/pages/server/server_route_choice.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 import 'package:selfprivacy/utils/breakpoints.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -78,7 +79,11 @@ class _ProvidersPageState extends State<ProvidersPage> {
 
     return Scaffold(
       appBar: Breakpoints.small.isActive(context)
-          ? BrandHeader(title: context.tr('basis.providers_title'))
+          ? BrandHeader(
+              title: context.tr('basis.providers_title'),
+              // This fork: Internet or Tor, for a server with both
+              actions: const [ServerRouteChoice()],
+            )
           : null,
       body: ListView(
         padding: paddingH16V0,

@@ -6,6 +6,7 @@ sealed class ServerSettingsState extends Equatable {
     this.channels = const CachedValue(),
     this.policy = const CachedValue(),
     this.telemetry = const CachedValue(),
+    this.tor = const CachedValue(),
     final List<JobDraft> draft = const [],
   }) : draft = List.unmodifiable(draft);
 
@@ -19,6 +20,7 @@ sealed class ServerSettingsState extends Equatable {
     final channels = connection.updateChannels.value;
     final policy = connection.credentialPolicy.value;
     final telemetry = connection.telemetry.value;
+    final tor = connection.tor.value;
     final draft = connection.changeDraft.value;
     if (connection.operations.hasPendingConfiguration) {
       return ServerSettingsApplying(
@@ -26,6 +28,7 @@ sealed class ServerSettingsState extends Equatable {
         channels: channels,
         policy: policy,
         telemetry: telemetry,
+        tor: tor,
         draft: draft,
       );
     }
@@ -44,6 +47,7 @@ sealed class ServerSettingsState extends Equatable {
         channels: channels,
         policy: policy,
         telemetry: telemetry,
+        tor: tor,
         draft: draft,
       );
     }
@@ -57,6 +61,7 @@ sealed class ServerSettingsState extends Equatable {
         channels: channels,
         policy: policy,
         telemetry: telemetry,
+        tor: tor,
         draft: draft,
       );
     }
@@ -65,6 +70,7 @@ sealed class ServerSettingsState extends Equatable {
       channels: channels,
       policy: policy,
       telemetry: telemetry,
+      tor: tor,
       draft: draft,
     );
   }
@@ -73,6 +79,7 @@ sealed class ServerSettingsState extends Equatable {
   final CachedValue<UpdateChannels> channels;
   final CachedValue<CredentialPolicy> policy;
   final CachedValue<TelemetrySettings> telemetry;
+  final CachedValue<TorSettings> tor;
   final List<JobDraft> draft;
 
   bool get canEditSettings =>
@@ -91,6 +98,12 @@ sealed class ServerSettingsState extends Equatable {
       this is ServerSettingsReady &&
       telemetry.support == DomainSupport.supported &&
       telemetry.data != null;
+
+  /// This fork: the server has Tor (its API knows it), so Server ▸ Settings shows its switch.
+  bool get hasTor => tor.data?.supported ?? false;
+  bool get canEditTor => this is ServerSettingsReady && hasTor;
+  bool? get torEnabled =>
+      pending<ChangeTorSettingsJob>()?.enable ?? tor.data?.enable;
   CredentialPolicy? get credentialPolicy =>
       pending<ChangeCredentialPolicyJob>()?.policy ?? policy.data;
   T? pending<T extends JobDraft>() => draft.whereType<T>().firstOrNull;
@@ -110,7 +123,14 @@ sealed class ServerSettingsState extends Equatable {
       channels.data?.currentChannel.name;
 
   @override
-  List<Object?> get props => [settings, channels, policy, telemetry, draft];
+  List<Object?> get props => [
+    settings,
+    channels,
+    policy,
+    telemetry,
+    tor,
+    draft,
+  ];
 }
 
 final class ServerSettingsLoading extends ServerSettingsState {
@@ -119,6 +139,7 @@ final class ServerSettingsLoading extends ServerSettingsState {
     required super.channels,
     super.policy,
     super.telemetry,
+    super.tor,
     super.draft,
   });
 }
@@ -129,6 +150,7 @@ final class ServerSettingsReady extends ServerSettingsState {
     required super.channels,
     super.policy,
     super.telemetry,
+    super.tor,
     super.draft,
   });
 }
@@ -139,6 +161,7 @@ final class ServerSettingsApplying extends ServerSettingsState {
     required super.channels,
     super.policy,
     super.telemetry,
+    super.tor,
     super.draft,
   });
 }
@@ -149,6 +172,7 @@ final class ServerSettingsUnavailable extends ServerSettingsState {
     required super.channels,
     super.policy,
     super.telemetry,
+    super.tor,
     super.draft,
   });
 }

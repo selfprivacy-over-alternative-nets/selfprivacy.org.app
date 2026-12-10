@@ -319,6 +319,16 @@
         },
         "enable_ssh": "Enable SSH",
         "enable_ssh_hint": "Allow SSH access to the server",
+        "tor": {
+            "title": "Onion service (Tor)",
+            "hint": "Also reachable over Tor, at an onion address of its own",
+            "copy": "Copy the onion address",
+            "no_address_yet": "The onion address comes with the rebuild: Tor makes it at its first start (a minute).",
+            "only_way": "Tor is this server's only way in: it stays on.",
+            "off_over_tor_title": "Switch Tor off?",
+            "off_over_tor": "This device reaches the server over Tor now. Once the change is applied, the app goes over the internet; if that way does not work, the app cannot reach the server any more.",
+            "switch_off": "Switch off"
+        },
         "timezone_search_bar": "City, time zone or GMT offset",
         "server_id": "Server ID",
         "status": "Status",
@@ -871,6 +881,7 @@
         "change_credential_policy": "Change minimum sign-in credentials",
         "change_telemetry_settings": "Change telemetry settings",
         "change_ssh_settings": "Change SSH settings",
+        "change_tor_settings": "Change Tor settings",
         "update_dns_records": "Update DNS records",
         "dns_records_did_not_change": "No changes needed",
         "dns_records_changed": "DNS records updated",
@@ -962,5 +973,17 @@
         "title": "Troubleshooting",
         "configuration_switch_logs": "Configuration switch logs",
         "configuration_switch_logs_description": "View logs from applying the server configuration."
+    },
+    "tor_route": {
+        "title": "Reach this server over",
+        "internet": "Internet",
+        "tor": "Tor",
+        "now_internet": "This server is reached over the internet",
+        "now_tor": "This server is reached over Tor",
+        "device_looking": "Looking for Tor on this device…",
+        "device_tor_running": "{app} is running on this device",
+        "device_tor_not_running": "{app} is not running on this device (SOCKS port {port})",
+        "per_device": "The choice is for this device only.",
+        "internet_only": "internet only"
     }
 }

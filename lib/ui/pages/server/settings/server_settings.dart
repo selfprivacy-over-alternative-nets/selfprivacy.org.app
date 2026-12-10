@@ -14,6 +14,7 @@ import 'package:selfprivacy/ui/atoms/not_applied_label.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 import 'package:selfprivacy/ui/molecules/cards/status_card.dart';
 import 'package:selfprivacy/ui/molecules/timezone_selection_tile.dart';
+import 'package:selfprivacy/ui/pages/server/settings/tor_setting_tile.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 import 'package:selfprivacy/utils/extensions/duration.dart';
 import 'package:selfprivacy/utils/show_jobs_modal.dart';
@@ -208,6 +209,13 @@ class ServerSettingsPage extends StatelessWidget {
                     onChanged: (final value) =>
                         bloc.add(SshSettingChanged(enabled: value)),
                   ),
+                  // This fork: only for a server whose API has Tor
+                  if (state.hasTor)
+                    TorSettingTile(
+                      state: state,
+                      onChanged: (final value) =>
+                          bloc.add(TorSettingChanged(enabled: value)),
+                    ),
                   section('server.settings_sections.system'),
                   settingsRow(
                     ListTile(

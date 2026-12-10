@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:selfprivacy/logic/api_maps/fork_routes.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/graphql_transport.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_api.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutation_result.dart';
+import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
 import 'package:selfprivacy/logic/connection/cache/domain_reader.dart';
 import 'package:selfprivacy/logic/connection/cache/domain_store.dart';
 import 'package:selfprivacy/logic/connection/cache/server_state_cache.dart';
@@ -21,6 +23,7 @@ import 'package:selfprivacy/logic/connection/repositories/recovery_key_repositor
 import 'package:selfprivacy/logic/connection/repositories/services_repository.dart';
 import 'package:selfprivacy/logic/connection/repositories/settings_repository.dart';
 import 'package:selfprivacy/logic/connection/repositories/telemetry_repository.dart';
+import 'package:selfprivacy/logic/connection/repositories/tor_repository.dart';
 import 'package:selfprivacy/logic/connection/repositories/update_channels_repository.dart';
 import 'package:selfprivacy/logic/connection/repositories/users_repository.dart';
 import 'package:selfprivacy/logic/connection/repositories/volumes_repository.dart';
@@ -99,6 +102,11 @@ class ServerConnection {
       reader: _reader(cache.telemetry),
       draft: changeDraft,
     );
+    tor = TorRepository(
+      commands: commands,
+      reader: _reader(cache.tor),
+      draft: changeDraft,
+    );
     recoveryKey = RecoveryKeyRepository(
       commands: commands,
       reader: _reader(cache.recoveryKeyStatus),
@@ -140,6 +148,7 @@ class ServerConnection {
       updateChannels.changes.listen((_) => updateChannels.reconcileDraft()),
       credentialPolicy.changes.listen((_) => credentialPolicy.reconcileDraft()),
       telemetry.changes.listen((_) => telemetry.reconcileDraft()),
+      tor.changes.listen((_) => tor.reconcileDraft()),
     ]);
     for (final store in cache.stores) {
       _subscriptions.add(
@@ -179,6 +188,25 @@ class ServerConnection {
     connection._subscriptions.add(
       connection.operations.changes.listen((_) => connection._notify()),
     );
+    // This fork: the way back over Tor, as the server tells it (fork_routes.dart). Not while changes are applied: the
+    // rebuild after switching Tor off goes the way the switch went, and the way changes once it is sent.
+    void learnTor() {
+      final value = connection.tor.value;
+      if (connection.isAttached &&
+          !connection.operations.hasPendingConfiguration &&
+          value.support == DomainSupport.supported &&
+          value.freshness == Freshness.fresh &&
+          value.lastError == null) {
+        if (value.data case final settings?) {
+          ForkRoutes.learn(server.domain.domainName, settings);
+        }
+      }
+    }
+
+    connection._subscriptions.addAll([
+      connection.tor.changes.listen((_) => learnTor()),
+      connection.operations.changes.listen((_) => learnTor()),
+    ]);
     return connection;
   }
 
@@ -201,6 +229,7 @@ class ServerConnection {
   late final UpdateChannelsRepository updateChannels;
   late final CredentialPolicyRepository credentialPolicy;
   late final TelemetryRepository telemetry;
+  late final TorRepository tor;
   late final ServicesRepository services;
   late final BackupsRepository backups;
   late final VolumesRepository volumes;

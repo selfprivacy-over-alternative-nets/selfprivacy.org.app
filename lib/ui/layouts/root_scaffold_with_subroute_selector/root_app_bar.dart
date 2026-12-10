@@ -38,6 +38,7 @@ class _RootAppBar extends StatelessWidget implements PreferredSizeWidget {
             onPressed: () => (router ?? context.router).maybePop(),
           )
         : null,
-    actions: const [SizedBox.shrink()],
+    // This fork: Internet or Tor, for a server with both (server_route_choice.dart)
+    actions: const [ServerRouteChoice()],
   );
 }
