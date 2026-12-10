@@ -2,11 +2,15 @@
 # (README, "Compared with upstream"). It reads SelfPrivacy's GitHub mirror and writes only this repository's
 # upstream-master branch, fast-forward only: if SelfPrivacy ever rewrites their master, the run fails and the
 # branch is updated by hand.
+# It runs on every push to main, so the comparison is current whenever this fork changes; once a week, for weeks
+# without a push (GitHub may skip a scheduled run: the next push or week catches up); and on demand.
 name: upstream-master
 
 on:
+  push:
+    branches: [main]
   schedule:
-    - cron: '23 5 * * *'
+    - cron: '41 4 * * 1'
   workflow_dispatch:
 
 permissions:
