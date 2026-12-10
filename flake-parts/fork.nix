@@ -89,9 +89,10 @@
             (pkgsU.androidenv.composeAndroidPackages {
               platformVersions = [
                 "36"
+                "35"
                 "34"
                 "31"
-              ]; # each plugin compiles against its own: 36 the app + local_auth, 34 most plugins, 31 dynamic_color
+              ]; # each plugin compiles against its own: 36 the app, 35 flutter_timezone, 34 most plugins, 31 dynamic_color
               buildToolsVersions = [
                 "36.0.0"
                 "35.0.0"
