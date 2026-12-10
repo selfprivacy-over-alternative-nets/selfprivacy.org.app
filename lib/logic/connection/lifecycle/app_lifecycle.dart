@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 class AppLifecycle with WidgetsBindingObserver {
@@ -19,7 +20,19 @@ class AppLifecycle with WidgetsBindingObserver {
   Stream<bool> get foregroundChanges => _changes.stream;
 
   static bool _isVisible(final AppLifecycleState? state) =>
-      state == AppLifecycleState.resumed || state == AppLifecycleState.inactive;
+      state == AppLifecycleState.resumed ||
+      state == AppLifecycleState.inactive ||
+      (state == null && _unknownMeansVisible);
+
+  /// This fork: Flutter's Linux embedder reports a lifecycle state only when
+  /// the window's state CHANGES, and the Linux runner shows its window before
+  /// the Flutter view (which watches that state) exists. A window that is
+  /// already mapped and focused by then never reports a state, so it stays
+  /// null and the app sent nothing until the user happened to minimize or
+  /// switch windows. On Linux an unreported state is a visible window; a real
+  /// report (hidden when minimized) still pauses the app.
+  static bool get _unknownMeansVisible =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.linux;
 
   @override
   void didChangeAppLifecycleState(final AppLifecycleState state) {
