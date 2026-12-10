@@ -1,0 +1,44 @@
+# Keeps the branch upstream-master equal to SelfPrivacy's master, so GitHub can compare this fork with it
+# (README, "Compared with upstream"). It reads SelfPrivacy's GitHub mirror and writes only this repository's
+# upstream-master branch, fast-forward only: if SelfPrivacy ever rewrites their master, the run fails and the
+# branch is updated by hand.
+name: upstream-master
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-master
+
+jobs:
+  copy:
+    if: github.repository == 'selfprivacy-over-alternative-nets/SelfPrivacy-Flutter-Ubuntu-and-Android-App-Over-Alternative-Nets'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Copy SelfPrivacy's master to upstream-master
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          git init -q copy && cd copy
+          git fetch -q --no-tags "https://github.com/${REPO}.git" +refs/heads/upstream-master:refs/remotes/ours/upstream-master
+          git fetch -q --no-tags https://github.com/SelfPrivacy/selfprivacy.git +refs/heads/master:refs/remotes/selfprivacy/master
+          old=$(git rev-parse ours/upstream-master)
+          new=$(git rev-parse selfprivacy/master)
+          if [ "$old" = "$new" ]; then
+            echo "upstream-master is already SelfPrivacy's master (${new:0:8})"
+            exit 0
+          fi
+          if ! git merge-base --is-ancestor "$old" "$new"; then
+            echo "::error::SelfPrivacy's master (${new:0:8}) does not contain upstream-master (${old:0:8}): their history was rewritten. Update the branch by hand (README)."
+            exit 1
+          fi
+          git push -q "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "${new}:refs/heads/upstream-master"
+          echo "upstream-master: ${old:0:8} -> ${new:0:8} ($(git rev-list --count "${old}..${new}") new commits)" | tee -a "$GITHUB_STEP_SUMMARY"
