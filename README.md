@@ -5,7 +5,7 @@
 
 A fork of [SelfPrivacy's app](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app) (Flutter: Linux desktop and
 Android), changed so that it can reach a SelfPrivacy server over Tor (.onion addresses), HTTPS tunnels and other networks.
-[Manager-Ubuntu-SelfPrivacy-over-alternative-nets](https://github.com/selfprivacy-over-alternative-nets/Manager-Ubuntu-SelfPrivacy-over-alternative-nets)
+[selfprivacy-installer](https://github.com/selfprivacy-over-alternative-nets/selfprivacy-installer)
 builds the server and this app together and includes this repository as a git submodule.
 
 ## Compared with upstream
