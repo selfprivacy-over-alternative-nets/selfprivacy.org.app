@@ -33,6 +33,7 @@ void main() {
         if (request.uri.path.endsWith('/verify')) {
           return DnsReply({
             'success': true,
+            'result': {'status': 'active'},
             if (scenario.unsupported)
               'unrecognized': 'private-response-sentinel',
           });
@@ -165,8 +166,13 @@ void main() {
           );
           expect(diagnostic, isNot(contains('secret-sentinel')));
         }
-        expect(transport.requests, hasLength(1));
-        expect(transport.requests.single.method, 'GET');
+        expect(transport.requests.map((final request) => request.uri.path), [
+          '/v2/domains',
+        ]);
+        expect(
+          transport.requests.map((final request) => request.method),
+          everyElement('GET'),
+        );
       },
     );
   }
@@ -190,7 +196,10 @@ void main() {
       var created = false;
       final transport = ScriptedDnsTransport((final request) async {
         if (request.uri.path.endsWith('/verify')) {
-          return const DnsReply({'success': true});
+          return const DnsReply({
+            'success': true,
+            'result': {'status': 'active'},
+          });
         }
         if (request.uri.path.endsWith('/zones')) {
           final zones = loadJsonFixture('dns_providers/cloudflare/zones.json');

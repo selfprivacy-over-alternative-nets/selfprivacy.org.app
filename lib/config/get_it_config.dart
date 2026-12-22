@@ -45,7 +45,8 @@ Future<void> getItSetup({final bool startConnections = true}) async {
     developerSettings,
     consoleLog: consoleModel.log,
   );
-  final resourcesModel = ResourcesModel()..init();
+  final wizardDataModel = WizardDataModel()..init();
+  final resourcesModel = ResourcesModel(wizardData: wizardDataModel)..init();
   await tlsContext.loadStagingRoots();
 
   getIt
@@ -57,7 +58,7 @@ Future<void> getItSetup({final bool startConnections = true}) async {
       resourcesModel,
       dispose: (final ResourcesModel model) => model.dispose(),
     )
-    ..registerSingleton<WizardDataModel>(WizardDataModel()..init());
+    ..registerSingleton<WizardDataModel>(wizardDataModel);
 
   final apiConfigModel = ApiConfigModel();
   final settings = Hive.box(BNames.appSettingsBox);

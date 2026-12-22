@@ -1,12 +1,14 @@
 import 'package:hive_ce/hive.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
+import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
+import 'package:selfprivacy/utils/credential_masking.dart';
 import 'package:uuid/uuid.dart';
 
 part 'dns_provider_credential.g.dart';
 
 // TODO(inex): Make a constant type.
 @HiveType(typeId: 8)
-class DnsProviderCredential {
+class DnsProviderCredential implements StoredProviderCredential {
   DnsProviderCredential({
     required this.uuid,
     required this.token,
@@ -37,6 +39,7 @@ class DnsProviderCredential {
     secondaryToken: secondaryToken,
   );
 
+  @override
   @HiveField(7, defaultValue: '')
   final String uuid;
 
@@ -55,9 +58,19 @@ class DnsProviderCredential {
   @HiveField(6)
   final String? secondaryToken;
 
+  @override
   @HiveField(2)
   final DnsProviderType provider;
 
   @HiveField(3)
   final List<String> associatedDomainNames;
+
+  @override
+  String get maskedTokenId {
+    final id = tokenId;
+    if (provider == DnsProviderType.porkbun && id != null && id.isNotEmpty) {
+      return abbreviateCredentialId(id);
+    }
+    return tokenIdOrMaskedPrefix(tokenId: id, token: token);
+  }
 }

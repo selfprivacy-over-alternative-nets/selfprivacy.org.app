@@ -16,11 +16,15 @@ class BackblazeApiAuth {
     required this.accountId,
     required this.authorizationToken,
     required this.apiUrl,
+    required this.canConfigureBackups,
+    this.bucketId,
   });
 
   final String accountId;
   final String authorizationToken;
   final String apiUrl;
+  final bool canConfigureBackups;
+  final String? bucketId;
 }
 
 class BackblazeApplicationKey {
@@ -74,62 +78,141 @@ class BackblazeApi extends RestApiMap {
 
   String apiPrefix = '/b2api/v2';
 
+  static bool _canConfigureBackups(final Map<String, dynamic> allowed) {
+    final capabilities = allowed['capabilities'];
+    return capabilities is List &&
+        allowed['bucketId'] == null &&
+        allowed['namePrefix'] == null &&
+        const [
+          'listBuckets',
+          'writeBuckets',
+          'writeKeys',
+        ].every(capabilities.contains);
+  }
+
   Future<BackblazeApiAuth> getAuthorizationToken() async {
-    final Dio client = await getClient();
     if (token.isEmpty || tokenId.isEmpty) {
       throw Exception('Backblaze credential is null');
     }
-    final String encodedApiKey = encodedBackblazeKey(tokenId, token);
-    final Response response = await client.get(
-      'b2_authorize_account',
-      options: Options(headers: {'Authorization': 'Basic $encodedApiKey'}),
-    );
-    if (response.statusCode != 200) {
-      throw Exception('code: ${response.statusCode}');
+    final client = await getClient(sensitive: true);
+    try {
+      final encodedApiKey = encodedBackblazeKey(tokenId, token);
+      final response = await client.get(
+        'b2_authorize_account',
+        options: Options(headers: {'Authorization': 'Basic $encodedApiKey'}),
+      );
+      if (response.statusCode != HttpStatus.ok) {
+        throw Exception('code: ${response.statusCode}');
+      }
+      final allowed = response.data['allowed'] as Map<String, dynamic>?;
+      return BackblazeApiAuth(
+        accountId: response.data['accountId'],
+        authorizationToken: response.data['authorizationToken'],
+        apiUrl: response.data['apiUrl'],
+        bucketId: allowed?['bucketId'] as String?,
+        canConfigureBackups: allowed != null && _canConfigureBackups(allowed),
+      );
+    } finally {
+      close(client);
     }
-    return BackblazeApiAuth(
-      accountId: response.data['accountId'],
-      authorizationToken: response.data['authorizationToken'],
-      apiUrl: response.data['apiUrl'],
-    );
   }
 
   Future<GenericResult<bool>> isApiTokenValid(
     final String encodedApiKey,
   ) async {
-    final Dio client = await getClient();
-    bool isTokenValid = false;
+    final client = await getClient(sensitive: true);
     try {
-      final Response response = await client.get(
+      final response = await client.get<dynamic>(
         'b2_authorize_account',
         options: Options(
           followRedirects: false,
           validateStatus: (final status) =>
-              status != null && (status >= 200 || status == 401),
+              status == HttpStatus.ok || status == HttpStatus.unauthorized,
           headers: {'Authorization': 'Basic $encodedApiKey'},
         ),
       );
-      if (response.statusCode == HttpStatus.ok) {
-        isTokenValid = response.data['allowed']['capabilities'].contains(
-          'listBuckets',
+      if (response.statusCode == HttpStatus.unauthorized) {
+        return GenericResult(
+          success: true,
+          data: false,
+          code: response.statusCode,
         );
-      } else if (response.statusCode == HttpStatus.unauthorized) {
-        isTokenValid = false;
-      } else {
-        throw Exception('code: ${response.statusCode}');
       }
-    } on DioException catch (e) {
-      return GenericResult(data: false, success: false, message: e.toString());
+      final data = response.data;
+      final allowed = data is Map<String, dynamic> ? data['allowed'] : null;
+      if (allowed is! Map<String, dynamic> ||
+          allowed['capabilities'] is! List) {
+        return GenericResult(
+          success: false,
+          data: false,
+          code: response.statusCode,
+        );
+      }
+      if (!_canConfigureBackups(allowed)) {
+        return InsufficientPermissions(data: false, code: response.statusCode);
+      }
+      return GenericResult(
+        success: true,
+        data: true,
+        code: response.statusCode,
+      );
+    } catch (error) {
+      return GenericResult(
+        success: false,
+        data: false,
+        code: error is DioException ? error.response?.statusCode : null,
+        message: error.toString(),
+      );
     } finally {
       close(client);
     }
+  }
 
-    return GenericResult(data: isTokenValid, success: true);
+  Future<GenericResult<List<String>>> getBucketNames(
+    final BackblazeApiAuth auth,
+  ) async {
+    final endpoint = Uri.parse(auth.apiUrl);
+    if (endpoint.scheme != 'https' ||
+        !endpoint.host.endsWith('.backblazeb2.com') ||
+        endpoint.userInfo.isNotEmpty) {
+      throw const FormatException('Backblaze returned an invalid API URL.');
+    }
+    final client = await getClient();
+    try {
+      final response = await client.postUri<Map<String, dynamic>>(
+        endpoint.resolve('$apiPrefix/b2_list_buckets'),
+        data: {
+          'accountId': auth.accountId,
+          'bucketTypes': ['all'],
+          if (auth.bucketId case final String bucketId) 'bucketId': bucketId,
+        },
+        options: Options(headers: {'Authorization': auth.authorizationToken}),
+      );
+      final buckets = response.data?['buckets'] as List<dynamic>;
+      return GenericResult(
+        success: true,
+        data: buckets
+            .cast<Map<String, dynamic>>()
+            .map((final bucket) => bucket['bucketName'] as String)
+            .toList(),
+      );
+    } on DioException catch (error) {
+      return GenericResult(
+        success: false,
+        data: const [],
+        code: error.response?.statusCode,
+      );
+    } finally {
+      close(client);
+    }
   }
 
   // Create bucket
   Future<GenericResult<String>> createBucket(final String bucketName) async {
     final BackblazeApiAuth auth = await getAuthorizationToken();
+    if (!auth.canConfigureBackups) {
+      return InsufficientPermissions(data: '');
+    }
     final Dio client = await getClient();
     client.options.baseUrl = auth.apiUrl;
     final Response response = await client.post(
@@ -165,7 +248,7 @@ class BackblazeApi extends RestApiMap {
     final String bucketId,
   ) async {
     final BackblazeApiAuth auth = await getAuthorizationToken();
-    final Dio client = await getClient();
+    final Dio client = await getClient(sensitive: true);
     client.options.baseUrl = auth.apiUrl;
     final Response response = await client.post(
       '$apiPrefix/b2_create_key',

@@ -10,6 +10,7 @@ import 'package:selfprivacy/logic/providers/backups_providers/backups_provider.d
 
 enum BackupStorageFailure implements Exception {
   missingEncryptionKey,
+  insufficientPermissions,
   createStorage,
   createApplicationKey,
 }
@@ -24,7 +25,7 @@ class InitializeBackupsOperation {
   });
 
   final BackupsRepository repository;
-  final BackupsProvider provider;
+  final BackupsProvider? provider;
   final String bucketName;
   final BackblazeBucket? existingBucket;
   final Future<void> Function(BackblazeBucket) saveBucket;
@@ -106,6 +107,10 @@ class InitializeBackupsOperation {
     if (existingBucket case final bucket?) {
       return bucket;
     }
+    final provider = this.provider;
+    if (provider == null) {
+      throw const OperationNotSent();
+    }
     final storage = await _step(
       'storage',
       'operations.steps.create_backup_storage',
@@ -116,6 +121,9 @@ class InitializeBackupsOperation {
     OperationExecution.current?.recordCompletion(succeeded: created);
     _requireAttached();
     if (!created) {
+      if (storage is InsufficientPermissions<String>) {
+        throw BackupStorageFailure.insufficientPermissions;
+      }
       throw BackupStorageFailure.createStorage;
     }
     final key = await _step(

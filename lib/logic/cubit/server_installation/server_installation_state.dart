@@ -265,7 +265,6 @@ class ServerInstallationEmpty extends ServerInstallationNotFinished {
 
 class ServerInstallationFinished extends ServerInstallationState {
   const ServerInstallationFinished({
-    // This fork: null for a server the app reaches without a DNS provider of its own (.onion, a tunnel).
     required super.dnsApiCredential,
     required ServerDomain super.serverDomain,
     required ServerHostingDetails super.serverDetails,

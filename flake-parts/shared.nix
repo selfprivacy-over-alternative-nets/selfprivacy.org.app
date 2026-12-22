@@ -137,7 +137,7 @@
         # This fork: Flutter 3.44 from nixpkgs-unstable (flake.nix), as in flake-parts/fork.nix. Upstream: pkgs.flutter335.
         ourFlutter = inputs'.nixpkgs-unstable.legacyPackages.flutter344;
         ourAndroidSDK = pkgs.androidenv.composeAndroidPackages {
-          platformToolsVersion = "36.0.2";
+          platformToolsVersion = "37.0.3";
           buildToolsVersions = [
             "36.0.0"
             "35.0.0"
@@ -177,7 +177,7 @@
             lndir
 
           ]
-          ++ lib.optionals stdenvNoCC.isLinux [
+          ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [
 
             clang
             cmake
@@ -185,7 +185,7 @@
             pkg-config
             libsecret
           ]
-          ++ lib.optionals stdenvNoCC.isDarwin [
+          ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
             ruby
             cocoapods
             rsync
@@ -204,25 +204,24 @@
           with pkgs;
           [ ]
           ++
-            lib.optionals stdenvNoCC.isLinux
+            lib.optionals stdenvNoCC.hostPlatform.isLinux
 
               [
                 gtk3
                 glib
-                pcre
                 util-linux
                 libselinux
                 libsepol
                 libthai
                 libdatrie
-                xorg.libXdmcp
-                xorg.libXtst
+                libxdmcp
+                libxtst
                 libxkbcommon
                 dbus
                 at-spi2-core
                 libsecret
                 jsoncpp
-                xorg.libX11
+                libx11
                 libepoxy
                 libgcrypt
                 libgpg-error
@@ -232,7 +231,7 @@
                 autoPatchelfHook
                 xdg-user-dirs
               ]
-          ++ lib.optionals stdenvNoCC.isDarwin [ ];
+          ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [ ];
 
         signTools = with pkgs; [
           ourJava

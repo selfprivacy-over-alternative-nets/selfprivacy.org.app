@@ -52,43 +52,44 @@ class CloudflareApi extends RestApiMap {
   String rootAddress = 'https://api.cloudflare.com/client/v4';
 
   Future<GenericResult<bool>> isApiTokenValid(final String token) async {
-    bool isValid = false;
-    Response? response;
-    String? message;
-    final Dio client = await getClient();
+    final client = await getClient();
     try {
-      response = await client.get(
+      final response = await client.get<dynamic>(
         '/user/tokens/verify',
         options: Options(
           followRedirects: false,
           validateStatus: (final status) =>
-              status != null && (status >= 200 || status == 401),
+              status == HttpStatus.ok || status == HttpStatus.unauthorized,
           headers: {'Authorization': 'Bearer $token'},
         ),
       );
-    } catch (e) {
-      isValid = false;
-      message = e.toString();
+      final valid = switch (response.data) {
+        _ when response.statusCode == HttpStatus.unauthorized => false,
+        {'success': true, 'result': {'status': 'active'}} => true,
+        {'success': true, 'result': {'status': 'disabled' || 'expired'}} =>
+          false,
+        _ => null,
+      };
+      return GenericResult(
+        success: valid != null,
+        data: valid ?? false,
+        code: response.statusCode,
+        message: switch (valid) {
+          true => response.statusMessage,
+          false => 'initializing.provider_bad_key_error',
+          null => null,
+        },
+      );
+    } catch (error) {
+      return GenericResult(
+        success: false,
+        data: false,
+        code: error is DioException ? error.response?.statusCode : null,
+        message: error.toString(),
+      );
     } finally {
       close(client);
     }
-
-    if (response == null) {
-      return GenericResult(data: isValid, success: false, message: message);
-    }
-
-    message = response.statusMessage;
-
-    if (response.statusCode == HttpStatus.ok) {
-      isValid = true;
-    } else if (response.statusCode == HttpStatus.unauthorized) {
-      message = 'initializing.provider_bad_key_error';
-      isValid = false;
-    } else {
-      throw Exception('code: ${response.statusCode}');
-    }
-
-    return GenericResult(data: isValid, success: true, message: message);
   }
 
   Future<GenericResult<List<CloudflareZone>>> getZones() async {
@@ -105,11 +106,12 @@ class CloudflareApi extends RestApiMap {
         onResponse: (final value) => response = value,
       );
     } catch (e) {
+      final failedResponse = e is DioException ? e.response : response;
       return GenericResult(
         success: false,
         data: domains,
-        code: response?.statusCode,
-        message: response?.statusMessage ?? e.toString(),
+        code: failedResponse?.statusCode,
+        message: failedResponse?.statusMessage ?? e.toString(),
       );
     } finally {
       close(client);

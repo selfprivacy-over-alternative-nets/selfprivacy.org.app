@@ -52,44 +52,37 @@ class DesecApi extends RestApiMap {
   String rootAddress = 'https://desec.io/api/v1/domains/';
 
   Future<GenericResult<bool>> isApiTokenValid(final String token) async {
-    bool isValid = false;
-    Response? response;
-    String? message;
-    final Dio client = await getClient();
+    final client = await getClient();
     try {
-      response = await client.get(
+      final response = await client.get<dynamic>(
         '',
         options: Options(
           followRedirects: false,
           validateStatus: (final status) =>
-              status != null && (status >= 200 || status == 401),
+              status == HttpStatus.ok || status == HttpStatus.unauthorized,
           headers: {'Authorization': 'Token $token'},
         ),
       );
-      await Future.delayed(const Duration(seconds: 1));
-    } catch (e) {
-      isValid = false;
-      message = e.toString();
+      await Future<void>.delayed(const Duration(seconds: 1));
+      final valid = response.statusCode == HttpStatus.ok;
+      return GenericResult(
+        success: true,
+        data: valid,
+        code: response.statusCode,
+        message: valid
+            ? response.statusMessage
+            : 'initializing.provider_bad_key_error',
+      );
+    } catch (error) {
+      return GenericResult(
+        success: false,
+        data: false,
+        code: error is DioException ? error.response?.statusCode : null,
+        message: error.toString(),
+      );
     } finally {
       close(client);
     }
-
-    if (response == null) {
-      return GenericResult(data: isValid, success: false, message: message);
-    }
-
-    message = response.statusMessage;
-
-    if (response.statusCode == HttpStatus.ok) {
-      isValid = true;
-    } else if (response.statusCode == HttpStatus.unauthorized) {
-      message = 'initializing.provider_bad_key_error';
-      isValid = false;
-    } else {
-      throw Exception('code: ${response.statusCode}');
-    }
-
-    return GenericResult(data: isValid, success: true, message: message);
   }
 
   Future<GenericResult<List<DesecDomain>>> getDomains() async {
@@ -105,11 +98,12 @@ class DesecApi extends RestApiMap {
         onResponse: (final value) => response = value,
       );
     } catch (e) {
+      final failedResponse = e is DioException ? e.response : response;
       return GenericResult(
         success: false,
         data: domains,
-        code: response?.statusCode,
-        message: response?.statusMessage,
+        code: failedResponse?.statusCode,
+        message: failedResponse?.statusMessage,
       );
     } finally {
       close(client);
@@ -121,6 +115,31 @@ class DesecApi extends RestApiMap {
       code: response?.statusCode,
       message: response?.statusMessage,
     );
+  }
+
+  Future<GenericResult<List<String>>> getAccountNames() async {
+    final client = await getClient();
+    try {
+      final accountUrl = Uri.parse(rootAddress).resolve('../auth/account/');
+      final response = await client.getUri<Map<String, dynamic>>(accountUrl);
+      if (response.data case {
+        'email': final String email,
+      } when email.isNotEmpty) {
+        return GenericResult(success: true, data: [email]);
+      }
+      if (response.data case {'id': final String id} when id.isNotEmpty) {
+        return GenericResult(success: true, data: [id]);
+      }
+      return GenericResult(success: true, data: const []);
+    } on DioException catch (error) {
+      return GenericResult(
+        success: false,
+        data: const [],
+        code: error.response?.statusCode,
+      );
+    } finally {
+      close(client);
+    }
   }
 
   Future<GenericResult<void>> createMultipleDnsRecords({

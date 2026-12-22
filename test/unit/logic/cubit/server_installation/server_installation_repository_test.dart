@@ -7,6 +7,7 @@ import 'package:selfprivacy/config/hive_config.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/graphql_transport.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_api.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutation_result.dart';
+import 'package:selfprivacy/logic/bloc/tokens/tokens_bloc.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_repository.dart';
 import 'package:selfprivacy/logic/get_it/resources_model.dart';
@@ -18,6 +19,7 @@ import 'package:selfprivacy/logic/models/json/dns_records.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider_factory.dart';
 import 'package:selfprivacy/logic/providers/provider_settings.dart';
+import 'package:selfprivacy/logic/providers/resolve_provider.dart';
 
 import '../../../../fakes/hive/in_memory_hive.dart';
 import '../../../../helpers/dns/scripted_dns_transport.dart';
@@ -54,17 +56,21 @@ void main() {
 
   late _MockServerApi api;
   late _MockDnsProvider dns;
+  late ResourcesModel resources;
   late ServerInstallationRepository repository;
   late Map<String, Object?> lastFactoryCall;
 
   setUp(() async {
     await Hive.openBox(BNames.serverInstallationBox);
     await Hive.openBox(BNames.wizardDataBox);
+    await Hive.openBox(BNames.resourcesBox);
 
     final wizard = WizardDataModel()..init();
     await wizard.setServerDomain(aServerDomain());
     await wizard.setServerDetails(aServerHostingDetails());
     getIt.registerSingleton<WizardDataModel>(wizard);
+    resources = ResourcesModel(wizardData: wizard)..init();
+    getIt.registerSingleton<ResourcesModel>(resources);
 
     api = _MockServerApi();
     dns = _MockDnsProvider();
@@ -88,15 +94,150 @@ void main() {
   });
 
   tearDown(() async {
+    await resources.dispose();
     await getIt.reset();
     for (final String name in [
       BNames.serverInstallationBox,
       BNames.wizardDataBox,
+      BNames.resourcesBox,
     ]) {
       final Box box = Hive.box(name);
       await box.clear();
       await box.close();
     }
+  });
+
+  group('load', () {
+    TokensState tokensState() => TokensChecked(
+      servers: resources.servers,
+      serverProviderCredentials: [
+        for (final credential in resources.serverProviderCredentials)
+          TokenStatusWrapper(data: credential, status: TokenStatus.loading),
+      ],
+      dnsProviderCredentials: const [],
+      backupsCredentials: const [],
+    );
+
+    setUp(() async {
+      await getIt<WizardDataModel>().clearServerInstallation();
+      await resources.addServer(aServer());
+    });
+
+    test('loads the credentials linked to the saved server', () async {
+      await resources.addServerProviderToken(
+        aServerProviderCredential(uuid: 'hosting-a', token: 'hosting-a'),
+      );
+      await resources.addServerProviderToken(
+        aServerProviderCredential(
+          uuid: 'hosting-b',
+          token: 'hosting-b',
+          associatedServerUuids: ['server-uuid'],
+        ),
+      );
+      await resources.addDnsProviderToken(
+        aDnsProviderCredential(uuid: 'dns-a', token: 'dns-a'),
+      );
+      await resources.addDnsProviderToken(
+        aDnsProviderCredential(
+          uuid: 'dns-b',
+          token: 'dns-b',
+          associatedDomainNames: ['example.org'],
+        ),
+      );
+      await resources.dispose();
+      await Hive.box(BNames.resourcesBox).close();
+      await Hive.openBox(BNames.resourcesBox);
+      await getIt.unregister<ResourcesModel>();
+      resources = ResourcesModel()..init();
+      getIt.registerSingleton<ResourcesModel>(resources);
+
+      final state = await repository.load();
+
+      expect(state, isA<ServerInstallationFinished>());
+      expect(state.providerApiToken, 'hosting-b');
+      expect(state.dnsApiCredential?.uuid, 'dns-b');
+    });
+
+    test('loads the saved server without provider credentials', () async {
+      final state = await repository.load();
+
+      expect(state, isA<ServerInstallationFinished>());
+      expect(state.providerApiToken, isNull);
+      expect(state.dnsApiCredential, isNull);
+    });
+
+    test(
+      'loads a legacy hosting key linked by the provider server ID',
+      () async {
+        await resources.addServerProviderToken(
+          aServerProviderCredential(uuid: 'hosting-a', token: 'hosting-a'),
+        );
+        await resources.addServerProviderToken(
+          aServerProviderCredential(
+            uuid: 'legacy-hosting',
+            token: 'legacy-hosting',
+            legacyAssociatedServerIds: [1],
+          ),
+        );
+
+        final state = await repository.load();
+
+        expect(state.providerApiToken, 'legacy-hosting');
+        expect(resolveServerProvider(resources, 'server-uuid'), isNotNull);
+        expect(tokensState().serversWithoutProviderCredentials, isEmpty);
+      },
+    );
+
+    for (final invalid in ['wrong provider', 'blank token']) {
+      test(
+        'a $invalid binding prevents both provider access and reattachment',
+        () async {
+          await resources.addServerProviderToken(
+            aServerProviderCredential(
+              provider: invalid == 'wrong provider'
+                  ? ServerProviderType.digitalOcean
+                  : ServerProviderType.hetzner,
+              token: invalid == 'blank token' ? ' ' : 'other',
+              associatedServerUuids: ['server-uuid'],
+            ),
+          );
+          expect((await repository.load()).providerApiToken, isNull);
+          expect(resolveServerProvider(resources, 'server-uuid'), isNull);
+          expect(tokensState().serversWithoutProviderCredentials, isEmpty);
+        },
+      );
+    }
+
+    test(
+      'does not choose between multiple keys linked to the server',
+      () async {
+        for (final suffix in ['a', 'b']) {
+          await resources.addServerProviderToken(
+            aServerProviderCredential(
+              uuid: 'hosting-$suffix',
+              token: 'hosting-$suffix',
+              associatedServerUuids: ['server-uuid'],
+            ),
+          );
+          await resources.addDnsProviderToken(
+            aDnsProviderCredential(
+              uuid: 'dns-$suffix',
+              token: 'dns-$suffix',
+              associatedDomainNames: ['example.org'],
+            ),
+          );
+        }
+
+        final state = await repository.load();
+
+        expect(state, isA<ServerInstallationFinished>());
+        expect(state.providerApiToken, isNull);
+        expect(state.dnsApiCredential, isNull);
+        expect(resolveServerProvider(resources, 'server-uuid'), isNull);
+        expect(resolveDnsProvider(resources, 'server-uuid'), isNull);
+        expect(tokensState().serversWithoutProviderCredentials, isEmpty);
+      },
+    );
   });
 
   test('the cubit builds its own repository when none is injected', () {
@@ -140,7 +281,10 @@ void main() {
       final transport = ScriptedDnsTransport((final request) async {
         expect(request.headers['Authorization'], 'Bearer $token');
         if (request.uri.path.endsWith('/user/tokens/verify')) {
-          return const DnsReply({'success': true});
+          return const DnsReply({
+            'success': true,
+            'result': {'status': 'active'},
+          });
         }
         expect(request.uri.path, endsWith('/zones'));
         final zones = loadJsonFixture('dns_providers/cloudflare/zones.json');

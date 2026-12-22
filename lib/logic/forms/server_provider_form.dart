@@ -6,10 +6,10 @@ import 'package:selfprivacy/logic/forms/checks/credential_check_state.dart';
 import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart';
 
 class ServerProviderForm {
-  ServerProviderForm({
-    required this.validateCredential,
-    required this.onSubmit,
-  }) {
+  ServerProviderForm({required this.onSubmit, this.validateCredential}) {
+    if (validateCredential == null) {
+      return;
+    }
     _valueSubscription = form.valueChanges.listen((final _) {
       final failedCredential = _failedCredential;
       if (_credentialCheckState.value is CredentialCheckFailed &&
@@ -24,7 +24,7 @@ class ServerProviderForm {
   static const apiKeyControlName = 'apiKey';
   static const validationTimeout = Duration(seconds: 30);
 
-  final Future<CredentialValidationResult> Function(String credential)
+  final Future<CredentialValidationResult> Function(String credential)?
   validateCredential;
   final Future<void> Function(String credential) onSubmit;
 
@@ -32,7 +32,7 @@ class ServerProviderForm {
     apiKeyControlName: FormControl<String>(validators: [Validators.required]),
   });
 
-  late final StreamSubscription<Map<String, Object?>?> _valueSubscription;
+  StreamSubscription<Map<String, Object?>?>? _valueSubscription;
 
   final ValueNotifier<CredentialCheckState> _credentialCheckState =
       ValueNotifier(const CredentialCheckIdle());
@@ -52,14 +52,18 @@ class ServerProviderForm {
     }
 
     final credential = form.control(apiKeyControlName).value as String;
+    final validate = validateCredential;
+    if (validate == null) {
+      await onSubmit(credential);
+      return;
+    }
+
     _credentialCheckState.value = const CredentialCheckRunning();
     _failedCredential = null;
     form.markAsDisabled();
 
     try {
-      final result = await validateCredential(
-        credential,
-      ).timeout(validationTimeout);
+      final result = await validate(credential).timeout(validationTimeout);
       if (_isDisposed) {
         return;
       }
@@ -96,7 +100,7 @@ class ServerProviderForm {
 
   void dispose() {
     _isDisposed = true;
-    unawaited(_valueSubscription.cancel());
+    unawaited(_valueSubscription?.cancel());
     form.dispose();
     _credentialCheckState.dispose();
   }
